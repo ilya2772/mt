@@ -576,7 +576,22 @@ dialog{background:var(--bg)}
 @media(max-width:369px){
 }
 header,.hero{--red:#dd191d;--ink:#191a1d;--deep:#ba1018}
-header{background:white;border-bottom:0}
+header{background:white;border-bottom:0;box-shadow:0 1px 9px #11182712;transition:background-color .2s,color .2s,box-shadow .2s}
+header.over-film:not(:has(nav.active)){background:transparent;color:white;box-shadow:none}
+header.over-film:not(:has(nav.active)) .head-phone .icon{color:white}
+header.over-film:not(:has(nav.active)) .status-button{border-color:#ffffffaa;background:#0b152633}
+header.over-film:not(:has(nav.active)) :is(nav a,.head-phone,.status-button):hover{color:white;text-decoration:underline;text-underline-offset:5px}
+header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+.hero.a{margin-top:calc(-1 * var(--header-height))}
+.hero.a .visual::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--header-height) + 60px);background:linear-gradient(#050f1dea,#050f1da8 53%,transparent);pointer-events:none}
+.hero.a .visual>a,.hero.a .story{translate:0 var(--header-height)}
+@media(min-width:781px){
+ .hero.a .intro{padding-top:calc(var(--header-height) + 94px);min-height:calc(var(--header-height) + clamp(550px,44vw,790px))}
+}
+@media(max-width:780px){
+ .hero.a .intro,.hero.a .visual{min-height:calc(var(--header-height) + clamp(510px,70svh,680px))}
+}
 .hero .quick,.hero .btn{border-radius:60px}
 .hero .intro h1{font-family:Onest,Arial,sans-serif;font-weight:620;text-transform:none}
 .hero[hidden]{display:none}
@@ -839,9 +854,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </div>
 </header>
-<div class="demo-note" id="top">Демоверсия · Заявки не отправляются</div>
 <main id="main">
-  <section class="hero a" aria-label="Ремонт техники и путь в мастерскую">
+  <section id="top" class="hero a" aria-label="Ремонт техники и путь в мастерскую">
     <div class="visual">
       <div class="scenes" aria-hidden="true"><video id="film" playsinline muted loop preload="auto" style="width:100%;height:100%;object-fit:cover" poster="assets/underdog-demo.jpg" src="https://underdog.shop/cdn/shop/videos/c/vp/68dc9433d46d4271b35bc781dbd1f587/68dc9433d46d4271b35bc781dbd1f587.HD-720p-4.5Mbps-99102746.mp4?v=0"></video></div>
       <a href="https://underdog.shop/cdn/shop/videos/c/vp/26b3472378e04c09b494632a35ab1a94/26b3472378e04c09b494632a35ab1a94.HD-1080p-7.2Mbps-99102561.mp4?v=0" target="_blank" rel="noopener" style="position:absolute;top:14px;left:5%;border-radius:8px;padding:8px 12px;color:white;background:#091322dc;font-size:13px">Видео Underdog ↗</a><div class="story" role="group" aria-label="Как техника попадает в сервис">
@@ -870,6 +884,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="extra"><span>Без номера телефона</span><button data-photo><svg class="icon"><use href="#camera"/></svg>Оценка по фото</button></div>
     </div>
   </section>
+  <div class="demo-note">Демоверсия · Заявки не отправляются</div>
   <div id="locations"><div class="wrap"></div></div>
   <section class="wrap block" id="examples">
     <div><h2>Сколько стоит <br>ремонт?</h2>
@@ -1172,6 +1187,12 @@ $('.skip').onclick=e=>{
   $('#main').focus();
   $('#main').scrollIntoView();
 };
+const siteHeader=$('header'), homeHero=$('.hero');
+function updateHeader(){
+  siteHeader.classList.toggle('over-film',!homeHero.hidden && window.scrollY<=4);
+}
+window.addEventListener('scroll',updateHeader,{passive:true});
+window.addEventListener('pageshow',updateHeader);
 function menu(open){
   $('#nav').classList.toggle('active',open);
   $('.menu').setAttribute('aria-expanded',String(open));
@@ -1750,6 +1771,7 @@ function navigate(){
   const target=document.getElementById(location.hash.slice(1));
   if(inner||!target)window.scrollTo({top:0,behavior:'instant'});
   else target.scrollIntoView({behavior:'instant'});
+  updateHeader();
   if(inner){
     heading.tabIndex=-1;
     heading.focus({preventScroll:true});
