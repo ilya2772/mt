@@ -123,7 +123,15 @@ details[open] summary:after{display:none}
 details p{max-width:65ch;color:#49494c}
 details[open]{padding-bottom:24px}
 #hours{color:var(--muted)}
-#map-views{display:flex;gap:6px;margin-bottom:16px}
+#map-views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+#map-route{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 16px;margin-bottom:20px}
+#map-route .btn{min-height:52px;justify-content:center}
+#map-route small{color:var(--muted);align-self:center}
+#map-route a{font-size:14px;min-height:40px;justify-self:center}
+@media(max-width:740px){
+  #map-route{grid-template-columns:minmax(0,1fr)}
+  #map-route .btn{padding-inline:10px}
+}
 #map-views button{min-height:44px;padding:8px clamp(6px,2.7vw,22px);background:var(--bg);border-radius:24px;font-weight:550;text-align:center;font-size:clamp(12px,3.55vw,16px)}
 #map-views button:hover{background:#e8e7e2}
 #map-views button[aria-pressed=true]{background:var(--ink);color:white}
@@ -742,6 +750,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="section-top"><h2 tabindex="-1">Мастерские в Могилёве</h2><span id="hours"></span></div>
       <div id="branches"></div>
       <div id="map-views" role="group" aria-label="Показать на карте"></div>
+      <form id="map-route" aria-label="Маршрут до мастерской">
+        <label class="field" for="map-origin">Откуда
+          <input id="map-origin" type="search" required maxlength="200" autocomplete="off" placeholder="Город, улица и дом" enterkeyhint="go">
+        </label>
+        <button type="submit" class="btn red"><span></span><svg class="icon"><use href="#arrow"/></svg></button>
+        <small>При построении маршрута адрес передаётся в Google Карты.</small>
+        <a class="text-link" target="_blank" rel="noopener noreferrer" hidden>Открыть маршрут в Google Картах <svg class="icon"><use href="#diagonal"/></svg></a>
+      </form>
       <iframe id="workshop-map" loading="lazy" allowfullscreen title="Мастерские в Могилёве на Google Картах" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
       <p id="reception" hidden>Перед поездкой уточните по телефону выбранной мастерской, принимают ли там вашу модель. Если техника уже в ремонте, подготовьте квитанцию.</p>
@@ -868,27 +884,60 @@ $('#branches').innerHTML=company.branches.map(b=>`<article class="address">
 
 const mapFrame=$('#workshop-map');
 const mapViews=$('#map-views');
-const [start,end]=company.branches.map(b=>b.coordinates.join(','));
-const views=[
-  {label:'Обе точки',query:`saddr=${start}&daddr=${end}`},
-  ...company.branches.map(b=>({label:b.address.replace(/^ул[.] /,''),query:`q=${b.coordinates.join(',')}&z=16`}))
-];
-for(const {label,query} of views){
+const routeForm=$('#map-route');
+const originInput=$('#map-origin');
+const routeLink=$('#map-route a');
+const destinations=company.branches.map(b=>b.coordinates.join(','));
+const labels=['Обе точки',...company.branches.map(b=>b.address.replace(/^ул[.] /,''))];
+let mapView=0;
+let routeOrigin='';
+
+function showMap(view){
+  mapView=view;
+  const target=view||1;
+  const destination=destinations[target-1];
+  const routing=view!==0 && !!routeOrigin;
+  const query=!view ? `saddr=${destinations[0]}&daddr=${destinations[1]}`
+    : routing ? `saddr=${encodeURIComponent(routeOrigin)}&daddr=${destination}`
+    : `q=${destination}&z=16`;
+  [...mapViews.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===view)));
+  $('#map-route button span').textContent='Маршрут · '+labels[target];
+  routeLink.hidden=!routing;
+  if(routing){
+    routeLink.href=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(routeOrigin)}&destination=${destination}`;
+  }else routeLink.removeAttribute('href');
+  mapFrame.title='Google Карты — '+(routing?'маршрут, '+labels[target]:labels[view]);
+  mapFrame.src='https://www.google.com/maps?hl=ru&output=embed&'+query;
+}
+labels.forEach((label,i)=>{
   const button=document.createElement('button');
   button.type='button';
   button.textContent=label;
-  button.onclick=()=>{
-    if(button.getAttribute('aria-pressed')==='true') return;
-    for(const option of mapViews.children) option.setAttribute('aria-pressed',String(option===button));
-    mapFrame.title='Google Карты — '+(button===mapViews.firstChild?'маршрут между мастерскими':label);
-    mapFrame.src='https://www.google.com/maps?hl=ru&output=embed&'+query;
-  };
+  button.onclick=()=>showMap(i);
   mapViews.append(button);
-}
+});
+originInput.oninput=()=>{
+  originInput.setCustomValidity('');
+  if(!routeOrigin) return;
+  routeOrigin='';
+  showMap(mapView);
+};
+routeForm.onsubmit=event=>{
+  event.preventDefault();
+  routeOrigin=originInput.value.trim();
+  if(!routeOrigin){
+    originInput.setCustomValidity('Введите адрес отправления');
+    originInput.reportValidity();
+    return;
+  }
+  showMap(mapView||1);
+  originInput.blur();
+  mapFrame.scrollIntoView({block:'nearest'});
+};
 function updateMap(){
   const offline=navigator.onLine===false;
-  mapViews.hidden=mapFrame.hidden=offline;
-  if(!offline && !mapFrame.hasAttribute('src'))mapViews.firstChild.click();
+  routeForm.hidden=mapViews.hidden=mapFrame.hidden=offline;
+  if(!offline) showMap(mapView);
 }
 updateMap();
 window.addEventListener('offline',updateMap);
