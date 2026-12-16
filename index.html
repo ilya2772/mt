@@ -8,6 +8,7 @@
   <title>Мастер Тут — ремонт бытовой техники в Могилёве</title>
   <link rel="icon" href="data:,">
   <style>
+
 @font-face{font-family:Onest;src:url(assets/onest-cyrillic-68e5e01d6265.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+2116}
 @font-face{font-family:Onest;src:url(assets/onest-latin-052df7453325.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-024F,U+2000-2115,U+2117-22FF}
 :root{--ink:#102238;--red:#dd191d;--deep:#ba1018;--bg:#ffffff;--muted:#526478;--rule:#dbe3eb;--ease:cubic-bezier(.16,1,.3,1);--section:clamp(54px,5vw,86px);scroll-behavior:smooth;overscroll-behavior-y:none;background:var(--ink);scroll-padding-top:calc(var(--header-height) + 12px);scrollbar-color:#969591 #f3f7fb;caret-color:var(--red)}
@@ -644,7 +645,7 @@ header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
 }
 #examples{display:none}
 #choose{background:white;color:#101f32;font-family:Onest,sans-serif}
-#choose h2,#problem h3{font:650 clamp(32px,3.8vw,60px)/1.07 Onest;letter-spacing:-.045em;text-transform:none}
+#choose h2,#repair-example h3{font:650 clamp(32px,3.8vw,60px)/1.07 Onest;letter-spacing:-.045em;text-transform:none}
 #choose .title{display:flex;justify-content:space-between;align-items:center;padding-top:5vw}
 .title a{color:#d81922;font-weight:650}
 #devices{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:34px 0 42px}
@@ -652,15 +653,15 @@ header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
 #devices button[aria-pressed=true]{color:#ce1220;border-color:currentColor}
 #devices i{width:90%;margin:auto auto 10px;transition:transform .2s}
 #devices button:hover i{transform:translateY(-5px)}
-#problem{display:grid;grid-template-columns:1fr 1fr;background:#102238;color:white;scroll-margin-top:0}
-#problem>div{padding:5vw}
-#problem h3{margin:0 0 26px}
-#problem p{display:flex;justify-content:space-between;gap:12px;margin:10px 0;font-size:clamp(16px,1.55vw,24px)}
-#problem b{white-space:nowrap}#problem small{display:block;color:#c7d7e5;margin:18px 0 26px;font-size:15px}
-#problem button{background:#dd191d;border-radius:60px;padding:17px 26px;font-weight:650}
-#problem figure{position:relative;margin:0;background:#fff;display:grid;place-items:center}
-#problem img{position:absolute;width:100%;height:100%;object-fit:cover}
-#problem i{width:min(72%,360px)}
+#repair-example{display:grid;grid-template-columns:1fr 1fr;background:#102238;color:white;scroll-margin-top:0}
+#repair-example>div{padding:5vw}
+#repair-example h3{margin:0 0 26px}
+#repair-example p{display:flex;justify-content:space-between;gap:12px;margin:10px 0;font-size:clamp(16px,1.55vw,24px)}
+#repair-example b{white-space:nowrap}#repair-example small{display:block;color:#c7d7e5;margin:18px 0 26px;font-size:15px}
+#repair-example button{background:#dd191d;border-radius:60px;padding:17px 26px;font-weight:650}
+#repair-example figure{position:relative;margin:0;background:#fff;display:grid;place-items:center}
+#repair-example img{position:absolute;width:100%;height:100%;object-fit:cover}
+#repair-example i{width:min(72%,360px)}
 @media(max-width:780px){
 #choose .wrap{position:relative;padding:32px 0 54px}
 #choose .title{padding:0}#choose h2{font-size:min(7.5vw,36px)}
@@ -668,13 +669,13 @@ header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
 #devices{grid-template-columns:repeat(2,1fr);padding:17px 0 6px;gap:4px}
 #devices button{font-size:clamp(13px,3.8vw,17px);padding:0 0 6px}
 #devices i{width:min(25vw,120px);margin-bottom:2px}
-#problem{display:flex;flex-direction:column-reverse}
-#problem>div{padding:26px 5% 34px}
-#problem figure{height:min(48vw,260px)}#problem i{width:min(46vw,245px)}
-#problem button{width:100%;text-align:center}
+#repair-example{display:flex;flex-direction:column-reverse}
+#repair-example>div{padding:26px 5% 34px}
+#repair-example figure{height:min(48vw,260px)}#repair-example i{width:min(46vw,245px)}
+#repair-example button{width:100%;text-align:center}
 }
 h1:not(.hero h1),h2,.address h3,.hotline{font-weight:560;letter-spacing:-.036em}
-#choose h2,#problem h3,#order h2,#questions h2{font-weight:560;letter-spacing:-.044em}
+#choose h2,#repair-example h3,#order h2,#questions h2{font-weight:560;letter-spacing:-.044em}
 #order:not([hidden]){display:flex;flex-direction:column;gap:clamp(35px,4vw,70px)}
 #order,#questions{padding-block:clamp(56px,6vw,104px)}
 #order h2,#questions h2{font-size:clamp(35px,3.55vw,62px)}
@@ -727,18 +728,18 @@ h1:not(.hero h1),h2,.address h3,.hotline{font-weight:560;letter-spacing:-.036em}
 #order,#questions,#choose{scroll-margin-top:-12px}
 @media(max-width:780px){.order-head button{width:100%}}
 /* Стоимость */
-#problem{max-width:1500px;width:90%;margin:auto;border-radius:26px;overflow:hidden;background:#eff5fb;color:var(--ink);grid-template-columns:52% 48%;scroll-margin-top:0}
-#problem>div{padding:clamp(34px,4.2vw,70px)}
-#problem h3{margin:0 0 24px;font-size:clamp(33px,3.7vw,56px);font-weight:550;line-height:1.08}
-#problem figure{background:transparent}
-#problem img{mask-image:linear-gradient(90deg,transparent 0%,black 26%);object-position:67% 50%}
-#problem figure:has(i){background:radial-gradient(closest-side,white 50%,transparent)}
-#problem figure i{mix-blend-mode:multiply}
-#problem p{border-bottom:1px solid #d5e0eb;margin:0;padding:13px 0;align-items:baseline;font-size:clamp(16px,1.35vw,22px);font-weight:420}
-#problem b{font-weight:600;letter-spacing:-.02em}
-#problem small{color:#51647a;margin:15px 0 24px;font-size:15px}
-#problem button{font-weight:550}
-#problem button:hover{background:#bd1521}
+#repair-example{max-width:1500px;width:90%;margin:auto;border-radius:26px;overflow:hidden;background:#eff5fb;color:var(--ink);grid-template-columns:52% 48%;scroll-margin-top:0}
+#repair-example>div{padding:clamp(34px,4.2vw,70px)}
+#repair-example h3{margin:0 0 24px;font-size:clamp(33px,3.7vw,56px);font-weight:550;line-height:1.08}
+#repair-example figure{background:transparent}
+#repair-example img{mask-image:linear-gradient(90deg,transparent 0%,black 26%);object-position:67% 50%}
+#repair-example figure:has(i){background:radial-gradient(closest-side,white 50%,transparent)}
+#repair-example figure i{mix-blend-mode:multiply}
+#repair-example p{border-bottom:1px solid #d5e0eb;margin:0;padding:13px 0;align-items:baseline;font-size:clamp(16px,1.35vw,22px);font-weight:420}
+#repair-example b{font-weight:600;letter-spacing:-.02em}
+#repair-example small{color:#51647a;margin:15px 0 24px;font-size:15px}
+#repair-example button{font-weight:550}
+#repair-example button:hover{background:#bd1521}
 #questions{background:linear-gradient(#f1f6fc 68%,white);box-shadow:none;clip-path:none;position:relative;isolation:isolate;border-radius:26px;padding:clamp(30px,4vw,70px)}
 #services .block{padding-top:clamp(32px,4vw,60px)}
 footer{background:linear-gradient(to top,#061120 0%,#102540 48%,#25486b 100%);color:white}
@@ -749,15 +750,15 @@ footer .legal{color:#cbd9ea;border-color:#e1ebff38}
 footer .demo-note{background:none;color:#b9cce0;padding:8px 0 0;text-align:left;font-size:12px}
 #panel .demo-note{background:#f1f6fc;color:#526478;padding:8px 12px}
 @media(max-width:780px){
- #problem{border-radius:20px}
- #problem figure{height:clamp(158px,53vw,285px)}
- #problem img{mask-image:linear-gradient(black 49%,transparent 100%);object-position:60% 48%}
- #problem>div{position:relative;padding:0 5.5% 23px;margin-top:-8px}
- #problem figure:has(i){margin-bottom:20px}
- #problem h3{font-size:clamp(26px,7.6vw,36px);margin-bottom:10px;max-width:18ch}
- #problem p{font-size:clamp(14px,3.95vw,18px);padding:11px 0;gap:8px}
- #problem small{font-size:14px;line-height:1.4;margin:13px 0 19px}
- #problem button{font-size:16px;padding:15px 8px}
+ #repair-example{border-radius:20px}
+ #repair-example figure{height:clamp(158px,53vw,285px)}
+ #repair-example img{mask-image:linear-gradient(black 49%,transparent 100%);object-position:60% 48%}
+ #repair-example>div{position:relative;padding:0 5.5% 23px;margin-top:-8px}
+ #repair-example figure:has(i){margin-bottom:20px}
+ #repair-example h3{font-size:clamp(26px,7.6vw,36px);margin-bottom:10px;max-width:18ch}
+ #repair-example p{font-size:clamp(14px,3.95vw,18px);padding:11px 0;gap:8px}
+ #repair-example small{font-size:14px;line-height:1.4;margin:13px 0 19px}
+ #repair-example button{font-size:16px;padding:15px 8px}
  #questions{width:100%;border-radius:0;padding:38px 5% 20px}
  footer{padding-block:36px}
  footer .footline{display:grid;grid-template-columns:auto 1fr;gap:0 26px}
@@ -766,7 +767,7 @@ footer .demo-note{background:none;color:#b9cce0;padding:8px 0 0;text-align:left;
  footer .legal{gap:0;margin-top:18px;padding-top:20px}
  footer .demo-note{padding:0}
 }
-#problem button{color:#fff;font-weight:600}
+#repair-example button{color:#fff;font-weight:600}
 /* Свет начинается под адресами, тёмная часть лежит под ссылками. */
 #contacts .wrap.block{padding-bottom:clamp(112px,9vw,156px);position:relative;z-index:1}
 footer{--fade:clamp(112px,9vw,156px);position:relative;background:transparent;isolation:isolate}
@@ -778,6 +779,56 @@ footer::before{content:"";position:absolute;inset:calc(-1 * var(--fade) - 320px)
 footer .legal,footer .demo-note{color:#cee1f3}
 footer .legal{border-color:#ffffff30}
 .address .numbers{flex-flow:column nowrap;align-items:flex-start;gap:0}
+
+#repair-example .alternate{color:var(--ink);background:transparent;padding:12px 14px;min-height:44px}
+#repair-example .alternate:hover{color:var(--red)}
+.shot.laptop{background:none}
+.laptop svg{display:block;width:100%;height:auto}
+#map-views{margin-top:32px}
+#workshop-map{position:relative;overflow:hidden;height:360px;margin:0 0 16px}
+#map-route{position:relative;inset:auto;margin-top:12px;width:min(100%,440px)}
+.branch-pin,.credit{position:absolute;background:white}
+.branch-pin{transform:translate(-50%,-100%);border-radius:8px;box-shadow:0 3px 14px #10223840;font-size:13px;font-weight:600;white-space:nowrap;padding:12px 8px}
+.branch-pin:after{content:'';position:absolute;left:50%;bottom:-6px;background:var(--red);width:12px;height:12px;transform:translateX(-50%);border-radius:50%}
+.credit{right:0;bottom:0;padding:3px 6px;font-size:12px}
+#map-note{margin-bottom:10px}
+#panel .call-master{display:flex;align-items:center;justify-content:center;color:var(--red);min-height:44px;font-weight:600;text-align:center}
+#panel .draft-clear{color:var(--muted);font-size:14px;min-height:44px}
+#panel .copy-fallback{width:100%;min-height:125px;font:inherit}
+#panel .chips button{min-height:44px}
+#services.compact #catalog:empty{display:none}
+</style>
+  <style>.full-text{border-top:1px solid var(--rule)}
+.full-text:has(.folds){display:grid;grid-template-columns:34% minmax(0,1fr);gap:8%}
+.full-text h2{overflow-wrap:anywhere}
+.full-text h2+p{margin-top:20px;max-width:38ch;color:var(--muted)}
+.original{min-width:0;max-width:80ch;font-size:clamp(16px,1.2vw,20px);line-height:1.65;overflow-wrap:anywhere}
+.original.folds{max-width:none}
+.original :is(p,ol,ul,blockquote){margin:0 0 1em}
+.original h2,.original h3{margin:1.4em 0 .55em;font-size:clamp(23px,2vw,34px)}
+.original h3{font-size:1.17em;line-height:1.25}
+.original img{display:block;max-width:100%;height:auto;margin:24px auto}
+.original a{font-weight:600;text-decoration:underline;text-decoration-color:var(--red)}
+.original a:hover{color:var(--deep)}
+.original blockquote,.original .notice{border-left:3px solid var(--red);padding-left:1em}
+.original blockquote footer{background:none;color:var(--muted);padding:10px 0;font-size:.88em}
+.original .table-scroll{max-width:100%;overflow:auto;margin-block:22px}
+.original table{width:100%;border-collapse:collapse;font-size:clamp(14px,1.04vw,17px);line-height:1.45;text-align:left;background:white}
+.original th{background:var(--ink);color:white;font-weight:550}
+.original td,.original th{vertical-align:top;padding:15px;border-bottom:1px solid var(--rule)}
+.original tr:nth-child(even){background:color-mix(in srgb,var(--bg) 60%,white)}
+.folds td:last-child{font-weight:650}
+.original.directory .table-scroll{max-height:70vh}
+.directory th{position:sticky;top:0}
+.directory td:first-child{width:25%}
+.directory label{margin-bottom:12px}
+#archive-next{margin-top:32px}
+@media(max-width:850px){
+  .full-text:has(.folds){grid-template-columns:100%;gap:34px}
+  .original td,.original th{padding:10px 7px;hyphens:auto}
+  .original :is(ul,ol){padding-left:20px}
+  .folds th{font-size:13px}
+}
 </style>
 <!-- Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 
@@ -1014,10 +1065,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </header>
 <main id="main">
+  <section class="wrap block" id="missing" hidden><h1>Страница не найдена</h1><p>Проверьте ссылку или найдите технику в каталоге.</p><a class="text-link" href="#/rem/">Перейти к поиску →</a></section>
   <section id="top" class="hero a" aria-label="Ремонт техники и путь в мастерскую">
     <div class="visual">
-      <div class="scenes" aria-hidden="true"><video id="film" playsinline muted loop preload="auto" style="width:100%;height:100%;object-fit:cover" poster="assets/underdog-demo.jpg" src="https://underdog.shop/cdn/shop/videos/c/vp/68dc9433d46d4271b35bc781dbd1f587/68dc9433d46d4271b35bc781dbd1f587.HD-720p-4.5Mbps-99102746.mp4?v=0"></video></div>
-      <a href="https://underdog.shop/cdn/shop/videos/c/vp/26b3472378e04c09b494632a35ab1a94/26b3472378e04c09b494632a35ab1a94.HD-1080p-7.2Mbps-99102561.mp4?v=0" target="_blank" rel="noopener" style="position:absolute;">Видео Underdog ↗</a><div class="story" role="group" aria-label="Как техника попадает в сервис">
+      <div class="scenes" aria-hidden="true"><video id="film" playsinline muted loop preload="none" style="width:100%;height:100%;object-fit:cover" poster="assets/underdog-demo-0225076d5d5f.jpg" src="https://underdog.shop/cdn/shop/videos/c/vp/68dc9433d46d4271b35bc781dbd1f587/68dc9433d46d4271b35bc781dbd1f587.HD-720p-4.5Mbps-99102746.mp4?v=0"></video></div>
+      <a href="https://underdog.shop/cdn/shop/videos/c/vp/68dc9433d46d4271b35bc781dbd1f587/68dc9433d46d4271b35bc781dbd1f587.HD-720p-4.5Mbps-99102746.mp4?v=0" target="_blank" rel="noopener" style="position:absolute;">Видео Underdog ↗</a><div class="story" role="group" aria-label="Как техника попадает в сервис">
         <div class="progress">
           <button aria-label="Мастерская" aria-current="true"></button>
           <button aria-label="Ремонт техники"></button>
@@ -1043,15 +1095,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="extra"><span>Без номера телефона</span><button data-photo><svg class="icon"><use href="#camera"/></svg>Оценка по фото</button></div>
     </div>
   </section>
-<section id="choose"><div class="wrap"><div class="title"><h2>Что нужно починить?</h2><a href="#/rem/">Вся техника ↗</a></div><div id="devices"></div></div><div id="problem" aria-live="polite"></div></section>  <section class="wrap block" id="order">
+<section id="choose"><div class="wrap"><div class="title"><h2>Что нужно починить?</h2><a href="#/rem/">Вся техника ↗</a></div><div id="devices"></div></div><div id="repair-example" aria-live="polite"></div></section>  <section class="wrap block" id="order">
 <div class="order-head"><h2>Как вызвать мастера</h2><button class="btn red" data-step="0">Вызвать мастера <svg class="icon"><use href="#arrow"/></svg></button></div>
 <div class="journey"><button data-step="0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="51" rx="5"/><path d="M14 18H50M21 12h6"/><circle cx="32" cy="37" r="13"/><path class="accent" d="M24 37q4-5 8 0t8 0M42 12h1"/></svg><strong>1. Выберите технику</strong><span>Укажите прибор и марку, если её знаете.</span></button><button data-step="1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 46 10 55V18a9 9 0 0 1 9-9h27a9 9 0 0 1 9 9v19a9 9 0 0 1-9 9H22Z"/><path class="accent" d="M21 28h6l4-9 4 17 4-8h5"/></svg><strong>2. Опишите поломку</strong><span>Выберите симптом или опишите его своими словами.</span></button><button data-step="2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 25c0 14-20 33-20 33S12 39 12 25a20 20 0 1 1 40 0Z"/><circle class="accent" cx="32" cy="25" r="7"/></svg><strong>3. Укажите район</strong><span>Для начала хватит района или населённого пункта.</span></button><button data-step="3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="43" rx="6"/><path d="M8 24h48M20 6v12M44 6v12"/><path class="accent" d="m23 39 6 6 12-13"/></svg><strong>4. Выберите время</strong><span>Диспетчер уточнит адрес и подтвердит визит.</span></button></div></section><section class="wrap block faq" id="questions">
     <div><h2>Частые вопросы</h2><p>Сложно объяснить поломку? Покажите мастеру фото прибора или код ошибки.</p><button class="text-link" data-photo>Спросить по фото <svg class="icon"><use href="#camera"/></svg></button></div>
     <div>
       <details open><summary>Когда станет известна точная цена?</summary><p>Калькулятор показывает стоимость возможных работ без запчастей. Мастер проверит технику и согласует с вами итоговую сумму до начала ремонта.</p></details>
       <details><summary>Как передать технику в мастерскую?</summary><p>Небольшую технику можно привезти по одному из двух адресов в Могилёве. Возможность и стоимость забора из дома уточните по телефону до передачи. Для крупной техники можно запросить выезд мастера.</p></details>
-      <details><summary>Сколько стоит диагностика?</summary><p>При дальнейшем ремонте в сервисе отдельно оплачивать диагностику не нужно. Если решите отказаться от ремонта, стоимость осмотра зависит от техники и условий выезда. Уточните её при записи.</p></details>
-      <details><summary>Что делать, если ремонт по гарантии?</summary><p>Подготовьте квитанцию или гарантийный талон и свяжитесь с мастерской. Срок гарантии на работы зависит от вида ремонта и может достигать года.</p><a class="text-link" data-phone><span></span></a></details>
+      <details><summary>Сколько стоит диагностика?</summary><p>Перед записью уточните стоимость выезда и диагностики, в том числе при отказе от ремонта.</p></details>
+      <details><summary>Что делать, если ремонт по гарантии?</summary><p>Подготовьте квитанцию или гарантийный талон и свяжитесь с мастерской. Уточните срок и условия гарантии по вашей квитанции.</p><a class="text-link" data-phone><span></span></a></details>
       <details><summary>Где найти модель прибора?</summary><p>Посмотрите на заводскую наклейку или в паспорт. У стиральной машины наклейка часто находится на рамке люка, у холодильника — на внутренней стенке. Если не уверены в модели, приложите фото наклейки.</p><button class="text-link" data-photo>Добавить фото</button></details>
     </div>
   </section>
@@ -1068,9 +1120,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <h1>Конфиденциальность</h1>
     <div class="copy">
       <h2>Как работает демоверсия</h2>
-      <p>Выбор техники, сведения о поломке, фото и контактные данные остаются в памяти открытой страницы. Закрытие формы сохраняет черновик. Чтобы удалить его, перезагрузите страницу или нажмите «Готово» в конце оформления. Заявка не отправляется, время не бронируется.</p>
+      <p>Выбор техники, сведения о поломке, фото и контактные данные остаются в памяти открытой страницы. Закрытие формы сохраняет черновик. Чтобы удалить его, перезагрузите страницу или нажмите «Начать заново» в форме либо «Готово» в конце оформления. Заявка не отправляется, время не бронируется.</p>
       <h2>Внешние сервисы</h2>
-      <p>Сайт размещён на GitHub Pages. Для показа видео мастерской браузер обращается к сайту Underdog. Для показа карты браузер подключается к Google Картам. Если вы укажете точку отправления и нажмёте кнопку построения маршрута, этот адрес будет передан в Google Карты. Адрес из заявки для этого не используется. Ссылки на мессенджеры и магазин открывают внешние сервисы.</p>
+      <p>Сайт размещён на GitHub Pages. Для показа видео мастерской браузер обращается к сайту Underdog. Для показа карты браузер загружает фрагменты карты OpenStreetMap. Если вы укажете точку отправления и нажмёте кнопку построения маршрута, этот адрес будет передан в Google Карты. Адрес из заявки для этого не используется. Ссылки на мессенджеры и магазин открывают внешние сервисы.</p>
       <h2>Документ компании</h2>
       <p>На основном сайте ООО «Ателье ремонта» опубликовано положение об обработке персональных данных. Оно относится к работе компании. Выше описаны особенности этой демонстрационной страницы.</p>
       <a id="company-policy" class="text-link" target="_blank" rel="noopener noreferrer">Открыть политику компании <svg class="icon"><use href="#diagonal"/></svg></a>
@@ -1091,7 +1143,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p>Цены указаны за работу без запчастей. Точную стоимость мастер назовёт после диагностики.</p>
       <div class="rate-tools">
         <label class="field">Техника<select id="rate-type"><option value="">Все виды техники</option></select></label>
-        <label class="field">Работа или поломка<input type="search" id="rate-query" placeholder="Например, не сливает воду"></label>
+        <label class="field">Техника, марка или поломка<input type="search" id="rate-query" placeholder="Например, не сливает воду"></label>
       </div>
       <div id="rate-results" aria-live="polite"></div>
     </div>
@@ -1119,7 +1171,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <div>
         <h2>Нужен выезд?</h2>
-        <p>Работаем в Могилёве и области. Выберите технику и поломку, чтобы узнать стоимость. Район и удобное время можно указать после расчёта.</p>
+        <p>Работаем в Могилёве и области. Выберите технику и поломку. Если цены в списке нет, мастер уточнит стоимость по телефону.</p>
         <button class="btn red" data-start>Узнать стоимость <svg class="icon"><use href="#arrow"/></svg></button>
       </div>
     </div>
@@ -1127,23 +1179,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section class="paper" id="contacts">
     <div class="wrap block">
       <div class="section-top"><h2 tabindex="-1">Мастерские в Могилёве</h2><span id="hours"></span></div>
+      <div id="branches"></div>
       <div id="map-views" role="group" aria-label="Показать на карте"></div>
       <div class="map-panel">
-        <iframe id="workshop-map" allowfullscreen title="Мастерские в Могилёве на Google Картах" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <form id="map-route" aria-label="Маршрут до мастерской">
-          <label class="map-start">
-            <input id="map-origin" type="search" required maxlength="200" autocomplete="off" placeholder="Ваш адрес" aria-label="Адрес отправления" enterkeyhint="go">
+        <div id="workshop-map" hidden></div>
+        <p id="map-note" role="status">Карта недоступна. Адреса и ссылки на маршруты указаны выше.</p>
+        <p class="hint">При построении маршрута ваш адрес откроется в Google Картах.</p>
+        <form action="https://www.google.com/maps/dir/" method="get" target="_blank" rel="noopener noreferrer" id="map-route" aria-label="Маршрут до мастерской">
+          <input type="hidden" name="api" value="1"><label class="map-start">
+            <input name="origin" id="map-origin" type="search" required maxlength="200" autocomplete="off" placeholder="Ваш адрес" aria-label="Адрес отправления" enterkeyhint="go">
           </label>
           <label class="map-end">
             <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
-            <select id="map-destination" aria-label="Мастерская"></select>
+            <select name="destination" id="map-destination" aria-label="Мастерская"></select>
           </label>
           <button type="submit" aria-label="Построить маршрут" title="Построить маршрут"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <a target="_blank" rel="noopener noreferrer" aria-label="Открыть маршрут в Google Картах" title="Открыть маршрут в Google Картах" hidden><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+
         </form>
       </div>
 
-      <div id="branches"></div>
+
       <p id="reception" hidden>Перед поездкой уточните по телефону выбранной мастерской, принимают ли там вашу модель. Если техника уже в ремонте, подготовьте квитанцию.</p>
     </div>
   </section>
@@ -1164,10 +1219,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="demo-note">Демоверсия · Заявки не отправляются</div><div id="content"></div>
 </dialog>
 <script>
-(()=>{
-const services = [{"id":"washer","heading":"Ремонт стиральных машин","title":"Стиральная машина","category":"Стиральные машины","source":"/remont-stiralnyh-mashin-v-mogileve/","visit":true,"brands":["Samsung","LG","Атлант","Bosch","Indesit","Beko","Candy","Electrolux","AEG","Hansa","Gorenje","Siemens","Whirlpool","Vestel","Zanussi"],"issues":{"Не сливает воду":["blockage","pump"],"Шумит при отжиме":["object","bearings"],"Не нагревает воду":["sensor","heater"],"Протекает":["leak","seal"],"Не крутится барабан":["belt","motor"],"Не набирает воду":["valve"],"Не включается":["cable","board"]},"jobs":{"blockage":["Устранение засора",40],"pump":["Замена сливного насоса",60],"object":["Извлечение предмета без разборки",40],"bearings":["Замена подшипников и сальника",90],"sensor":["Замена датчика температуры",34],"heater":["Замена нагревателя",65],"leak":["Поиск и устранение течи",45],"seal":["Замена манжеты люка",60],"belt":["Замена приводного ремня",55],"motor":["Замена двигателя",60],"valve":["Замена заливного клапана",35],"cable":["Замена сетевого шнура",50],"board":["Ремонт платы управления",90]}},{"id":"fridge","heading":"Ремонт холодильников","title":"Холодильник","category":"Холодильники","source":"/remont-holodilnikov-v-mogileve/","visit":true,"brands":["Атлант","Samsung","LG","Bosch","Indesit","Liebherr","Beko","Haier","Gorenje","Ariston","Electrolux","Whirlpool","Siemens","Snaige","Midea","Nord","AEG","Hotpoint-Ariston","Daewoo","Candy","Maunfeld","Panasonic","Sharp"],"issues":{"Плохо охлаждает":["coolant","compressor"],"Внутри скапливается вода":["drain"],"Не включается":["relay","board"],"Шумит":["fan","compressor"],"Дверца неплотно закрывается":["seal"]},"jobs":{"coolant":["Заправка хладагентом",40,60],"compressor":["Замена компрессора",60,75],"drain":["Чистка дренажной системы",10,15],"relay":["Замена пускового реле",21,32],"board":["Замена блока управления",21,32],"fan":["Замена двигателя вентилятора",21,32],"seal":["Замена уплотнителя одной камеры",18,25]}},{"id":"dishwasher","heading":"Ремонт посудомоечных машин","title":"Посудомоечная машина","category":"Посудомоечные машины","source":"/remont-posudomoechnyh-mashin-v-mogileve/","visit":true,"brands":["Bosch","Electrolux","Siemens","Beko","Samsung","Hansa","Indesit","Whirlpool"],"issues":{"Не сливает воду":["blockage","pump"],"Не нагревает воду":["sensor","heater"],"Протекает":["seal","hose"],"Не запускает программу":["intake","valve"],"Плохо моет посуду":["spray","heater"],"Не открывается дверца":["lock"]},"jobs":{"blockage":["Устранение засора в шлангах",50,100],"pump":["Ремонт сливного узла",70,90],"sensor":["Работы с термодатчиком",60,95],"heater":["Работы с нагревательным элементом",70,140],"seal":["Замена уплотнителя",45,65],"hose":["Устранение повреждения шланга",45,70],"intake":["Чистка системы подачи воды",40,65],"valve":["Ремонт впускного клапана",60,95],"spray":["Чистка разбрызгивателя",50,70],"lock":["Ремонт блокировки двери",60,100]}},{"id":"coffee","heading":"Ремонт кофемашин","title":"Кофемашина","category":"Кофемашины","source":"/remont-kofemashin-v-mogileve/","visit":false,"brands":["De’Longhi","Philips","Saeco","Bosch","Jura","Krups"],"issues":{"Пора удалить накипь":["descale"],"Не взбивает молоко":["milk","rings"],"Не мелет зёрна":["grinder"],"Кофе течёт по каплям":["spout","pump"]},"jobs":{"descale":["Удаление накипи, до 1 л раствора",20],"milk":["Чистка молочной системы от накипи",20],"rings":["Замена двух уплотнителей капучинатора",10],"grinder":["Обслуживание кофемолки",40],"spout":["Промывка носиков подачи кофе",10],"pump":["Обслуживание помпы с заменой уплотнителей",30]}},{"id":"tv","heading":"Ремонт телевизоров","title":"Телевизор","category":"Телевизоры","source":"/remont-televizorov-v-mogileve/","visit":true,"brands":["Samsung","LG","Philips","Sony","Horizont","Витязь","Xiaomi"],"issues":{"Нужен ремонт ЖК-телевизора 32″":["lcd32"],"Нужен ремонт ЖК-телевизора 40–42″":["lcd42"],"Нужен ремонт ЖК-телевизора от 48″":["lcd48"],"Нужна настройка":["setup"]},"jobs":{"lcd32":["Ремонт ЖК-телевизора 32″",60],"lcd42":["Ремонт ЖК-телевизора 40–42″",80],"lcd48":["Ремонт ЖК-телевизора от 48″",100],"setup":["Выезд и настройка за час работы",35]}},{"id":"microwave","heading":"Ремонт микроволновок","title":"Микроволновка","category":"Микроволновки","source":"/remont-mikrovolnovok-v-mogileve/","brands":["Samsung","LG","Bosch","Panasonic","Gorenje","Horizont"],"issues":{"Не греет":[],"Не крутится поддон":[],"Не включается":[]},"jobs":{}},{"id":"vacuum","heading":"Ремонт пылесосов","title":"Пылесос","category":"Пылесосы","source":"/remont-pylesosov/","brands":["Samsung","LG","Bosch","Philips","Dyson","Thomas"],"issues":{"Плохо всасывает":[],"Не включается":[],"Сильно шумит":[]},"jobs":{}},{"id":"robot","heading":"Ремонт роботов-пылесосов","title":"Робот-пылесос","category":"Роботы-пылесосы","source":"/remont-robotov-pylesosov/","brands":["Xiaomi","Roborock","Dreame","iRobot","Philips","Samsung"],"issues":{"Не находит базу":[],"Не крутится щётка":[],"Не заряжается":[]},"jobs":{}},{"id":"oven","heading":"Ремонт духовых шкафов","title":"Духовой шкаф","category":"Духовые шкафы","source":"/remont-duhovyh-shkafov-v-mogileve/","brands":["Bosch","Electrolux","Hansa","Gorenje","Gefest","Beko"],"issues":{"Не греет":[],"Не включается":[],"Не держит температуру":[]},"jobs":{}},{"id":"stove","heading":"Ремонт плит и варочных панелей","title":"Плита или варочная панель","category":"Плиты и варочные панели","source":"/remont-gazovyx-plit-v-mogileve/","brands":["Gefest","Gorenje","Electrolux","Hansa","Beko","Bosch"],"issues":{"Не работает конфорка":[],"Не реагирует панель":[],"Не работает поджиг":[]},"jobs":{}},{"id":"computer","heading":"Ремонт компьютеров, ноутбуков и моноблоков","title":"Компьютер, ноутбук или моноблок","category":"Компьютеры и ноутбуки","source":"/remont-kompyuterov-i-noutbukov-i-monoblokov-v-mogileve/","pricePath":"/remont-kompyuterov-v-mogileve/","brands":["Lenovo","Acer","HP","Asus","Dell","Apple"],"issues":{"Не загружается":[],"Сильно греется":["clean"],"Разбит экран ноутбука":["matrix"],"Залили ноутбук":["spill"],"Нужно восстановить данные":["restore"],"Нужно установить Windows":["windows"],"Нужен ремонт монитора":["monitor"],"Не включается":[]},"jobs":{"clean":["Чистка с разборкой и заменой термопасты",25],"matrix":["Замена матрицы ноутбука",20],"spill":["Чистка ноутбука после попадания жидкости",30],"restore":["Восстановление данных",25],"windows":["Установка Windows, программ и драйверов",25],"monitor":["Ремонт монитора",40]}},{"id":"small","heading":"Ремонт мультиварок","title":"Мультиварка","category":"Мультиварки","source":"/remont-multivarok-v-mogileve/","brands":["Redmond","Polaris","Philips","Tefal","Moulinex"],"issues":{"Не нагревается":[],"Не включается":[],"Не работает таймер":[]},"jobs":{}},{"id":"grinder","heading":"Ремонт мясорубок","title":"Мясорубка","category":"Мясорубки","source":"/remont-myasorubok-v-mogileve/","brands":["Bosch","Philips","Moulinex","Kenwood","Panasonic"],"issues":{"Не включается":[],"Не крутится шнек":[],"Громко работает":[]},"jobs":{}},{"id":"welder","title":"Сварочный аппарат","category":"Сварочные аппараты","heading":"Ремонт сварочных аппаратов","source":"/remont-svarochnyx-apparatov/","brands":[],"issues":{"Не включается":[],"Не работают кнопки":[],"Не подаётся проволока":[]},"jobs":{}},{"id":"handyman","title":"Мастер на час","category":"Мастер на час","heading":"Мастер на час","source":"/master-na-chas/","brands":[],"issues":{"Подключить стиральную машину":[],"Подключить посудомоечную машину":[],"Отремонтировать сливной бачок":[],"Устранить засор":[]},"jobs":{}},{"id":"boiler","title":"Водонагреватель","category":"Водонагреватели","heading":"Ремонт водонагревателей","source":"/remont-vodonagrevatelej-v-mogileve/","brands":[],"issues":{"Не нагревает воду":[],"Протекает":[],"Не включается":[],"Есть повреждение корпуса":[]},"jobs":{},"note":"Укажите марку и модель бойлера, если знаете. Мастер согласует выезд и назовёт стоимость после диагностики."}];
-const blog = {"topics":{"/vidy-polomok-bytovoj-texniki/":"Виды поломок","/poleznye-stati/":"Полезные статьи","/uxod-za-bytovoj-texnikoj/":"Уход за техникой","/arhiv/":"Архив"},"articles":[{"path":"/ne-slivaetsya-voda-u-stiralnoj-mashiny/","topic":"/vidy-polomok-bytovoj-texniki/","service":"washer","issue":"Не сливает воду","title":"В стиральной машине осталась вода","intro":"Машина остановилась до отжима, а за стеклом люка всё ещё видна вода. Какие детали помогут мастеру разобраться в причине?","sections":[["На каком этапе всё остановилось?","Вспомните, успела ли машина перейти от стирки к полосканию. Посмотрите, какая программа выбрана и нет ли на дисплее отметки об остановке с водой. Название этого режима можно сверить с инструкцией к модели."],["Что было слышно?","Если перед остановкой машина гудела или вода уходила медленнее обычного, расскажите об этом мастеру. Если на дисплее остался код, сфотографируйте экран целиком. Повторять цикл ради записи не нужно."],["Почему в расчёте две цены?","Мастер может обнаружить засор или неисправность сливного насоса. В первом случае нужна чистка, во втором может понадобиться замена насоса. В расчёте эти работы показаны отдельно. Какая из них нужна, станет ясно после осмотра."]]},{"path":"/chto-delat-esli-perestal-morozit-xolodilnik/","topic":"/vidy-polomok-bytovoj-texniki/","service":"fridge","issue":"Плохо охлаждает","title":"Холодильник стал хуже охлаждать","intro":"В верхней камере стало тепло, а морозилка работает как прежде? Для диагностики важно понять, в каком отделении изменилась температура.","sections":[["Сравните отделения","Запишите, что изменилось в холодильной и морозильной камерах по отдельности. Если есть дисплей, сохраните снимок показаний. Уточните по инструкции, показывает ли он фактическую температуру или заданное значение."],["Вспомните, когда стало теплее","Отметьте, возникла проблема внезапно или охлаждение ослабевало несколько дней. Вспомните, меняли ли вы режим работы, плотно ли закрывается дверца и как часто теперь слышен мотор."],["Что войдёт в оценку","В прайсе есть заправка хладагентом и замена компрессора. По одной температуре выбрать работу нельзя. Передайте мастеру модель и наблюдения по обеим камерам."]]},{"path":"/posudomojka-ploho-moet/","topic":"/poleznye-stati/","service":"dishwasher","issue":"Плохо моет посуду","title":"Почему посуда остаётся грязной после мойки","intro":"Остатки еды на верхней полке и жирная плёнка на всей посуде — разные жалобы. Вот как описать результат мойки.","sections":[["Где остались следы?","Сравните посуду из верхней и нижней корзин. Если загрязнения остались только с одной стороны, вспомните, как стояли крупные тарелки и кастрюли. Фотография загрузки поможет показать расположение посуды."],["Какая программа была выбрана?","Запишите название программы, тип моющего средства и то, завершился ли цикл как обычно. Если раньше на том же режиме посуда была чистой, укажите, когда заметили изменения."],["Что уточнит мастер","При такой жалобе мастер может проверить разбрызгиватель и нагрев воды. В расчёте можно сравнить стоимость чистки разбрызгивателя и работ с нагревательным элементом."]]},{"path":"/kofemashina-udalenie-nakipi/","topic":"/uxod-za-bytovoj-texnikoj/","service":"coffee","issue":"Пора удалить накипь","title":"Кофемашина просит удалить накипь","intro":"Если на экране появилась просьба об очистке, сначала уточните, какую процедуру предлагает машина.","sections":[["Сохраните текст сообщения","Промывка молочной системы и удаление накипи — отдельные процедуры. Сфотографируйте надпись или значок и найдите соответствующий раздел в инструкции именно к вашей модели."],["Подготовьте сведения для мастерской","Запишите марку и модель, когда в последний раз удаляли накипь и вернулось ли сообщение сразу после очистки. Если цикл прервался, укажите, на каком этапе это произошло."],["Как узнать стоимость","Для удаления накипи в прайсе указан объём раствора. Уточните в мастерской, какой объём потребуется вашей модели и куда удобнее привезти кофемашину."]]},{"path":"/perestal-krutitsya-baraban-stiralnoj-mashiny/","topic":"/vidy-polomok-bytovoj-texniki/","service":"washer","issue":"Не крутится барабан","title":"Барабан стиральной машины перестал вращаться","intro":"Для мастера есть разница между остановкой в начале стирки и отсутствием быстрого отжима в конце.","sections":[["Вспомните последний цикл","Машина набрала воду? Барабан успел сделать несколько оборотов или всё время стоял на месте? Если стирка шла обычно и пропал только отжим, сообщите именно об этом."],["Что указать в описании","Полезны название программы, примерная загрузка и сообщение на дисплее. Напишите, например, что на быстрой стирке машина набрала воду, барабан остался на месте, а через минуту на дисплее появился код."],["Какие работы возможны","В расчёте приведены замена ремня и замена двигателя. Применимость этих работ зависит от устройства конкретной модели, поэтому приложите снимок наклейки с её обозначением."]]},{"path":"/slomalsya-podshipnik-v-stiralnoj-mashine/","topic":"/poleznye-stati/","service":"washer","issue":"Шумит при отжиме","title":"Гул при отжиме. Дело в подшипниках?","intro":"Шум на высоких оборотах сам по себе ещё не подтверждает износ подшипников. Для расчёта достаточно описать звук.","sections":[["Как меняется звук","Вспомните, был ли слышен ровный гул, отдельные удары или скрежет. Отметьте, усиливался ли звук при разгоне барабана и исчезал ли после отжима."],["Когда шум появился","Если он нарастал от стирки к стирке, скажите об этом. Если звук возник внезапно после одной загрузки, вспомните, какие вещи были в барабане."],["Как читать расчёт","Извлечение постороннего предмета без разборки и замена подшипников с сальником стоят по-разному. Сравните варианты, а причину шума мастер уточнит при осмотре."]]},{"path":"/voda-v-holodilnike/","topic":"/uxod-za-bytovoj-texnikoj/","service":"fridge","issue":"Внутри скапливается вода","title":"Под ящиками холодильника собирается вода","intro":"Уже несколько раз вытирали дно камеры, а лужица появляется снова? Отметьте место и частоту её появления.","sections":[["Где появляется вода","Посмотрите, видны ли капли на задней стенке, под нижним ящиком или рядом с дверцей. Сделайте общий снимок камеры и крупный план участка, где обычно собирается вода."],["Как часто это повторяется","Отметьте, через сколько времени вода появляется снова и заметили ли вы изменения в охлаждении. Для ухода за камерой подойдёт раздел об очистке в инструкции производителя."],["Что можно оценить заранее","В расчёте указана стоимость чистки дренажной системы. Прежде чем согласовать её, мастер уточнит, откуда поступает вода и подходит ли эта работа для вашей модели."]]},{"path":"/ne-otzhimaet-odezhdu-stiralnaya-mashina/","topic":"/vidy-polomok-bytovoj-texniki/","title":"Машина закончила стирку, но бельё мокрое","intro":"Посмотрите, осталась ли в барабане вода. От этого зависит, какую поломку выбрать при обращении.","sections":[["Вода видна через стекло","Если программа остановилась с водой, проверьте название режима на панели. Запишите сообщение на дисплее. Для расчёта выберите «Не сливает воду», если машина должна была слить воду и не сделала этого."],["Воды нет, а вещи тяжёлые","Посмотрите, какую скорость отжима вы выбрали. Вспомните, вращался ли барабан во время самой стирки и начался ли разгон в конце программы. Отдельно отметьте, если это происходит только с одной большой вещью."],["Как описать проблему","Например, «Вода ушла, барабан несколько раз повернулся, но до обычной скорости не разогнался». Выберите другую проблему и добавьте это описание, если в списке нет подходящего варианта."]],"service":"washer"},{"path":"/kogda-nuzhna-zamena-kompresora-xolodilnika/","topic":"/vidy-polomok-bytovoj-texniki/","title":"Когда холодильнику нужна замена компрессора","intro":"Холодильник стал громче работать или в нём потеплело? Эти два наблюдения ведут к разным вариантам расчёта.","sections":[["Если изменился звук","Вспомните, когда слышен шум и как долго он длится. Уточните, сохранилась ли привычная температура в камерах. В расчёте для шума есть работы и с вентилятором, и с компрессором."],["Если стало теплее","Запишите показания для обеих камер. Если температура изменилась только в одном отделении, обязательно отметьте это. Само по себе слабое охлаждение не подтверждает поломку компрессора."],["О чём спросить после осмотра","Попросите мастера объяснить, что показала диагностика, сколько стоит работа и сколько будет стоить деталь для вашей модели. Сравнить варианты до осмотра можно по основному признаку."]],"choices":["Плохо охлаждает","Шумит"],"service":"fridge"},{"path":"/kogda-nuzhna-zapravka-xolodilnika-freonom/","topic":"/vidy-polomok-bytovoj-texniki/","title":"Когда нужна заправка холодильника хладагентом","intro":"Если продукты стали хуже охлаждаться, сначала стоит выяснить причину. Одного этого признака недостаточно, чтобы заказать заправку.","sections":[["Опишите, как менялась температура","Укажите, в какой камере потеплело и как быстро это произошло. При наличии дисплея уточните по инструкции, показывает ли он заданную температуру или текущую."],["Расскажите о предыдущем ремонте","Если холодильник уже заправляли, найдите квитанцию. Мастеру пригодятся дата работ и сведения о том, когда снова стало теплее."],["Что уточнить в смете","Спросите, подтвердил ли осмотр необходимость заправки, найдена ли причина потери хладагента и какие работы входят в цену. В предварительном расчёте показаны разные возможные работы при слабом охлаждении."]],"issue":"Плохо охлаждает","service":"fridge"},{"path":"/uxod-za-stiralnoj-mashinoj/","topic":"/uxod-za-bytovoj-texnikoj/","title":"Уход за стиральной машиной после стирки","intro":"Вода задерживается в складках манжеты, а в лотке остаётся порошок. Как составить короткий список ухода для своей модели?","sections":[["После выгрузки белья","Осмотрите складки уплотнителя у люка и лоток. Отметьте, где чаще остаются вода и следы средства. В инструкции к машине найдите раздел об уходе за этими деталями."],["Если порошок остаётся в лотке","Сверьте выбранный отсек, дозировку на упаковке и программу. Посмотрите, какие части лотка производитель разрешает снимать для промывки."],["Когда пригодится консультация","Если после обычного ухода вода по-прежнему остаётся в барабане или появляется на полу, сфотографируйте место и выберите соответствующую поломку на странице ремонта."]],"service":"washer"},{"path":"/pravila-chistki-elektricheskoj-plity/","topic":"/uxod-za-bytovoj-texnikoj/","title":"Как подобрать уход для электрической плиты","intro":"Для начала выясните, из чего сделана поверхность. Название материала обычно есть в паспорте плиты или в описании модели.","sections":[["Сверьте обозначение модели","В инструкции найдите раздел об очистке. Для конфорок, панели управления и рамки могут быть отдельные рекомендации. Запишите их по зонам."],["Сравните средство с инструкцией","Проверьте, указана ли ваша поверхность на упаковке средства и разрешён ли такой способ очистки производителем плиты. Обратите внимание на ограничения для абразивов и скребков."],["Если на панели осталось пятно","Сделайте снимок при дневном свете и отметьте, когда появился след. Если вместе с этим перестала реагировать панель, опишите изменение в заявке."]],"service":"stove"},{"path":"/sovremennye-igrovye-konsoli-dlya-televizora/","topic":"/poleznye-stati/","title":"Как подобрать игровую консоль к телевизору","intro":"Перед покупкой составьте список устройств, которые уже подключены к телевизору. Так вы узнаете, какие входы остались свободны.","sections":[["Начните с модели телевизора","Найдите в инструкции таблицу входов. Выпишите, какие разрешения и частоты поддерживает каждый из них. Сопоставьте эту таблицу с режимами выбранной консоли."],["Учтите звук и расположение","Если к телевизору уже подключены приставка и звуковая панель, отметьте занятые разъёмы. Измерьте расстояние от места для консоли до телевизора с учётом прокладки кабеля."],["Перед обращением за настройкой","Запишите обозначения обоих устройств и номер выбранного входа. Уточните, появляется ли меню телевизора и какое сообщение видно при переключении источника."]],"service":"tv"},{"path":"/vybiraem-morozilnyj-lar-dlya-doma/","topic":"/poleznye-stati/","title":"Как выбрать морозильный ларь для дома","intro":"Начните с размеров места и способа хранения продуктов. Заявленный объём не показывает, удобно ли будет доставать нужную упаковку.","sections":[["Проверьте размеры с открытой крышкой","Измерьте нишу, дверные проёмы и высоту до полок над ларём. Для каждой модели сверьте по инструкции высоту с открытой крышкой и необходимые зазоры."],["Продумайте хранение","Составьте список того, что покупаете чаще всего. Оцените, сколько мелких упаковок поместится в корзинах, а сколько крупных придётся хранить на дне."],["Сравните условия эксплуатации","Для помещения без отопления проверьте допустимую температуру по паспорту модели. Сравните способ размораживания и доступ к сливу на выбранном месте."]]},{"path":"/vybiraem-nastolnuyu-elektropech/","topic":"/poleznye-stati/","title":"Как выбрать настольную электропечь","intro":"Возьмите размеры формы, в которой обычно готовите. Это удобная отправная точка для сравнения полезного пространства внутри печей.","sections":[["Поместится ли любимая форма","Измерьте ширину с ручками, глубину и высоту с крышкой. Сравните их с размерами камеры и штатного противня. Уточните, сколько положений есть у решётки."],["Куда будет открываться дверца","Сравните глубину печи при открытой дверце со свободным местом на столешнице. Проверьте в инструкции требования к размещению и зазорам."],["Выберите режимы под блюда","Запишите три блюда, которые будете готовить чаще всего. Для каждого проверьте нужную температуру, варианты нагрева и максимальное время таймера."]]},{"path":"/brendy-bytovoj-texniki-i-ix-opisaniya/","topic":"/poleznye-stati/","title":"Как найти марку и модель бытовой техники","intro":"Для обращения в сервис полезно знать и название бренда, и полное обозначение модели. Два внешне одинаковых прибора могут отличаться последними буквами в маркировке.","sections":[["Где искать обозначение","Начните с паспорта или гарантийного талона. На стиральной машине наклейка часто видна у люка, а на холодильнике — внутри камеры."],["Что записать","Сохраните обозначение рядом со словом Model вместе с буквами после дефиса и косой черты. Если не уверены, какое поле нужно, сфотографируйте наклейку целиком."],["Как найти свою марку в каталоге","Выберите вид техники, затем марку. Например, у Samsung есть отдельные страницы для стиральных машин и холодильников. Если марки в списке нет, выберите «Другая марка» и впишите её вместе с моделью."]]},{"path":"/sensornyj-kontrol-sushki-duo-tronic/","topic":"/arhiv/","published":"2021-01-04","title":"Как работает сушка DUO-Tronic","intro":"Две одинаковые по весу загрузки могут сохнуть разное время. В подборке о сушильных машинах разбирали, как автоматика учитывает остаточную влажность.","sections":[["Таймер или датчики","В режиме по времени цикл заканчивается через заданный интервал. В автоматическом режиме пользователь выбирает, насколько сухим должно быть бельё. Например, вещи под утюг могут остаться чуть влажными."],["Что измеряет машина","В описанной системе DUO-Tronic один датчик следит за температурой, другой — за влажностью белья. Длительность цикла меняется в зависимости от показаний."],["Как сравнивать программы","Сверьте режим, тип ткани и допустимую загрузку в инструкции конкретной модели. Максимальная вместимость для хлопка может отличаться от лимита для деликатных вещей."]]},{"path":"/brend-bytovoj-texniki-jackys-predstavil-pervyj-v-rossii-xolodilnik-so-vstroennym-vakuumatorom/","topic":"/arhiv/","published":"2020-12-25","title":"Зачем холодильнику Jacky’s вакууматор","intro":"В модели JR FI526V производитель разместил устройство для вакуумной упаковки прямо в холодильнике. Вспоминаем, как была устроена эта функция.","sections":[["Как устроена упаковка","Край совместимого пакета помещали в специальный отсек. Встроенный механизм удалял воздух и запечатывал пакет. Отдельный прибор на столешнице для этого не требовался."],["Какие функции стоит различать","Вакууматор работает с пакетом. Регулировка влажности и охлаждение относятся к отделениям холодильника. При обращении в сервис полезно уточнить, какая именно функция перестала работать, и назвать модель JR FI526V."]],"service":"fridge"},{"path":"/novinka-na-ifa-2020-stiralnaya-mashina-s-odnoj-knopkoj/","topic":"/arhiv/","published":"2020-12-24","title":"Candy Nova с одной кнопкой на IFA 2020","intro":"На выставке IFA 2020 компания Candy показала стиральную машину Nova. На корпусе осталась одна кнопка, а выбор программ перенесли в смартфон.","sections":[["Как выбирали режим","Кнопка на машине включала дистанционное управление. В приложении hOn можно было выбрать программу, а функция Snap&Wash предлагала режим по фотографии белья."],["Что проверить владельцу","Описание относится к презентации 2020 года. Если машина включается, но не реагирует на приложение, запишите модель, версию приложения и сообщение на экране. Это поможет отличить проблему подключения от остановки цикла стирки."]],"service":"washer"},{"path":"/whirlpool-predstavil-chetyrexdvernyj-xolodilnik-w-collection-4-doors/","topic":"/arhiv/","published":"2020-12-24","title":"Четыре двери Whirlpool W Collection","intro":"В холодильнике W Collection 4 Doors часть морозильной камеры можно было использовать для охлаждения продуктов. Разбираем, чем отличались его отделения.","sections":[["Зона с меняющимся режимом","В отсеке Convertible Space можно было изменить температурный режим. Это позволяло временно расширить холодильную зону, сохранив отдельное место для замороженных продуктов."],["Если температура изменилась","Сначала выясните, о каком отделении идёт речь. Запишите выбранный режим Convertible Space и показания остальных камер. При описании неисправности укажите, где именно стало теплее."]],"service":"fridge"},{"path":"/kompaniya-bsh-predstavila-kuxonnye-mashiny-bosch/","topic":"/arhiv/","published":"2020-12-24","title":"Кухонные машины Bosch MUM Serie 2","intro":"Компания BSH представила компактную линейку для небольших кухонь. На двух примерах из обзора видно, почему одного названия серии мало для выбора машины.","sections":[["Две модели одной серии","У MUMS2EW00 в обзоре указаны мощность 700 Вт и четыре скорости. У MUMS2MV00 — 900 Вт и семь скоростей. Внешне похожие модели различались и возможностями регулировки."],["На что смотреть в комплекте","Для теста, крема и нарезки нужны разные насадки. Если подбираете аксессуар к уже купленной машине, сверяйте совместимость по полному обозначению модели на табличке прибора."]]},{"path":"/luchshie-32-dyujmovye-televizory-2020-goda/","topic":"/arhiv/","published":"2020-12-23","title":"Телевизоры 32 дюйма в обзоре 2020 года","intro":"В старой подборке сравнивали телевизоры для кухни, спальни и дачи. Вернёмся к двум моделям, чтобы показать, какие различия были важны при одинаковой диагонали.","sections":[["Телевизор для эфирных каналов","В бюджетной части обзора рассматривали Polarline 32PL12TC с экраном HD и центральной подставкой. Для небольшой кухни имели значение ширина опоры, доступность разъёмов и угол обзора."],["Модель с приложениями","В подборке Smart TV упоминался TCL L32S6400 с Android. Если такой телевизор уже стоит дома, перед покупкой приставки проверьте, какие приложения сегодня поддерживает установленная версия системы."],["Как пользоваться архивом","Цены и места в рейтинге относились к 2020 году. Для обращения в сервис запишите полный индекс модели и укажите, появляется ли меню при включении."]],"service":"tv"}]};
-const company = {"name":"Мастер Тут","region":"Могилёв и область","currency":"BYN","phone":"+375 29 577-75-30","email":"mail.mastertut@gmail.com","telegram":"https://t.me/Master_tut_Mogilev","whatsapp":"https://wa.me/375295777530","viber":"https://connect.viber.com/business/2ad10e4e-f377-11ef-bb38-222b60956cb9","site":"https://mogilev-remont.by","parts":"https://www.master-parts.by/","legalName":"ООО «Ателье ремонта»","unp":"791042082","hours":"Пн–пт 9:00–18:00","visitIntervals":[[9,12],[12,15],[15,19]],"branches":[{"address":"ул. Гончарная, 2","note":"На территории «Рембыттехники»","phone":"+375 29 577-75-30","otherPhones":["+375 44 577-70-76","+375 222 72-72-11"],"coordinates":[53.8805075,30.3263929]},{"address":"ул. Якубовского, 23","phone":"+375 44 734-00-88","otherPhones":["+375 33 336-17-29","+375 222 33-00-88"],"coordinates":[53.917457,30.3138327]}]};
+(()=>{const archive={"/":{},"/rem/":{},"/remont-kompyuterov-v-mogileve/":{},"/remont-vodonagrevatelej-v-mogileve/":{},"/remont-xolodilnikov-ariston-v-mogileve/":{},"/remont-kompyuterov-i-noutbukov-i-monoblokov-v-mogileve/":{},"/master-na-chas/":{},"/remont-stiralnyx-mashin-aeg-v-mogileve/":{},"/remont-stiralnyx-mashin-electrolux-v-mogileve/":{},"/remont-stiralnyx-mashin-candy-v-mogileve/":{},"/remont-stiralnyx-mashin-bosch-v-mogileve/":{},"/remont-stiralnyx-mashin-beko-v-mogileve/":{},"/remont-stiralnyx-mashin-gorenje-v-mogileve/":{},"/remont-stiralnyx-mashin-hansa-v-mogileve/":{},"/remont-stiralnyx-mashin-indesit-v-mogileve/":{},"/remont-stiralnyx-mashin-lg-v-mogileve/":{},"/remont-stiralnyx-mashin-samsung-v-mogileve/":{},"/remont-stiralnyx-mashin-siemens-v-mogileve/":{},"/remont-stiralnyx-mashin-vestel-v-mogileve/":{},"/remont-stiralnyx-mashin-whirlpool-v-mogileve/":{},"/remont-stiralnyx-mashin-zanussi-v-mogileve/":{},"/remont-stiralnyx-mashin-atlant-v-mogileve/":{},"/remont-xolodilnikov-liebherr-v-mogileve/":{},"/remont-xolodilnikov-indesit-v-mogileve/":{},"/remont-xolodilnikov-haier-v-mogileve/":{},"/remont-xolodilnikov-gorenje-v-mogileve/":{},"/remont-xolodilnikov-bosch-v-mogileve/":{},"/remont-xolodilnikov-beko-v-mogileve/":{},"/remont-xolodilnikov-aeg-v-mogileve/":{},"/remont-xolodilnikov-electrolux-v-mogileve/":{},"/remont-xolodilnikov-hotpoint-ariston-v-mogileve/":{},"/remont-xolodilnikov-daewoo-v-mogileve/":{},"/remont-xolodilnikov-candy-v-mogileve/":{},"/remont-xolodilnikov-nord-v-mogileve/":{},"/remont-xolodilnikov-midea-v-mogileve/":{},"/remont-xolodilnikov-maunfeld-v-mogileve/":{},"/remont-xolodilnikov-panasonic-v-mogileve/":{},"/remont-xolodilnikov-lg-v-mogileve/":{},"/remont-xolodilnikov-samsung-v-mogileve/":{},"/remont-xolodilnikov-sharp-v-mogileve/":{},"/remont-xolodilnikov-siemens-v-mogileve/":{},"/remont-xolodilnikov-snaige-v-mogileve/":{},"/remont-xolodilnikov-atlant-v-mogileve/":{},"/remont-xolodilnikov-whirlpool-v-mogileve/":{},"/blog/":{"items":["/pravila-chistki-elektricheskoj-plity/","/slomalsya-podshipnik-v-stiralnoj-mashine/","/ne-otzhimaet-odezhdu-stiralnaya-mashina/","/ne-slivaetsya-voda-u-stiralnoj-mashiny/","/luchshie-32-dyujmovye-televizory-2020-goda/","/perestal-krutitsya-baraban-stiralnoj-mashiny/","/ne-vklyuchaetsya-i-perestal-rabotat-xolodilnik/","/chto-delat-esli-perestal-morozit-xolodilnik/","/kogda-nuzhna-zamena-kompresora-xolodilnika/","/kogda-nuzhna-zapravka-xolodilnika-freonom/","/vybiraem-morozilnyj-lar-dlya-doma/"]},"/remont-stiralnyh-mashin-v-mogileve/":{},"/remont-televizorov-v-mogileve/":{},"/remont-mikrovolnovok-v-mogileve/":{},"/remont-gazovyx-plit-v-mogileve/":{},"/remont-duhovyh-shkafov-v-mogileve/":{},"/remont-multivarok-v-mogileve/":{},"/remont-pylesosov/":{},"/remont-posudomoechnyh-mashin-v-mogileve/":{},"/remont-kofemashin-v-mogileve/":{},"/kontakty/":{},"/politika-konfidencialnosti/":{},"/remont-holodilnikov-v-mogileve/":{},"/sensornyj-kontrol-sushki-duo-tronic/":{"published":"2021-01-04"},"/whirlpool-predstavil-chetyrexdvernyj-xolodilnik-w-collection-4-doors/":{"published":"2020-12-24"},"/sovremennye-igrovye-konsoli-dlya-televizora/":{"published":"2020-12-23"},"/uxod-za-stiralnoj-mashinoj/":{"published":"2020-12-22"},"/kompaniya-bsh-predstavila-kuxonnye-mashiny-bosch/":{"published":"2020-12-24"},"/luchshie-32-dyujmovye-televizory-2020-goda/":{"published":"2020-12-23"},"/pravila-chistki-elektricheskoj-plity/":{"published":"2020-12-22"},"/vybiraem-morozilnyj-lar-dlya-doma/":{"published":"2021-01-04"},"/vybiraem-nastolnuyu-elektropech/":{"published":"2021-01-04"},"/brend-bytovoj-texniki-jackys-predstavil-pervyj-v-rossii-xolodilnik-so-vstroennym-vakuumatorom/":{"published":"2020-12-25"},"/novinka-na-ifa-2020-stiralnaya-mashina-s-odnoj-knopkoj/":{"published":"2020-12-24"},"/brendy-bytovoj-texniki-i-ix-opisaniya/":{"published":"2020-12-24"},"/chto-delat-esli-perestal-morozit-xolodilnik/":{"published":"2023-12-23"},"/vidy-polomok-bytovoj-texniki/":{"items":["/slomalsya-podshipnik-v-stiralnoj-mashine/","/ne-slivaetsya-voda-u-stiralnoj-mashiny/","/ne-otzhimaet-odezhdu-stiralnaya-mashina/","/perestal-krutitsya-baraban-stiralnoj-mashiny/","/ne-vklyuchaetsya-i-perestal-rabotat-xolodilnik/","/chto-delat-esli-perestal-morozit-xolodilnik/","/kogda-nuzhna-zamena-kompresora-xolodilnika/","/kogda-nuzhna-zapravka-xolodilnika-freonom/"]},"/poleznye-stati/":{"items":["/slomalsya-podshipnik-v-stiralnoj-mashine/","/ne-slivaetsya-voda-u-stiralnoj-mashiny/","/ne-otzhimaet-odezhdu-stiralnaya-mashina/","/perestal-krutitsya-baraban-stiralnoj-mashiny/","/vybiraem-morozilnyj-lar-dlya-doma/","/sensornyj-kontrol-sushki-duo-tronic/","/vybiraem-nastolnuyu-elektropech/","/brend-bytovoj-texniki-jackys-predstavil-pervyj-v-rossii-xolodilnik-so-vstroennym-vakuumatorom/","/novinka-na-ifa-2020-stiralnaya-mashina-s-odnoj-knopkoj/","/brendy-bytovoj-texniki-i-ix-opisaniya/"]},"/uxod-za-bytovoj-texnikoj/":{"items":["/kogda-nuzhna-zamena-kompresora-xolodilnika/","/kogda-nuzhna-zapravka-xolodilnika-freonom/","/uxod-za-stiralnoj-mashinoj/"]},"/kogda-nuzhna-zamena-kompresora-xolodilnika/":{"published":"2023-12-23"},"/kogda-nuzhna-zapravka-xolodilnika-freonom/":{"published":"2023-12-22"},"/ne-otzhimaet-odezhdu-stiralnaya-mashina/":{"published":"2023-12-24"},"/ne-slivaetsya-voda-u-stiralnoj-mashiny/":{"published":"2023-12-24"},"/perestal-krutitsya-baraban-stiralnoj-mashiny/":{"published":"2023-12-24"},"/remont-myasorubok-v-mogileve/":{},"/remont-robotov-pylesosov/":{},"/remont-svarochnyx-apparatov/":{},"/slomalsya-podshipnik-v-stiralnoj-mashine/":{"published":"2023-12-24"},"/ne-vklyuchaetsya-i-perestal-rabotat-xolodilnik/":{"published":"2023-12-24"},"/poleznye-stati/page/2/":{"items":["/whirlpool-predstavil-chetyrexdvernyj-xolodilnik-w-collection-4-doors/","/kompaniya-bsh-predstavila-kuxonnye-mashiny-bosch/","/sovremennye-igrovye-konsoli-dlya-televizora/","/luchshie-32-dyujmovye-televizory-2020-goda/","/pravila-chistki-elektricheskoj-plity/","/uxod-za-stiralnoj-mashinoj/"]},"/tag/uxod-za-stiralnoj-mashinoj/":{"items":["/uxod-za-stiralnoj-mashinoj/"]}};
+const services = [{"id":"washer","intro":"Если стиральная машина не сливает воду или шумит при отжиме, выберите симптом и сравните цены на возможные работы.","heading":"Ремонт стиральных машин","title":"Стиральная машина","category":"Стиральные машины","source":"/remont-stiralnyh-mashin-v-mogileve/","visit":true,"brands":["Samsung","LG","Атлант","Bosch","Indesit","Beko","Candy","Electrolux","AEG","Hansa","Gorenje","Siemens","Whirlpool","Vestel","Zanussi"],"issues":{"Не сливает воду":["blockage","pump"],"Шумит при отжиме":["object","bearings"],"Не нагревает воду":["sensor","heater"],"Протекает":["leak","seal"],"Не крутится барабан":["belt","motor"],"Не набирает воду":["valve"],"Не включается":["cable","board"]},"jobs":{"blockage":["Устранение засора",40],"pump":["Замена сливного насоса",60],"object":["Извлечение предмета без разборки",40],"bearings":["Замена подшипников и сальника",90],"sensor":["Замена датчика температуры",34],"heater":["Замена нагревателя",65],"leak":["Поиск и устранение течи",45],"seal":["Замена манжеты люка",60],"belt":["Замена приводного ремня",55],"motor":["Замена двигателя",60],"valve":["Замена заливного клапана",35],"cable":["Замена сетевого шнура",50],"board":["Ремонт платы управления",90]}},{"id":"fridge","intro":"Если холодильник не морозит, укажите, в какой камере стало тепло. Это поможет мастеру уточнить причину поломки.","heading":"Ремонт холодильников","title":"Холодильник","category":"Холодильники","source":"/remont-holodilnikov-v-mogileve/","visit":true,"brands":["Атлант","Samsung","LG","Bosch","Indesit","Liebherr","Beko","Haier","Gorenje","Ariston","Electrolux","Whirlpool","Siemens","Snaige","Midea","Nord","AEG","Hotpoint-Ariston","Daewoo","Candy","Maunfeld","Panasonic","Sharp"],"issues":{"Плохо охлаждает":["coolant","compressor"],"Внутри скапливается вода":["drain"],"Не включается":["relay","board"],"Шумит":["fan","compressor"],"Дверца неплотно закрывается":["seal"]},"jobs":{"coolant":["Заправка хладагентом",40,60],"compressor":["Замена компрессора",60,75],"drain":["Чистка дренажной системы",10,15],"relay":["Замена пускового реле",21,32],"board":["Замена блока управления",21,32],"fan":["Замена двигателя вентилятора",21,32],"seal":["Замена уплотнителя одной камеры",18,25]}},{"id":"dishwasher","intro":"Если посудомойка протекает или плохо моет посуду, укажите, на каком этапе программы возникла проблема.","heading":"Ремонт посудомоечных машин","title":"Посудомоечная машина","category":"Посудомоечные машины","source":"/remont-posudomoechnyh-mashin-v-mogileve/","visit":true,"brands":["Bosch","Electrolux","Siemens","Beko","Samsung","Hansa","Indesit","Whirlpool"],"issues":{"Не сливает воду":["blockage","pump"],"Не нагревает воду":["sensor","heater"],"Протекает":["seal","hose"],"Не запускает программу":["intake","valve"],"Плохо моет посуду":["spray","heater"],"Не открывается дверца":["lock"]},"jobs":{"blockage":["Устранение засора в шлангах",50,100],"pump":["Ремонт сливного узла",70,90],"sensor":["Работы с термодатчиком",60,95],"heater":["Работы с нагревательным элементом",70,140],"seal":["Замена уплотнителя",45,65],"hose":["Устранение повреждения шланга",45,70],"intake":["Чистка системы подачи воды",40,65],"valve":["Ремонт впускного клапана",60,95],"spray":["Чистка разбрызгивателя",50,70],"lock":["Ремонт блокировки двери",60,100]}},{"id":"coffee","intro":"Если кофемашина не мелет зёрна или не взбивает молоко, запишите модель и сообщение на дисплее перед визитом.","heading":"Ремонт кофемашин","title":"Кофемашина","category":"Кофемашины","source":"/remont-kofemashin-v-mogileve/","visit":false,"brands":["De’Longhi","Philips","Saeco","Bosch","Jura","Krups"],"issues":{"Пора удалить накипь":["descale"],"Не взбивает молоко":["milk","rings"],"Не мелет зёрна":["grinder"],"Кофе течёт по каплям":["spout","pump"]},"jobs":{"descale":["Удаление накипи, до 1 л раствора",20],"milk":["Чистка молочной системы от накипи",20],"rings":["Замена двух уплотнителей капучинатора",10],"grinder":["Обслуживание кофемолки",40],"spout":["Промывка носиков подачи кофе",10],"pump":["Обслуживание помпы с заменой уплотнителей",30]}},{"id":"tv","intro":"Для оценки ремонта телевизора укажите диагональ и модель. Если пропало изображение, уточните, остался ли звук.","heading":"Ремонт телевизоров","title":"Телевизор","category":"Телевизоры","source":"/remont-televizorov-v-mogileve/","visit":true,"brands":["Samsung","LG","Philips","Sony","Horizont","Витязь","Xiaomi"],"issues":{"Нужен ремонт ЖК-телевизора 32″":["lcd32"],"Нужен ремонт ЖК-телевизора 40–42″":["lcd42"],"Нужен ремонт ЖК-телевизора от 48″":["lcd48"],"Нужна настройка":["setup"]},"jobs":{"lcd32":["Ремонт ЖК-телевизора 32″",60],"lcd42":["Ремонт ЖК-телевизора 40–42″",80],"lcd48":["Ремонт ЖК-телевизора от 48″",100],"setup":["Выезд и настройка за час работы",35]}},{"id":"microwave","intro":"Если микроволновая печь не греет, сообщите мастеру, работает ли подсветка и вращается ли поддон.","heading":"Ремонт микроволновок","title":"Микроволновка","category":"Микроволновки","source":"/remont-mikrovolnovok-v-mogileve/","brands":["Samsung","LG","Bosch","Panasonic","Gorenje","Horizont"],"issues":{"Не греет":[],"Не крутится поддон":[],"Не включается":[]},"jobs":{}},{"id":"vacuum","intro":"Если пылесос потерял мощность или сильно шумит, укажите модель и тип пылесборника.","heading":"Ремонт пылесосов","title":"Пылесос","category":"Пылесосы","source":"/remont-pylesosov/","brands":["Samsung","LG","Bosch","Philips","Dyson","Thomas"],"issues":{"Плохо всасывает":[],"Не включается":[],"Сильно шумит":[]},"jobs":{}},{"id":"robot","intro":"Если робот-пылесос не заряжается или не находит базу, приложите снимок ошибки из приложения.","heading":"Ремонт роботов-пылесосов","title":"Робот-пылесос","category":"Роботы-пылесосы","source":"/remont-robotov-pylesosov/","brands":["Xiaomi","Roborock","Dreame","iRobot","Philips","Samsung"],"issues":{"Не находит базу":[],"Не крутится щётка":[],"Не заряжается":[]},"jobs":{}},{"id":"oven","intro":"Если духовка не греет или не держит температуру, уточните тип духового шкафа и режим нагрева.","heading":"Ремонт духовых шкафов","title":"Духовой шкаф","category":"Духовые шкафы","source":"/remont-duhovyh-shkafov-v-mogileve/","brands":["Bosch","Electrolux","Hansa","Gorenje","Gefest","Beko"],"issues":{"Не греет":[],"Не включается":[],"Не держит температуру":[]},"jobs":{}},{"id":"stove","intro":"Для ремонта газовой плиты или варочной панели укажите модель и опишите, какие конфорки не работают.","heading":"Ремонт плит и варочных панелей","title":"Плита или варочная панель","category":"Плиты и варочные панели","source":"/remont-gazovyx-plit-v-mogileve/","brands":["Gefest","Gorenje","Electrolux","Hansa","Beko","Bosch"],"issues":{"Не работает конфорка":[],"Не реагирует панель":[],"Не работает поджиг":[]},"jobs":{}},{"id":"computer","intro":"Если ноутбук перегревается или компьютер не загружается, сообщите мастеру модель и нужно ли сохранить данные.","heading":"Ремонт компьютеров, ноутбуков и моноблоков","title":"Компьютер, ноутбук или моноблок","category":"Компьютеры и ноутбуки","source":"/remont-kompyuterov-i-noutbukov-i-monoblokov-v-mogileve/","pricePath":"/remont-kompyuterov-v-mogileve/","brands":["Lenovo","Acer","HP","Asus","Dell","Apple"],"issues":{"Не загружается":[],"Сильно греется":["clean"],"Разбит экран ноутбука":["matrix"],"Залили ноутбук":["spill"],"Нужно восстановить данные":["restore"],"Нужно установить Windows":["windows"],"Нужен ремонт монитора":["monitor"],"Не включается":[]},"jobs":{"clean":["Чистка с разборкой и заменой термопасты",25],"matrix":["Замена матрицы ноутбука",20],"spill":["Чистка ноутбука после попадания жидкости",30],"restore":["Восстановление данных",25],"windows":["Установка Windows, программ и драйверов",25],"monitor":["Ремонт монитора",40]}},{"id":"small","intro":"Если мультиварка не нагревается или отключается, укажите программу и код ошибки на дисплее.","heading":"Ремонт мультиварок","title":"Мультиварка","category":"Мультиварки","source":"/remont-multivarok-v-mogileve/","brands":["Redmond","Polaris","Philips","Tefal","Moulinex"],"issues":{"Не нагревается":[],"Не включается":[],"Не работает таймер":[]},"jobs":{}},{"id":"grinder","intro":"Если мясорубка гудит, но шнек не вращается, сообщите мастеру модель и когда появилась неисправность.","heading":"Ремонт мясорубок","title":"Мясорубка","category":"Мясорубки","source":"/remont-myasorubok-v-mogileve/","brands":["Bosch","Philips","Moulinex","Kenwood","Panasonic"],"issues":{"Не включается":[],"Не крутится шнек":[],"Громко работает":[]},"jobs":{}},{"id":"welder","intro":"Для оценки ремонта сварочного аппарата укажите марку, модель и сообщение на дисплее.","title":"Сварочный аппарат","category":"Сварочные аппараты","heading":"Ремонт сварочных аппаратов","source":"/remont-svarochnyx-apparatov/","brands":[],"issues":{"Не включается":[],"Не работают кнопки":[],"Не подаётся проволока":[]},"jobs":{}},{"id":"handyman","intro":"Для вызова электрика или сантехника опишите задачу и укажите район. Мастер уточнит объём работ и стоимость выезда.","title":"Мастер на час","category":"Мастер на час","heading":"Мастер на час","source":"/master-na-chas/","brands":[],"issues":{"Подключить стиральную машину":[],"Подключить посудомоечную машину":[],"Отремонтировать сливной бачок":[],"Устранить засор":[]},"jobs":{}},{"id":"boiler","intro":"Если бойлер протекает или не нагревает воду, укажите модель водонагревателя и объём бака.","title":"Водонагреватель","category":"Водонагреватели","heading":"Ремонт водонагревателей","source":"/remont-vodonagrevatelej-v-mogileve/","brands":[],"issues":{"Не нагревает воду":[],"Протекает":[],"Не включается":[],"Есть повреждение корпуса":[]},"jobs":{},"note":"Укажите марку и модель бойлера, если знаете. Мастер согласует выезд и назовёт стоимость после диагностики."}];
+const blog = {"topics":{"/vidy-polomok-bytovoj-texniki/":"Виды поломок","/poleznye-stati/":"Полезные статьи","/uxod-za-bytovoj-texnikoj/":"Уход за техникой","/arhiv/":"Архив"},"articles":[{"path":"/ne-vklyuchaetsya-i-perestal-rabotat-xolodilnik/","topic":"/vidy-polomok-bytovoj-texniki/","service":"fridge","issue":"Не включается","published":"2023-12-24","title":"Почему холодильник перестал включаться","intro":"Что может помешать запуску холодильника и о каких признаках стоит рассказать мастеру.","sections":[["Перед обращением","Запишите модель, вспомните, когда пропало охлаждение, и сообщите мастеру, горит ли свет в камере."]]},{"path":"/ne-slivaetsya-voda-u-stiralnoj-mashiny/","topic":"/vidy-polomok-bytovoj-texniki/","service":"washer","issue":"Не сливает воду","title":"В стиральной машине осталась вода","intro":"Машина остановилась до отжима, а за стеклом люка всё ещё видна вода. Какие детали помогут мастеру разобраться в причине?","sections":[["На каком этапе всё остановилось?","Вспомните, успела ли машина перейти от стирки к полосканию. Посмотрите, какая программа выбрана и нет ли на дисплее отметки об остановке с водой. Название этого режима можно сверить с инструкцией к модели."],["Что было слышно?","Если перед остановкой машина гудела или вода уходила медленнее обычного, расскажите об этом мастеру. Если на дисплее остался код, сфотографируйте экран целиком. Повторять цикл ради записи не нужно."],["Почему в расчёте две цены?","Мастер может обнаружить засор или неисправность сливного насоса. В первом случае нужна чистка, во втором может понадобиться замена насоса. В расчёте эти работы показаны отдельно. Какая из них нужна, станет ясно после осмотра."]]},{"path":"/chto-delat-esli-perestal-morozit-xolodilnik/","topic":"/vidy-polomok-bytovoj-texniki/","service":"fridge","issue":"Плохо охлаждает","title":"Холодильник стал хуже охлаждать","intro":"В верхней камере стало тепло, а морозилка работает как прежде? Для диагностики важно понять, в каком отделении изменилась температура.","sections":[["Сравните отделения","Запишите, что изменилось в холодильной и морозильной камерах по отдельности. Если есть дисплей, сохраните снимок показаний. Уточните по инструкции, показывает ли он фактическую температуру или заданное значение."],["Вспомните, когда стало теплее","Отметьте, возникла проблема внезапно или охлаждение ослабевало несколько дней. Вспомните, меняли ли вы режим работы, плотно ли закрывается дверца и как часто теперь слышен мотор."],["Что войдёт в оценку","В прайсе есть заправка хладагентом и замена компрессора. По одной температуре выбрать работу нельзя. Передайте мастеру модель и наблюдения по обеим камерам."]]},{"path":"/posudomojka-ploho-moet/","topic":"/poleznye-stati/","service":"dishwasher","issue":"Плохо моет посуду","title":"Почему посуда остаётся грязной после мойки","intro":"Остатки еды на верхней полке и жирная плёнка на всей посуде — разные жалобы. Вот как описать результат мойки.","sections":[["Где остались следы?","Сравните посуду из верхней и нижней корзин. Если загрязнения остались только с одной стороны, вспомните, как стояли крупные тарелки и кастрюли. Фотография загрузки поможет показать расположение посуды."],["Какая программа была выбрана?","Запишите название программы, тип моющего средства и то, завершился ли цикл как обычно. Если раньше на том же режиме посуда была чистой, укажите, когда заметили изменения."],["Что уточнит мастер","При такой жалобе мастер может проверить разбрызгиватель и нагрев воды. В расчёте можно сравнить стоимость чистки разбрызгивателя и работ с нагревательным элементом."]]},{"path":"/kofemashina-udalenie-nakipi/","topic":"/uxod-za-bytovoj-texnikoj/","service":"coffee","issue":"Пора удалить накипь","title":"Кофемашина просит удалить накипь","intro":"Если на экране появилась просьба об очистке, сначала уточните, какую процедуру предлагает машина.","sections":[["Сохраните текст сообщения","Промывка молочной системы и удаление накипи — отдельные процедуры. Сфотографируйте надпись или значок и найдите соответствующий раздел в инструкции именно к вашей модели."],["Подготовьте сведения для мастерской","Запишите марку и модель, когда в последний раз удаляли накипь и вернулось ли сообщение сразу после очистки. Если цикл прервался, укажите, на каком этапе это произошло."],["Как узнать стоимость","Для удаления накипи в прайсе указан объём раствора. Уточните в мастерской, какой объём потребуется вашей модели и куда удобнее привезти кофемашину."]]},{"path":"/perestal-krutitsya-baraban-stiralnoj-mashiny/","topic":"/vidy-polomok-bytovoj-texniki/","service":"washer","issue":"Не крутится барабан","title":"Барабан стиральной машины перестал вращаться","intro":"Для мастера есть разница между остановкой в начале стирки и отсутствием быстрого отжима в конце.","sections":[["Вспомните последний цикл","Машина набрала воду? Барабан успел сделать несколько оборотов или всё время стоял на месте? Если стирка шла обычно и пропал только отжим, сообщите именно об этом."],["Что указать в описании","Полезны название программы, примерная загрузка и сообщение на дисплее. Напишите, например, что на быстрой стирке машина набрала воду, барабан остался на месте, а через минуту на дисплее появился код."],["Какие работы возможны","В расчёте приведены замена ремня и замена двигателя. Применимость этих работ зависит от устройства конкретной модели, поэтому приложите снимок наклейки с её обозначением."]]},{"path":"/slomalsya-podshipnik-v-stiralnoj-mashine/","topic":"/poleznye-stati/","service":"washer","issue":"Шумит при отжиме","title":"Гул при отжиме. Дело в подшипниках?","intro":"Шум на высоких оборотах сам по себе ещё не подтверждает износ подшипников. Для расчёта достаточно описать звук.","sections":[["Как меняется звук","Вспомните, был ли слышен ровный гул, отдельные удары или скрежет. Отметьте, усиливался ли звук при разгоне барабана и исчезал ли после отжима."],["Когда шум появился","Если он нарастал от стирки к стирке, скажите об этом. Если звук возник внезапно после одной загрузки, вспомните, какие вещи были в барабане."],["Как читать расчёт","Извлечение постороннего предмета без разборки и замена подшипников с сальником стоят по-разному. Сравните варианты, а причину шума мастер уточнит при осмотре."]]},{"path":"/voda-v-holodilnike/","topic":"/uxod-za-bytovoj-texnikoj/","service":"fridge","issue":"Внутри скапливается вода","title":"Под ящиками холодильника собирается вода","intro":"Уже несколько раз вытирали дно камеры, а лужица появляется снова? Отметьте место и частоту её появления.","sections":[["Где появляется вода","Посмотрите, видны ли капли на задней стенке, под нижним ящиком или рядом с дверцей. Сделайте общий снимок камеры и крупный план участка, где обычно собирается вода."],["Как часто это повторяется","Отметьте, через сколько времени вода появляется снова и заметили ли вы изменения в охлаждении. Для ухода за камерой подойдёт раздел об очистке в инструкции производителя."],["Что можно оценить заранее","В расчёте указана стоимость чистки дренажной системы. Прежде чем согласовать её, мастер уточнит, откуда поступает вода и подходит ли эта работа для вашей модели."]]},{"path":"/ne-otzhimaet-odezhdu-stiralnaya-mashina/","topic":"/vidy-polomok-bytovoj-texniki/","title":"Машина закончила стирку, но бельё мокрое","intro":"Посмотрите, осталась ли в барабане вода. От этого зависит, какую поломку выбрать при обращении.","sections":[["Вода видна через стекло","Если программа остановилась с водой, проверьте название режима на панели. Запишите сообщение на дисплее. Для расчёта выберите «Не сливает воду», если машина должна была слить воду и не сделала этого."],["Воды нет, а вещи тяжёлые","Посмотрите, какую скорость отжима вы выбрали. Вспомните, вращался ли барабан во время самой стирки и начался ли разгон в конце программы. Отдельно отметьте, если это происходит только с одной большой вещью."],["Как описать проблему","Например, «Вода ушла, барабан несколько раз повернулся, но до обычной скорости не разогнался». Выберите другую проблему и добавьте это описание, если в списке нет подходящего варианта."]],"service":"washer"},{"path":"/kogda-nuzhna-zamena-kompresora-xolodilnika/","topic":"/vidy-polomok-bytovoj-texniki/","title":"Когда холодильнику нужна замена компрессора","intro":"Холодильник стал громче работать или в нём потеплело? Эти два наблюдения ведут к разным вариантам расчёта.","sections":[["Если изменился звук","Вспомните, когда слышен шум и как долго он длится. Уточните, сохранилась ли привычная температура в камерах. В расчёте для шума есть работы и с вентилятором, и с компрессором."],["Если стало теплее","Запишите показания для обеих камер. Если температура изменилась только в одном отделении, обязательно отметьте это. Само по себе слабое охлаждение не подтверждает поломку компрессора."],["О чём спросить после осмотра","Попросите мастера объяснить, что показала диагностика, сколько стоит работа и сколько будет стоить деталь для вашей модели. Сравнить варианты до осмотра можно по основному признаку."]],"choices":["Плохо охлаждает","Шумит"],"service":"fridge"},{"path":"/kogda-nuzhna-zapravka-xolodilnika-freonom/","topic":"/vidy-polomok-bytovoj-texniki/","title":"Когда нужна заправка холодильника хладагентом","intro":"Если продукты стали хуже охлаждаться, сначала стоит выяснить причину. Одного этого признака недостаточно, чтобы заказать заправку.","sections":[["Опишите, как менялась температура","Укажите, в какой камере потеплело и как быстро это произошло. При наличии дисплея уточните по инструкции, показывает ли он заданную температуру или текущую."],["Расскажите о предыдущем ремонте","Если холодильник уже заправляли, найдите квитанцию. Мастеру пригодятся дата работ и сведения о том, когда снова стало теплее."],["Что уточнить в смете","Спросите, подтвердил ли осмотр необходимость заправки, найдена ли причина потери хладагента и какие работы входят в цену. В предварительном расчёте показаны разные возможные работы при слабом охлаждении."]],"issue":"Плохо охлаждает","service":"fridge"},{"path":"/uxod-za-stiralnoj-mashinoj/","topic":"/uxod-za-bytovoj-texnikoj/","title":"Уход за стиральной машиной после стирки","intro":"Вода задерживается в складках манжеты, а в лотке остаётся порошок. Как составить короткий список ухода для своей модели?","sections":[["После выгрузки белья","Осмотрите складки уплотнителя у люка и лоток. Отметьте, где чаще остаются вода и следы средства. В инструкции к машине найдите раздел об уходе за этими деталями."],["Если порошок остаётся в лотке","Сверьте выбранный отсек, дозировку на упаковке и программу. Посмотрите, какие части лотка производитель разрешает снимать для промывки."],["Когда пригодится консультация","Если после обычного ухода вода по-прежнему остаётся в барабане или появляется на полу, сфотографируйте место и выберите соответствующую поломку на странице ремонта."]],"service":"washer"},{"path":"/pravila-chistki-elektricheskoj-plity/","topic":"/uxod-za-bytovoj-texnikoj/","title":"Плюсы и минусы индукционной варочной панели","intro":"Как устроен индукционный нагрев, какую посуду можно использовать и что учесть при выборе панели.","sections":[["Сверьте обозначение модели","В инструкции найдите раздел об очистке. Для конфорок, панели управления и рамки могут быть отдельные рекомендации. Запишите их по зонам."],["Сравните средство с инструкцией","Проверьте, указана ли ваша поверхность на упаковке средства и разрешён ли такой способ очистки производителем плиты. Обратите внимание на ограничения для абразивов и скребков."],["Если на панели осталось пятно","Сделайте снимок при дневном свете и отметьте, когда появился след. Если вместе с этим перестала реагировать панель, опишите изменение в заявке."]],"service":"stove"},{"path":"/sovremennye-igrovye-konsoli-dlya-televizora/","topic":"/poleznye-stati/","title":"Как подобрать игровую консоль к телевизору","intro":"Перед покупкой составьте список устройств, которые уже подключены к телевизору. Так вы узнаете, какие входы остались свободны.","sections":[["Начните с модели телевизора","Найдите в инструкции таблицу входов. Выпишите, какие разрешения и частоты поддерживает каждый из них. Сопоставьте эту таблицу с режимами выбранной консоли."],["Учтите звук и расположение","Если к телевизору уже подключены приставка и звуковая панель, отметьте занятые разъёмы. Измерьте расстояние от места для консоли до телевизора с учётом прокладки кабеля."],["Перед обращением за настройкой","Запишите обозначения обоих устройств и номер выбранного входа. Уточните, появляется ли меню телевизора и какое сообщение видно при переключении источника."]],"service":"tv"},{"path":"/vybiraem-morozilnyj-lar-dlya-doma/","topic":"/poleznye-stati/","title":"Как выбрать морозильный ларь для дома","intro":"Начните с размеров места и способа хранения продуктов. Заявленный объём не показывает, удобно ли будет доставать нужную упаковку.","sections":[["Проверьте размеры с открытой крышкой","Измерьте нишу, дверные проёмы и высоту до полок над ларём. Для каждой модели сверьте по инструкции высоту с открытой крышкой и необходимые зазоры."],["Продумайте хранение","Составьте список того, что покупаете чаще всего. Оцените, сколько мелких упаковок поместится в корзинах, а сколько крупных придётся хранить на дне."],["Сравните условия эксплуатации","Для помещения без отопления проверьте допустимую температуру по паспорту модели. Сравните способ размораживания и доступ к сливу на выбранном месте."]]},{"path":"/vybiraem-nastolnuyu-elektropech/","topic":"/poleznye-stati/","title":"Как выбрать настольную электропечь","intro":"Возьмите размеры формы, в которой обычно готовите. Это удобная отправная точка для сравнения полезного пространства внутри печей.","sections":[["Поместится ли любимая форма","Измерьте ширину с ручками, глубину и высоту с крышкой. Сравните их с размерами камеры и штатного противня. Уточните, сколько положений есть у решётки."],["Куда будет открываться дверца","Сравните глубину печи при открытой дверце со свободным местом на столешнице. Проверьте в инструкции требования к размещению и зазорам."],["Выберите режимы под блюда","Запишите три блюда, которые будете готовить чаще всего. Для каждого проверьте нужную температуру, варианты нагрева и максимальное время таймера."]]},{"path":"/brendy-bytovoj-texniki-i-ix-opisaniya/","topic":"/poleznye-stati/","title":"Как найти марку и модель бытовой техники","intro":"Для обращения в сервис полезно знать и название бренда, и полное обозначение модели. Два внешне одинаковых прибора могут отличаться последними буквами в маркировке.","sections":[["Где искать обозначение","Начните с паспорта или гарантийного талона. На стиральной машине наклейка часто видна у люка, а на холодильнике — внутри камеры."],["Что записать","Сохраните обозначение рядом со словом Model вместе с буквами после дефиса и косой черты. Если не уверены, какое поле нужно, сфотографируйте наклейку целиком."],["Как найти свою марку в каталоге","Выберите вид техники, затем марку. Например, у Samsung есть отдельные страницы для стиральных машин и холодильников. Если марки в списке нет, выберите «Другая марка» и впишите её вместе с моделью."]]},{"path":"/sensornyj-kontrol-sushki-duo-tronic/","topic":"/arhiv/","published":"2021-01-04","title":"Как работает сушка DUO-Tronic","intro":"Две одинаковые по весу загрузки могут сохнуть разное время. В подборке о сушильных машинах разбирали, как автоматика учитывает остаточную влажность.","sections":[["Таймер или датчики","В режиме по времени цикл заканчивается через заданный интервал. В автоматическом режиме пользователь выбирает, насколько сухим должно быть бельё. Например, вещи под утюг могут остаться чуть влажными."],["Что измеряет машина","В описанной системе DUO-Tronic один датчик следит за температурой, другой — за влажностью белья. Длительность цикла меняется в зависимости от показаний."],["Как сравнивать программы","Сверьте режим, тип ткани и допустимую загрузку в инструкции конкретной модели. Максимальная вместимость для хлопка может отличаться от лимита для деликатных вещей."]]},{"path":"/brend-bytovoj-texniki-jackys-predstavil-pervyj-v-rossii-xolodilnik-so-vstroennym-vakuumatorom/","topic":"/arhiv/","published":"2020-12-25","title":"Зачем холодильнику Jacky’s вакууматор","intro":"В модели JR FI526V производитель разместил устройство для вакуумной упаковки прямо в холодильнике. Вспоминаем, как была устроена эта функция.","sections":[["Как устроена упаковка","Край совместимого пакета помещали в специальный отсек. Встроенный механизм удалял воздух и запечатывал пакет. Отдельный прибор на столешнице для этого не требовался."],["Какие функции стоит различать","Вакууматор работает с пакетом. Регулировка влажности и охлаждение относятся к отделениям холодильника. При обращении в сервис полезно уточнить, какая именно функция перестала работать, и назвать модель JR FI526V."]],"service":"fridge"},{"path":"/novinka-na-ifa-2020-stiralnaya-mashina-s-odnoj-knopkoj/","topic":"/arhiv/","published":"2020-12-24","title":"Candy Nova с одной кнопкой на IFA 2020","intro":"На выставке IFA 2020 компания Candy показала стиральную машину Nova. На корпусе осталась одна кнопка, а выбор программ перенесли в смартфон.","sections":[["Как выбирали режим","Кнопка на машине включала дистанционное управление. В приложении hOn можно было выбрать программу, а функция Snap&Wash предлагала режим по фотографии белья."],["Что проверить владельцу","Описание относится к презентации 2020 года. Если машина включается, но не реагирует на приложение, запишите модель, версию приложения и сообщение на экране. Это поможет отличить проблему подключения от остановки цикла стирки."]],"service":"washer"},{"path":"/whirlpool-predstavil-chetyrexdvernyj-xolodilnik-w-collection-4-doors/","topic":"/arhiv/","published":"2020-12-24","title":"Четыре двери Whirlpool W Collection","intro":"В холодильнике W Collection 4 Doors часть морозильной камеры можно было использовать для охлаждения продуктов. Разбираем, чем отличались его отделения.","sections":[["Зона с меняющимся режимом","В отсеке Convertible Space можно было изменить температурный режим. Это позволяло временно расширить холодильную зону, сохранив отдельное место для замороженных продуктов."],["Если температура изменилась","Сначала выясните, о каком отделении идёт речь. Запишите выбранный режим Convertible Space и показания остальных камер. При описании неисправности укажите, где именно стало теплее."]],"service":"fridge"},{"path":"/kompaniya-bsh-predstavila-kuxonnye-mashiny-bosch/","topic":"/arhiv/","published":"2020-12-24","title":"Кухонные машины Bosch MUM Serie 2","intro":"Компания BSH представила компактную линейку для небольших кухонь. На двух примерах из обзора видно, почему одного названия серии мало для выбора машины.","sections":[["Две модели одной серии","У MUMS2EW00 в обзоре указаны мощность 700 Вт и четыре скорости. У MUMS2MV00 — 900 Вт и семь скоростей. Внешне похожие модели различались и возможностями регулировки."],["На что смотреть в комплекте","Для теста, крема и нарезки нужны разные насадки. Если подбираете аксессуар к уже купленной машине, сверяйте совместимость по полному обозначению модели на табличке прибора."]]},{"path":"/luchshie-32-dyujmovye-televizory-2020-goda/","topic":"/arhiv/","published":"2020-12-23","title":"Телевизоры 32 дюйма в обзоре 2020 года","intro":"В старой подборке сравнивали телевизоры для кухни, спальни и дачи. Вернёмся к двум моделям, чтобы показать, какие различия были важны при одинаковой диагонали.","sections":[["Телевизор для эфирных каналов","В бюджетной части обзора рассматривали Polarline 32PL12TC с экраном HD и центральной подставкой. Для небольшой кухни имели значение ширина опоры, доступность разъёмов и угол обзора."],["Модель с приложениями","В подборке Smart TV упоминался TCL L32S6400 с Android. Если такой телевизор уже стоит дома, перед покупкой приставки проверьте, какие приложения сегодня поддерживает установленная версия системы."],["Как пользоваться архивом","Цены и места в рейтинге относились к 2020 году. Для обращения в сервис запишите полный индекс модели и укажите, появляется ли меню при включении."]],"service":"tv"}]};
+const company = {"name":"Мастер Тут","region":"Могилёв и область","currency":"BYN","phone":"+375 29 577-75-30","email":"mail.mastertut@gmail.com","telegram":"https://t.me/Master_tut_Mogilev","whatsapp":"https://wa.me/375295777530","viber":"https://connect.viber.com/business/2ad10e4e-f377-11ef-bb38-222b60956cb9","site":"https://mogilev-remont.by","partsAvailable":false,"parts":"https://www.master-parts.by/","legalName":"ООО «Ателье ремонта»","unp":"791042082","hours":"Пн–пт 9:00–18:00","visitIntervals":[[9,12],[12,15],[15,18]],"branches":[{"address":"ул. Гончарная, 2","note":"На территории «Рембыттехники»","phone":"+375 29 577-75-30","otherPhones":["+375 44 577-70-76","+375 222 72-72-11"],"coordinates":[53.8805075,30.3263929]},{"address":"ул. Якубовского, 23","phone":"+375 44 734-00-88","otherPhones":["+375 33 336-17-29","+375 222 33-00-88"],"coordinates":[53.917457,30.3138327]}]};
 function formatPrice(min,max,currency) {
   return (max == null ? `от ${min}` : `${min}–${max}`)+' '+currency;
 }
@@ -1203,6 +1258,7 @@ function visitDays(intervals, now = new Date(), days = 14) {
   const result = [];
   for (let offset = 0; offset < days; offset++) {
     const date = new Date(Date.UTC(year, month - 1, day + offset));
+    if ([0,6].includes(date.getUTCDay())) continue;
     const times = intervals.filter(([start]) => offset || start > hour).map(([start, end]) =>
       `${String(start).padStart(2, '0')}:00–${String(end).padStart(2, '0')}:00`
     );
@@ -1231,8 +1287,95 @@ const icon = name => `<svg aria-hidden="true" class="icon"><use href="#${name}"/
 const tel = number => 'tel:'+number.replace(/[^+0-9]/g,'');
 const byId = id => services.find(s=>s.id===id);
 const money = company.currency;
+const web = document.documentElement.hasAttribute('data-static');
+const routePath = () => {
+  if(web)return location.pathname;
+  const hash=location.hash.slice(1);
+  if(!hash || ['top','order','main','contacts','map-views','services','choose','questions','examples','repair-example'].includes(hash))return '/';
+  return hash.startsWith('/')?hash:'/404/';
+};
+const urlFor = path => web ? path : '#'+path;
+const secondPage='/poleznye-stati/page/2/';
+const careTag='/tag/uxod-za-stiralnoj-mashinoj/';
+const archives={[secondPage]:'Полезные статьи · 2',[careTag]:'Уход за стиральной машиной'};
+const existing=$('.original');
+const fullText=$('.full-text')||document.createElement('section');
+fullText.className='wrap block full-text';
+$('#questions').before(fullText);
+function addContent(path,article){
+  if(web && existing){
+    if(article)$('#story .copy').prepend(existing);
+    if(!existing.classList.contains('directory'))return;
+  }
+  const record=archive[path];
+  fullText.hidden=!record?.html || !!article;
+  fullText.replaceChildren();
+  if(!record?.html && !existing)return;
+  const body=existing||document.createElement('div');
+  body.className='original';
+  if(!existing)body.innerHTML=record.html;
+  if(!web)for(const a of body.querySelectorAll('a[href^="/"]'))a.href=urlFor(a.getAttribute('href'));
+  if(article)$('#story .copy').prepend(body);
+  else {
+    fullText.append(body);
+    if(path===privacyPath)body.id='policy-text';
+    if(path==='/' || path==='/rem/' || repair.dataset.id && !repair.hidden){
+      const parts=[...body.childNodes];
+      const heading=document.createElement('h2');
+      heading.textContent=path==='/'?'О мастерской':path==='/rem/'?'Дополнительная информация':'Подробности ремонта';
+      const column=document.createElement('div');
+      column.append(heading);
+      if(!repair.hidden){
+        const note=document.createElement('p');
+        note.textContent='Цены предварительные. Стоимость диагностики, выезда и запчастей уточните у мастера.';
+        column.append(note);
+      }
+      fullText.prepend(column);
+      body.classList.add('folds');
+      let group;
+      for(const node of parts){
+        if(!group || node.nodeName==='H2'){
+          group=document.createElement('details');
+          const summary=document.createElement('summary');
+          summary.textContent=node.nodeName==='H2'?node.textContent:'Условия обслуживания';
+          group.append(summary);
+          body.append(group);
+          if(node.nodeName==='H2'){node.remove();continue}
+        }
+        group.append(node);
+      }
+      for(const section of body.querySelectorAll('details')){
+        if(section.querySelector('table'))section.open=true;
+        if(!section.textContent.slice(section.firstChild.textContent.length).trim())section.remove();
+      }
+    }
+  }
+  if(path==='/brendy-bytovoj-texniki-i-ix-opisaniya/'){
+    for(const el of body.querySelectorAll('label,[role=status]'))el.remove();
+    body.classList.add('directory');
+    const label=document.createElement('label');
+    label.className='field';
+    label.innerHTML='Найти марку<input type="search" placeholder="Например, Samsung">';
+    body.prepend(label);
+    const rows=[...body.querySelectorAll('tbody tr')];
+    const count=document.createElement('p');
+    count.setAttribute('role','status');
+    label.after(count);
+    label.oninput=()=>{
+      const q=searchTerms(label.querySelector('input').value).join('');
+      let found=0;
+      for(const row of rows){
+        row.hidden=!!q&&!normalize(row.cells[0].textContent).includes(q);
+        if(!row.hidden)found++;
+      }
+      count.textContent='Найдено марок — '+found;
+    };
+    label.oninput();
+  }
+}
 function shot(s){
   if(!s)return '';
+  if(s.id==='computer')return '<i class="shot laptop" aria-hidden="true"><svg viewBox="0 0 160 160"><rect x="22" y="31" width="116" height="82" rx="6" fill="#222935"/><rect x="26" y="36" width="108" height="72" fill="#abcce7"/><path d="M26 94L64 58L92 87L112 70L134 88V108H26Z" fill="#476887"/><path d="M26 99L79 80L100 95L134 84V108H26Z" fill="#21364b"/><path d="M22 113H138L154 127H6Z" fill="#a2afbf"/><path d="M6 127H154L149 131H11Z" fill="#434d5a"/><path d="M64 125H96L92 120H68Z" fill="#ccd6df"/></svg></i>';
   const n = ['washer','fridge','dishwasher','coffee','tv','microwave'].indexOf(s.id);
   return n<0?'':`<i aria-hidden="true" class="shot" style="background-position:${(n%3)*50}% ${n<3?0:100}%"></i>`;
 }
@@ -1240,17 +1383,25 @@ for(const a of $$('[data-phone]')){
   a.href=tel(company.phone);
   a.querySelector('span').textContent=company.phone;
 }
-$('[data-secondary=blog]').href='#/blog/';
+$('[data-secondary=blog]').href=urlFor('/blog/');
 $('#email').href='mailto:'+company.email;
 $('#email').textContent=company.email;
 $('#messengers').innerHTML=['Telegram','WhatsApp','Viber'].map(label=>
   `<a href="${company[label.toLowerCase()]}" target="_blank" rel="noopener noreferrer">${label} ${icon('diagonal')}</a>`).join('');
-$('[data-secondary=parts]').href=company.parts;
+const partsLink=$('[data-secondary=parts]');
+partsLink.href=company.partsAvailable?company.parts:urlFor('/kontakty/');
+if(!company.partsAvailable)partsLink.firstChild.textContent='Уточнить наличие запчастей ';
 $('[data-secondary=mail]').href='mailto:'+company.email;
 $('[data-secondary=mail]').textContent=company.email;
 const privacyPath='/politika-konfidencialnosti/';
-$('[data-secondary=privacy]').href='#'+privacyPath;
-$('#company-policy').href=company.site+privacyPath;
+$('[data-secondary=privacy]').href=urlFor(privacyPath);
+if(!web&&!archive[privacyPath]?.html){
+  $('#company-policy').href=company.site+privacyPath;
+}else{
+$('#company-policy').href=web?privacyPath+'#policy-text':urlFor(privacyPath);
+$('#company-policy').removeAttribute('target');
+$('#company-policy').onclick=e=>{e.preventDefault();$('#policy-text')?.scrollIntoView()};
+}
 $('.legal span').textContent=company.legalName+' · УНП '+company.unp;
 $('#hours').textContent=company.hours;
 $('#find-branches').onclick=()=>{
@@ -1266,73 +1417,84 @@ $('#branches').innerHTML=company.branches.map(b=>`<article class="address">
   ${directions(b)}
 </article>`).join('');
 
-const mapFrame=$('#workshop-map');
-const mapViews=$('#map-views');
-const routeForm=$('#map-route');
-const originInput=$('#map-origin');
-const routeLink=$('#map-route a');
-const mapDestination=$('#map-destination');
-const destinations=company.branches.map(b=>b.coordinates.join(','));
+const mapFrame=$('#workshop-map'),mapViews=$('#map-views'),mapDestination=$('#map-destination');
 const labels=['Обе точки',...company.branches.map(b=>b.address.replace(/^ул[.] /,''))];
-let mapView=0;
-let routeOrigin='';
-
+let mapView=0,mapVersion=0,nearMap=false;
 function showMap(view){
   mapView=view;
-  const target=view||1;
-  const destination=destinations[target-1];
-  const routing=view!==0 && !!routeOrigin;
-  const query=!view ? `saddr=${destinations[0]}&daddr=${destinations[1]}`
-    : routing ? `saddr=${encodeURIComponent(routeOrigin)}&daddr=${destination}`
-    : `q=${destination}&z=16`;
-  [...mapViews.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===view)));
-  mapDestination.value=String(target);
-  routeLink.hidden=!routing;
-  $('#map-route button').hidden=routing;
-  if(routing){
-    routeLink.href=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(routeOrigin)}&destination=${destination}`;
-  }else routeLink.removeAttribute('href');
-  mapFrame.title='Google Карты — '+(routing?'маршрут, '+labels[target]:labels[view]);
-  mapFrame.src='https://www.google.com/maps?hl=ru&output=embed&'+query;
-}
-mapDestination.replaceChildren();
-mapDestination.onchange=()=>showMap(Number(mapDestination.value));
-labels.forEach((label,i)=>{
-  if(i) mapDestination.add(new Option(label,String(i)));
-  const button=document.createElement('button');
-  button.type='button';
-  button.textContent=label;
-  button.onclick=()=>showMap(i);
-  mapViews.append(button);
-});
-originInput.oninput=()=>{
-  originInput.setCustomValidity('');
-  if(!routeOrigin) return;
-  routeOrigin='';
-  showMap(mapView);
-};
-routeForm.onsubmit=event=>{
-  event.preventDefault();
-  routeOrigin=originInput.value.trim();
-  if(!routeOrigin){
-    originInput.setCustomValidity('Введите адрес отправления');
-    originInput.reportValidity();
-    return;
+  [...mapViews.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===view)));
+  if(view)mapDestination.selectedIndex=view-1;
+  const version=++mapVersion;
+  mapFrame.hidden=true;
+  const note=$('#map-note');
+  note.hidden=navigator.onLine;
+  if(!nearMap||!navigator.onLine)return;
+  const zoom=view?16:12,scale=256*2**zoom;
+  const points=company.branches.map(({coordinates:[lat,lon]})=>[
+    (lon+180)/360*scale,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*scale
+  ]);
+  const center=view?points[view-1]:points[0].map((n,i)=>(n+points[1][i])/2);
+  const w=mapFrame.parentNode.clientWidth,h=360;
+  const left=Math.round(center[0]-w/2),top=Math.round(center[1]-h/2);
+  const layer=document.createDocumentFragment(),tiles=[];
+  for(let x=Math.floor(left/256);x*256<left+w;x++){
+    for(let y=Math.floor(top/256);y*256<top+h;y++){
+      const img=new Image();
+      img.alt='';
+      img.style.cssText='position:absolute;left:'+(256*x-left)+'px;top:'+(256*y-top)+'px;width:256px;height:256px;max-width:none';
+      img.src='https://tile.openstreetmap.org/'+zoom+'/'+x+'/'+y+'.png';
+      layer.append(img);
+      tiles.push(img.decode());
+    }
   }
-  showMap(mapView||1);
-  originInput.blur();
-  mapFrame.parentElement.scrollIntoView({block:'nearest'});
-};
-// Start loading before the map scrolls into view, including on long pages.
-const mapObserver=new IntersectionObserver(entries=>{
-  if(!entries.some(entry=>entry.isIntersecting)) return;
-  mapObserver.disconnect();
-  if(!mapFrame.hasAttribute('src')) showMap(mapView);
-},{rootMargin:'900px 0px'});
-mapObserver.observe(mapFrame);
-window.addEventListener('online',()=>{
-  if(mapFrame.hasAttribute('src')) showMap(mapView);
+  points.forEach(([x,y],i)=>{
+    if(view&&view!==i+1)return;
+    const pin=document.createElement('a');
+    pin.className='branch-pin';
+    pin.href='https://www.google.com/maps/dir/?api=1&destination='+company.branches[i].coordinates.join(',');
+    pin.target='_blank';pin.rel='noopener noreferrer';
+    pin.textContent=labels[i+1];pin.setAttribute('aria-label','Маршрут — '+labels[i+1]);
+    pin.style.left=(x-left)+'px';pin.style.top=(y-top)+'px';
+    layer.append(pin);
+  });
+  const credit=document.createElement('a');
+  credit.href='https://www.openstreetmap.org/copyright';
+  credit.textContent='© OpenStreetMap contributors';
+  credit.className='credit';layer.append(credit);
+  Promise.all(tiles).then(()=>{
+    if(version!==mapVersion)return;
+    mapFrame.replaceChildren(layer);
+    mapFrame.hidden=false;
+  }).catch(()=>{if(version===mapVersion)note.hidden=false});
+}
+mapViews.replaceChildren();
+mapDestination.replaceChildren();
+labels.forEach((label,i)=>{
+  if(i)mapDestination.add(new Option(label,company.branches[i-1].coordinates.join(',')));
+  const el=document.createElement('button');
+  el.textContent=label;
+  el.onclick=()=>showMap(i);
+  mapViews.append(el);
 });
+mapDestination.onchange=()=>showMap(mapDestination.selectedIndex+1);
+$('#map-route').onsubmit=e=>{
+  const origin=$('#map-origin');
+  if(!origin.value.trim()){e.preventDefault();origin.value='';origin.reportValidity()}
+};
+const mapObserver=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting)return;
+  nearMap=true;mapObserver.disconnect();showMap(mapView);
+},{rootMargin:'400px'});
+mapObserver.observe(mapViews);
+let lastWidth=0;
+new ResizeObserver(([entry])=>{
+  if(entry.contentRect.width!==lastWidth){
+    lastWidth=entry.contentRect.width;
+    if(nearMap)showMap(mapView);
+  }
+}).observe(mapViews);
+for(const event of ['online','offline'])window.addEventListener(event,()=>showMap(mapView));
+showMap(0);
 $('.skip').onclick=e=>{
   e.preventDefault();
   $('#main').tabIndex=-1;
@@ -1376,7 +1538,16 @@ $('#example-list').onclick=e=>{
 const bars=$$('.progress button'),film=$('#film');
 const captions=['Мастерская','Ремонт техники','Подготовка к выдаче'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let current=0,playing=!reduced.matches;
+let current=0,playing=!reduced.matches,inView=false;
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;showScene()}).observe($('.hero'));
+function filmUnavailable(){
+  playing=false;
+  film.pause();
+  $('#toggle').hidden=true;
+  $('.visual').classList.add('still');
+}
+film.onerror=filmUnavailable;
+reduced.onchange=()=>{playing=!reduced.matches;showScene()};
 function draw(){
  current=Math.min(2,Math.floor(film.currentTime/(film.duration/3||7.3)+0.00001));
  bars.forEach((b,i)=>{
@@ -1387,7 +1558,11 @@ function draw(){
  $('#scene-title').textContent=captions[current]
 }
 function showScene(){
- if(playing&&!document.hidden&&!$('.hero').hidden&&!$('#panel').open) film.play().catch(()=>{});
+ if(playing&&inView&&!document.hidden&&!$('.hero').hidden&&!$('#panel').open) film.play().catch(error=>{
+   if(error.name==='AbortError')return;
+   if(error.name==='NotAllowedError'){playing=false;showScene()}
+   else filmUnavailable();
+ });
  else film.pause();
  $('#toggle').innerHTML=icon(playing?'pause':'play');
  $('#toggle').setAttribute('aria-label',playing?'Остановить показ':'Продолжить показ');
@@ -1409,17 +1584,39 @@ $('.visual').addEventListener('touchend',e=>{
 showScene(0);
 
 const quick=$('#quick');
+if(web)for(const el of $$('#quick,#rate-type,#blog-topic,#blog-device'))el.length=1;
 for(const s of services) quick.add(new Option(s.title,s.id));
 quick.add(new Option('Другая техника','other'));
 const other={title:'Другая техника',id:'other',brands:[],issues:{},jobs:{}};
 const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');
-const fullCatalog=()=>location.hash==='#/rem/';
+const fullCatalog=()=>routePath()==='/rem/';
+const aliases={бош:'bosch',самсунг:'samsung',лджи:'lg',стиралка:'стиральная',стиралку:'стиральная',посудомойка:'посудомоечная',ноут:'ноутбук',свч:'микроволновка',холодос:'холодильник'};
+function searchTerms(value){
+  return (value.toLowerCase().replaceAll('ё','е').match(/[а-яa-z0-9]+/g)||[]).map(word=>aliases[word]||word);
+}
+function serviceMatch(s,terms){
+  const base=[s.title,s.category,...s.brands].map(normalize);
+  const rest=terms.filter(t=>!base.some(field=>field.includes(t)));
+  const match=label=>rest.every(word=>normalize(label).includes(word));
+  const issues=Object.entries(s.issues).filter(([issue])=>match(issue));
+  const ids=new Set(issues.flatMap(([,ids])=>ids));
+  const rows=Object.entries(s.jobs).filter(([id,[label]])=>match(label)||ids.has(id));
+  return {rows,found:!rest.length||rows.length||issues.length};
+}
 function catalog(){
-  const q=normalize($('#filter').value);
-  const matches=services.filter(s=>[s.title,s.category,...s.brands,...Object.keys(s.issues)].some(t=>normalize(t).includes(q)));
-  $('#catalog').innerHTML=(q||fullCatalog()?matches:matches.slice(0,6)).map(s=>{
+  const terms=searchTerms($('#filter').value);
+  const q=terms.length;
+  const matches=services.filter(s=>serviceMatch(s,terms).found);
+  $('#services').classList.toggle('compact',!fullCatalog());
+  if(!q&&!fullCatalog()){
+    $('#catalog').replaceChildren();
+    $('#show-all').hidden=false;
+    $('#show-all').textContent='Все виды техники ('+services.length+')';
+    return;
+  }
+  $('#catalog').innerHTML=matches.map(s=>{
     const numbers=Object.values(s.jobs).map(j=>j[1]);
-    return `<a class="service" href="#${s.source}">${shot(s)}<strong>${s.category}</strong>
+    return `<a class="service" href="${urlFor(s.source)}">${shot(s)}<strong>${s.category}</strong>
       <span>${numbers.length?'от '+Math.min(...numbers)+' '+money:'По запросу'}</span>${icon('diagonal')}</a>`;
   }).join('') || '<div><p>Такой техники в списке нет. Опишите поломку своими словами.</p><button class="text-link" data-service="other">Другая техника '+icon('arrow')+'</button></div>';
   $('#show-all').hidden=!!q||fullCatalog();
@@ -1438,12 +1635,12 @@ const prices=()=>estimate(state.service,state.issue,money);
 function setService(id){
   const next=byId(id)||(id==='other'?other:null);
   if(state.service!==next){
-    if(state.service && state.service!==other){
+    if(state.service){
       pending++;
       revoke();
       state.details='';
     }
-    state={...state,service:next,brand:"",model:"",builtIn:false,issue:"",mode:""};
+    state={...empty(),service:next};
   }
   quick.value=id||'';
 }
@@ -1466,10 +1663,17 @@ const brandFields=()=>`<div class="form-grid">
   ${field('Модель, если знаете','model','maxlength="60" placeholder="Можно пропустить"')}
   ${['washer','dishwasher','oven','microwave','fridge','coffee','stove'].includes(state.service.id)?`<label class="flag"><input type="checkbox" name="builtIn" ${state.builtIn?'checked':''}>Техника встроена в мебель</label><div class="hint" id="disassembly" ${state.builtIn?'':'hidden'}>Если понадобится демонтаж, мастер согласует его стоимость отдельно.</div>`:''}
 </div>`;
+const contactActions=()=>{
+  const number=state.mode==='shop'?company.branches[state.branch].phone:company.phone;
+  return `<a class="call-master" href="${tel(number)}">Позвонить в мастерскую · ${number}</a>${navlink('Скопировать расчёт','copy')}`;
+};
 function screen(title,html,step){
   $('#indicator').textContent=step==null?'':`Шаг ${step+1} из 4 · ${steps[step]}`;
   $('#back').hidden=!stack.length;
   content.innerHTML=`<h2 id="modal-heading" tabindex="-1">${title}</h2>`+html;
+  if(!['status','sample','end'].includes(route)&&(state.service||state.details||state.file)){
+    content.insertAdjacentHTML('beforeend','<button class="draft-clear" type="button" data-action="reset">Начать заново</button>');
+  }
   panel.scrollTop=0;
   $('#modal-heading').focus({preventScroll:true});
 }
@@ -1484,7 +1688,9 @@ function go(next){if(route!==next)stack.push(route);render(next)}
 function render(page){
   route=page;
   const s=state.service;
-  if(page==='equipment'){
+  if(page==='resume'){
+    screen('Продолжить черновик?',`<p>${escapeHTML(name())} · ${escapeHTML(state.issue||'Поломка ещё не выбрана')}</p>${button('Продолжить черновик',state.issue?'estimate':'problem')}`);
+  }else if(page==='equipment'){
     screen('Что сломалось?',`<p>Выберите технику, чтобы узнать стоимость ремонта.</p>
       <div class="model-grid">${services.slice(0,6).map(item=>`<button class="${s===item?'selected':''}" data-pick="${item.id}">${shot(item)}${item.title}</button>`).join('')}</div>
       <label class="field">Другой вид техники<select id="more"><option value="">Выбрать из списка</option>${[...services.slice(6),other].map(item=>choice(item.id,item.title,'')).join('')}</select></label>
@@ -1492,6 +1698,7 @@ function render(page){
   }else if(page==='problem'){
     const issues=[...Object.keys(s.issues),fallback(s)];
     screen(s.id==='handyman'?'Что нужно сделать?':'Что произошло?',`${pickDevice()}<form id="problem">${s.id==='handyman'?'':brandFields()}
+      ${Object.keys(s.jobs).length?'':'<p class="hint">Стоимость уточнит мастер по описанию или фото.</p>'}
       <div class="chips">${issues.map(issue=>`<button type="button" data-issue="${issue}" class="${state.issue===issue?'selected':''}">${issue}</button>`).join('')}</div>
       <div class="hint">Выберите подходящий вариант. Номер телефона не нужен.</div>
       </form>`,1);
@@ -1502,10 +1709,10 @@ function render(page){
       <h3>${escapeHTML(state.issue)}</h3>
       ${rows.length?`<div class="result">${rows.map(r=>`<div class="priced"><span>${r.label}</span><strong>${r.price}</strong></div>`).join('')}</div>
       <p>${rows.length>1?'Это разные варианты ремонта, цены не складываются. ':''}Запчасти оплачиваются отдельно. Точную стоимость мастер назовёт после диагностики.</p>`:
-      `<p style="margin-top:12px">Стоимость уточнит мастер. Опишите задачу и при желании добавьте фото.</p>`}
+      `<p style="margin-top:12px">Стоимость уточнит мастер по телефону. К описанию можно приложить фото для предварительного просмотра.</p>`}
       ${state.builtIn?'<p>Демонтаж встроенной техники согласуется отдельно.</p>':''}
       ${rows.length?button(s.visit===false?'Выбрать мастерскую':'Запросить ремонт','location')+button(icon('camera')+(state.file?' Изменить фото':' Добавить фото'),'photo','line'):button(icon('camera')+' Добавить описание или фото','photo')+button('Продолжить без фото','location','line')}
-      ${navlink(s.id==='handyman'?'Изменить задачу':'Изменить поломку','problem')}`,1);
+      ${contactActions()}${navlink(s.id==='handyman'?'Изменить задачу':'Изменить поломку','problem')}`,1);
   }else if(page==='photo'){
     screen('Оценка по фото',`<p>${s?.id==='handyman'?'Покажите на фото место будущих работ.':'Добавьте снимок неисправности, кода ошибки или наклейки с моделью. Фото поможет мастеру понять, что случилось.'}</p>
       <form id="photos"><div class="form-grid">
@@ -1517,11 +1724,11 @@ function render(page){
       ${!state.issue?navlink('Сначала узнать стоимость','equipment'):''}</form>`);
     fileInfo();
   }else if(page==='location'){
-    const shop=state.mode==='shop'||s?.visit===false;
+    const shop=state.mode==='shop'||s?.visit===false||(!state.mode&&s?.visit==null&&s?.id!=='handyman');
     state.mode=shop?'shop':'visit';
     screen(s?.id==='handyman'?'Куда нужен выезд?':'Где удобнее?',`<p>${s?.id==='handyman'?'Мастер уточнит возможность и стоимость выезда.':s?.visit===false?'Кофемашины ремонтируем в мастерской. Выберите адрес приёма.':'Укажите удобный вариант. Мастер подтвердит возможность выезда или забора техники.'}</p>
       <form id="area"><div class="form-grid">
-        ${s?.visit===false||s?.id==='handyman'?'':`<div class="segment"><label><input type="radio" name="mode" value="visit" ${shop?'':'checked'}>Вызвать мастера</label>
+        ${s?.visit===false||s?.id==='handyman'?'':`<div class="segment"><label><input type="radio" name="mode" value="visit" ${shop?'':'checked'}>${s?.visit?'Вызвать мастера':'Уточнить выезд'}</label>
         <label><input type="radio" name="mode" value="shop" ${shop?'checked':''}>Привезти в сервис</label></div>`}
         ${shop?`<label class="field">Мастерская<select name="branch">${company.branches.map((b,i)=>choice(String(i),b.address,String(state.branch))).join('')}</select></label><p>${company.hours}</p>`:
         `${field('Район Могилёва или населённый пункт','location','required minlength="2" maxlength="100" placeholder="Например, Казимировка"')}<span class="hint">Точный адрес можно уточнить с диспетчером. Выезд по области согласуем отдельно.</span>`}
@@ -1530,7 +1737,7 @@ function render(page){
     const days=visitDays(company.visitIntervals);
     const chosen=days.find(day=>day.date===state.date)||days[0];
     state.date=chosen.date;
-    screen('Когда удобно?',`<p>Выберите желаемое время по Могилёву. Диспетчер дополнительно подтвердит выезд.</p>
+    screen('Когда удобно?',`<p>Укажите удобное время по Могилёву. Возможность и стоимость выезда уточните по телефону.</p>
       <form id="schedule"><div class="form-grid">
         <label class="field">День<select name="date">${days.map(day=>choice(day.date,day.title,chosen.date)).join('')}</select></label>
         <label class="field">Время<select name="time" required><option value="">Выберите интервал</option>${chosen.times.map(t=>choice(t,t,state.time)).join('')}</select></label>
@@ -1543,9 +1750,9 @@ function render(page){
       </div>${submit('Посмотреть заявку') }${navlink('Изменить фото или описание','photo')}</form>`);
   }else if(page==='end'){
     screen('Заявка подготовлена',`<p>Это предварительный просмотр. Данные не отправлены в сервис, время не забронировано.</p>
-      ${receipt(true)}${button('Готово','clear')}${navlink('Проверить статус ремонта','status')}`);
+      ${receipt(true)}${contactActions()}${button('Готово','clear')}`);
   }else if(page==='status'){
-    screen('Статус ремонта',`<p>Номер заказа указан в квитанции. Сейчас доступен только пример заказа № 2481.</p>
+    screen('Статус ремонта',`<p>Для проверки реального заказа позвоните в мастерскую и назовите номер квитанции.</p><a class="call-master" href="${tel(company.phone)}">${company.phone}</a><p>В демоверсии доступен только пример № 2481.</p>
       <form id="track"><div class="form-grid"><label class="field">Номер заказа<input name="order" inputmode="numeric" placeholder="2481" required maxlength="12" autocomplete="off"></label>
       <div class="notice" role="alert" id="not-found"></div></div>${submit('Проверить статус') }${navlink('Открыть пример № 2481','sample')}</form>`);
   }else if(page==='sample'){
@@ -1560,6 +1767,7 @@ function receipt(person=false){
   return summary([
     ['Техника',name()],['Установка',state.builtIn?'Встроенная':''],[state.service?.id==='handyman'?'Задача':'Поломка',state.issue],['Комментарий',state.details],['Фото',state.file?.name],
     [state.mode==='shop'?'Мастерская':'Выезд',state.mode==='shop'?company.branches[state.branch].address:state.location],
+    ['Стоимость работ',prices().length?prices().map(r=>r.label+' — '+r.price).join(' или ')+'. Запчасти отдельно.':'Уточнит мастер'],
     ['Желаемое время',state.mode==='visit'&&state.time?state.date.split('-').reverse().join('.')+', '+state.time:''],
     ['Имя',person?state.client:''],['Телефон',person?state.phone:'']
   ]);
@@ -1647,6 +1855,22 @@ content.onclick=e=>{
   if(pick){setService(pick);go('problem');return}
   if(issue){state.issue=issue;go('estimate');return}
   if(action==='remove'){pending++;revoke();fileInfo();$('#file-error').textContent='';return}
+  if(action==='reset'){
+    pending++;revoke();state=empty();quick.value='';stack=[];render('equipment');return;
+  }
+  if(action==='copy'){
+    const text=[name(),state.issue,...prices().map(r=>r.label+' — '+r.price),
+      prices().length?'Варианты работ, запчасти отдельно. Итог после диагностики.':'Стоимость уточнит мастер.'].filter(Boolean).join('\n');
+    navigator.clipboard?.writeText(text).then(()=>{el.textContent='Скопировано'}).catch(manual);
+    if(!navigator.clipboard)manual();
+    function manual(){
+      const field=document.createElement('textarea');
+      field.className='copy-fallback';field.readOnly=true;field.value=text;
+      field.setAttribute('aria-label','Выделенный расчёт для копирования');
+      el.replaceWith(field);field.select();
+    }
+    return;
+  }
   if(action==='clear'){revoke();state=empty();quick.value='';panel.close();return}
   if(action==='dismiss'){panel.close();return}
   if(action){
@@ -1655,7 +1879,7 @@ content.onclick=e=>{
   }
 };
 function openStep(step,trigger){
-  if(step===0)return openPanel('equipment',trigger);
+  if(step===0)return openPanel(state.service?'resume':'equipment',trigger);
   if(!state.service){
     openPanel('equipment',trigger);
     if(step>0)$('#indicator').textContent='Сначала выберите технику';
@@ -1670,7 +1894,7 @@ document.addEventListener('click',e=>{
   if(!el||panel.contains(el))return;
   if(el.hasAttribute('data-status'))openPanel('status',el);
   if(el.hasAttribute('data-photo'))openPanel('photo',el);
-  if(el.hasAttribute('data-start'))openStep(state.service?1:0,el);
+  if(el.hasAttribute('data-start'))openStep(state.service&&!state.issue&&!state.details&&!state.file?1:0,el);
   if(el.dataset.step)openStep(Number(el.dataset.step),el);
   if(el.dataset.service){setService(el.dataset.service);openStep(1,el)}
 });
@@ -1702,22 +1926,18 @@ for(const s of services){
 }
 const priceRow=([label,min,max])=>`<div class="priced"><span>${label}</span><strong>${formatPrice(min,max,money)}</strong></div>`;
 function showRates(){
-  const q=normalize($('#rate-query').value);
+  const q=searchTerms($('#rate-query').value);
   const type=$('#rate-type').value;
   $('#rate-results').innerHTML=services.map(s=>{
     if(type && s.id!==type)return '';
-    const match=label=>normalize(label).includes(q);
-    const all=match(s.title)||match(s.category);
-    const issues=Object.entries(s.issues).filter(([issue])=>match(issue));
-    const ids=new Set(issues.flatMap(([,ids])=>ids));
-    const rows=Object.entries(s.jobs).filter(([id,[label]])=>all||match(label)||ids.has(id));
-    if(!rows.length&&!all&&!issues.length)return '';
+    const {rows,found}=serviceMatch(s,q);
+    if(!found)return '';
     return `<section class="paper rate-group">
-      <div><h2><a href="#${s.source}">${s.category} ${icon('diagonal')}</a></h2>${shot(s)}</div>
+      <div><h2><a href="${urlFor(s.source)}">${s.category} ${icon('diagonal')}</a></h2>${shot(s)}</div>
       <div>${rows.map(([,job])=>priceRow(job)).join('')||'<p>Стоимость уточнит мастер по описанию или фото.</p>'}
-      <a class="text-link" href="#${s.source}">${s.id==='handyman'?'Выбрать работу':'Выбрать поломку'} ${icon('arrow')}</a></div>
+      <a class="text-link" href="${urlFor(s.source)}">${s.id==='handyman'?'Выбрать работу':'Выбрать поломку'} ${icon('arrow')}</a></div>
     </section>`;
-  }).join('')||'<p>Совпадений нет. Измените запрос или выберите другую технику.</p>';
+  }).join('')||`<p>Совпадений нет. Попробуйте другое название или <a class="text-link" href="${tel(company.phone)}">позвоните мастеру</a>.</p>`;
 }
 $('#rate-query').oninput=showRates;
 $('#rate-type').onchange=showRates;
@@ -1725,7 +1945,7 @@ function computerPrices(s){
   repair.onclick=null;
   repair.innerHTML=`<div class="wrap block repair-grid">
     <div>
-      <a class="text-link" href="#${s.source}">${s.category} ${icon('diagonal')}</a>
+      <a class="text-link" href="${urlFor(s.source)}">${s.category} ${icon('diagonal')}</a>
       <h1>Цены на ремонт компьютеров в Могилёве</h1>
       <p>Ориентиры из опубликованного прайса. Уточните актуальную цену и условия диагностики перед ремонтом. Запчасти оплачиваются отдельно.</p>
     </div>
@@ -1738,17 +1958,18 @@ function computerPrices(s){
 }
 function servicePage(s,selected){
   const task=s.id==='handyman';
+  const guides=selected?[]:blog.articles.filter(a=>a.service===s.id && (a.issue||a.choices)).slice(0,3);
   const issues=[...Object.keys(s.issues),fallback(s)];
   repair.dataset.id=s.id;
   const jobs=Object.values(s.jobs);
-  const visit=task?'Опишите задачу. Мастер уточнит объём работ и стоимость выезда.':s.visit===false?'Приём в мастерской':s.visit?'Выезд на дом или приём в мастерской':'Возможность выезда уточните у мастера.';
+  const visit=task?'Опишите задачу. Мастер уточнит объём работ и стоимость выезда.':s.visit===false?'Приём в мастерской.':s.visit?'Выезд на дом или приём в мастерской.':'Возможность выезда уточните у мастера.';
   repair.innerHTML=`
     <div class="wrap block repair-grid">
       <div>
-        <a class="text-link" href="#${selected?s.source:'/rem/'}">${icon('arrow').replace('class="icon"','class="icon reverse"')} ${selected?s.category:'Все услуги'}</a>
+        <a class="text-link" href="${urlFor(selected?s.source:'/rem/')}">${icon('arrow').replace('class="icon"','class="icon reverse"')} ${selected?s.category:'Все услуги'}</a>
         <h1>${[s.heading,selected].filter(Boolean).join(" ")} в Могилёве</h1>
-        <p>${s.note||visit}</p>
-        ${s.pricePath?`<a class="text-link price-link" href="#${s.pricePath}">Цены на ремонт компьютеров ${icon('arrow')}</a>`:''}
+        <p>${escapeHTML(s.intro)}${task?'':' '+(s.note||visit)}</p>
+        ${s.pricePath?`<a class="text-link price-link" href="${urlFor(s.pricePath)}">Цены на ремонт компьютеров ${icon('arrow')}</a>`:''}
         ${shot(s)}
       </div>
       <section class="paper diagnosis">
@@ -1761,12 +1982,15 @@ function servicePage(s,selected){
       </section>
     </div>
     ${selected||!s.brands.length?'':`<section class="wrap brands"><h2>Марки техники</h2>
-      <div>${s.brands.map(b=>`<a href="#${brandPath(s,b)}">${b} ${icon('diagonal')}</a>`).join('')}</div>
+      <div>${s.brands.map(b=>`<a href="${urlFor(brandPath(s,b))}">${b} ${icon('diagonal')}</a>`).join('')}</div>
     </section>`}
     ${jobs.length?`<section class="paper"><div class="wrap block repair-grid">
       <div><h2>Стоимость работ</h2><p>Запчасти оплачиваются отдельно. Точную цену мастер назовёт после диагностики.</p></div>
-      <div>${jobs.map(priceRow).join('')}<a class="text-link" href="#/prajs/">Общий прайс ${icon('arrow')}</a></div>
+      <div>${jobs.map(priceRow).join('')}<a class="text-link" href="${urlFor('/prajs/')}">Общий прайс ${icon('arrow')}</a></div>
     </div></section>`:''}`;
+  if(guides.length)repair.insertAdjacentHTML('beforeend',`<section class="wrap block brands">
+    <h2>О поломках подробнее</h2><div>${guides.map(a=>`<a href="${urlFor(a.path)}">${escapeHTML(a.title)} ${icon('arrow')}</a>`).join('')}</div>
+  </section>`);
   const brand=$('#service-brand');
   if(brand && state.service===s)brand.value=state.brand;
   repair.onclick=e=>{
@@ -1782,6 +2006,7 @@ function servicePage(s,selected){
 }
 const journal=$('#journal'), story=$('#story');
 const device=$('#blog-device'), topic=$('#blog-topic');
+for(const item of blog.articles)item.published ||= archive[item.path]?.published;
 const articles=new Map(blog.articles.map(item=>[item.path,item]));
 for(const id of new Set(blog.articles.map(item=>item.service))){
   if(id)device.add(new Option(byId(id).category,id));
@@ -1794,15 +2019,16 @@ function publication(item){
   return `<time datetime="${item.published}">${date}</time>`;
 }
 function storyCard(item){
-  return `<a class="paper story-card" href="#${item.path}">
+  return `<a class="paper story-card" href="${urlFor(item.path)}">
     <div>${shot(byId(item.service))}<span>${blog.topics[item.topic]}${publication(item)}</span>${icon('diagonal')}</div>
     <h2>${item.title}</h2><p>${item.intro}</p>
   </a>`;
 }
 function filterStories(){
-  const matches=blog.articles.filter(item=>
+  const items=archive[routePath()]?.items||[];
+  const matches=blog.articles.filter(item=>archives[routePath()]?items.includes(item.path):
     (!device.value||item.service===device.value) &&
-    (topic.value==='/blog/'||item.topic===topic.value));
+    (topic.value==='/blog/'||item.topic===topic.value||items.includes(item.path)));
   $('#stories').innerHTML=matches.map(storyCard).join('')||
     '<div><p>Для этой техники пока нет статей по выбранной теме.</p><button class="text-link">Сбросить фильтры</button></div>';
 }
@@ -1815,18 +2041,19 @@ device.onchange=rememberDevice;
 let nextDevice='';
 topic.onchange=()=>{
   nextDevice=device.value;
-  location.hash=topic.value;
+  if(web)location.assign(topic.value+(device.value?'?device='+encodeURIComponent(device.value):''));
+  else location.hash=topic.value;
 };
 $('#stories').onclick=e=>{
   if(!e.target.closest('button'))return;
   device.value='';
   if(topic.value==='/blog/')rememberDevice();
-  else location.hash='/blog/';
+  else location.assign(urlFor('/blog/'));
 };
 function storyAction(item,s){
   if(item.choices)return `<h2>Что вы заметили?</h2>${item.choices.map(issue=>`<button class="symptom" data-cause="${issue}">${issue} ${icon('arrow')}</button>`).join('')}`;
   if(!item.issue)return `<h2>${s?'Нужен ремонт?':'Ищете свою технику?'}</h2>
-    <a class="btn red" href="#${s?.source||'/rem/'}">${s?'Выбрать поломку':'Открыть каталог'} ${icon('arrow')}</a>`;
+    <a class="btn red" href="${urlFor(s?.source||'/rem/')}">${s?'Выбрать поломку':'Открыть каталог'} ${icon('arrow')}</a>`;
   return `<h2>${item.issue}</h2>
     <button class="btn red" id="estimate-story">Узнать стоимость ${icon('arrow')}</button>
     <p>Без номера телефона</p>`;
@@ -1836,18 +2063,18 @@ function showStory(item){
   const related=blog.articles.filter(other=>other!==item)
     .sort((a,b)=>Number(b.service===item.service)-Number(a.service===item.service)).slice(0,2);
   story.innerHTML=`
-    <div class="trail"><a href="#/blog/">Блог</a> / <a href="#${item.topic}">${blog.topics[item.topic]}</a></div>
+    <div class="trail"><a href="${urlFor('/blog/')}">Блог</a> / <a href="${urlFor(item.topic)}">${blog.topics[item.topic]}</a></div>
     <div class="reading">
       <div><h1>${item.title}</h1>${item.published?`<p class="published">Первая публикация · ${publication(item)}</p>`:''}</div>
       <p class="lead">${item.intro}</p>
       <aside class="paper">
         ${shot(s)}
-        ${s?`<a class="text-link" href="#${s.source}">${s.title} ${icon('diagonal')}</a>`:''}
+        ${s?`<a class="text-link" href="${urlFor(s.source)}">${s.title} ${icon('diagonal')}</a>`:''}
         ${storyAction(item,s)}
       </aside>
-      <div class="copy">${item.sections.map(([title,text])=>`<h2>${title}</h2><p>${text}</p>`).join('')}
+      <div class="copy">${(archive[item.path]?.html||existing?[]:item.sections).map(([title,text])=>`<h2>${title}</h2><p>${text}</p>`).join('')}
         ${item.issue?`<button class="text-link" id="repeat-estimate">Рассчитать стоимость ремонта ${icon('arrow')}</button>`:
-          `<a class="text-link" href="#${s?.source||'/rem/'}">${s?s.heading:'Все услуги'} ${icon('arrow')}</a>`}
+          `<a class="text-link" href="${urlFor(s?.source||'/rem/')}">${s?s.heading:'Все услуги'} ${icon('arrow')}</a>`}
       </div>
     </div>
     <section class="more"><h2>Читайте также</h2><div>${related.map(storyCard).join('')}</div></section>`;
@@ -1859,9 +2086,9 @@ function showStory(item){
 }
 
 function navigate(){
-  const path=location.hash.slice(1);
+  const path=routePath();
   const contacts=path==='/kontakty/';
-  const listing=path==='/blog/'||Object.hasOwn(blog.topics,path);
+  const listing=Object.hasOwn(archives,path)||path==='/blog/'||Object.hasOwn(blog.topics,path);
   const article=articles.get(path);
   const policy=path===privacyPath;
   $('#privacy').hidden=!policy;
@@ -1871,27 +2098,36 @@ function navigate(){
   journal.hidden=!listing;
   story.hidden=!article;
   if(listing){
-    topic.value=path;
-    device.value=history.state?.device??nextDevice;
+    topic.value=archives[path]?'/blog/':path;
+    $('#journal .rate-tools').hidden=!!archives[path];
+    $('#archive-next')?.remove();
+    const next=path==='/poleznye-stati/'?secondPage:path===secondPage?'/poleznye-stati/':path==='/uxod-za-bytovoj-texnikoj/'?careTag:path===careTag?'/uxod-za-bytovoj-texnikoj/':'';
+    if(next)journal.insertAdjacentHTML('beforeend',`<a id="archive-next" class="text-link" href="${urlFor(next)}">${next===secondPage?'Следующая страница':next===careTag?'Уход за стиральной машиной':'Вернуться в рубрику'} ${icon('arrow')}</a>`);
+    device.value=history.state?.device??new URLSearchParams(location.search).get('device')??nextDevice;
     nextDevice='';
-    $('#journal h1').textContent=blog.topics[path]||'Блог';
+    $('#journal h1').textContent=archives[path]||blog.topics[path]||'Блог';
     rememberDevice();
   }
   if(article)showStory(article);
+  else story.replaceChildren();
   for(const link of $$('#nav a')){
-    const current=link.hash===location.hash || (link.hash==='#/blog/' && (listing||article));
-    if(current)link.setAttribute('aria-current',link.hash===location.hash?'page':'true');
+    const here=(web?link.pathname+link.hash:link.hash.slice(1));
+    const current=here===path || (here==='/blog/' && (listing||article));
+    if(current)link.setAttribute('aria-current',here===path?'page':'true');
     else link.removeAttribute('aria-current');
   }
-  const page=brandPages.get(location.hash);
+  const page=brandPages.get('#'+path);
   const priceService=services.find(item=>item.pricePath && item.pricePath===path);
   const s=page?.s||priceService||services.find(item=>item.source===path);
-  const rates=location.hash==='#/prajs/';
+  const rates=path==='/prajs/';
   const list=fullCatalog();
-  const inner=extra||!!s||list||rates;
+  const missing=path!=='/' && !(extra||s||list||rates);
+  $('#missing').hidden=!missing;
+  if(missing)$('#questions').hidden=true;
+  const inner=missing||extra||!!s||list||rates;
   if(panel.open)panel.close();
-  $('.hero').hidden=$('#order').hidden=$('#examples').hidden=$('#choose').hidden=inner;
-  $('#services').hidden=extra||!!s||rates;
+  $('.hero').hidden=$('#order').hidden=$('#choose').hidden=$('#examples').hidden=inner;
+  $('#services').hidden=missing||extra||!!s||rates;
   $('#services h1').hidden=!list;
   $('#services h2').hidden=list;
   repair.hidden=!s;
@@ -1900,6 +2136,7 @@ function navigate(){
   else if(s)servicePage(s,page?.brand);
   else if(rates)showRates();
   else if(!extra)catalog();
+  addContent(path,article);
   const heading=inner?$('main h1:not([hidden]):not([hidden] *)'):null;
   document.title=inner?heading.textContent+' — Мастер Тут':homeTitle;
   description.content=article?.intro||(policy?'Данные в демоверсии и политика конфиденциальности компании.':
@@ -1908,35 +2145,52 @@ function navigate(){
     listing?'Статьи о поломках и уходе за бытовой техникой с расчётом стоимости ремонта.':s?`${heading.textContent}. Выберите поломку, чтобы узнать стоимость или запросить оценку мастера.`:
     rates?'Стоимость работ по ремонту бытовой техники в Могилёве. Поиск по технике и поломке.':
     list?'Найдите технику по названию, марке или поломке и узнайте стоимость ремонта в Могилёве.':homeDescription);
+  document.title=archive[path]?.title||document.title;
+  description.content=archive[path]?.description||description.content;
+  if(path==='/'){
+    document.title='Ремонт бытовой техники в Могилёве с выездом на дом | Мастер Тут';
+    description.content='Ремонт стиральных машин, холодильников и другой техники в Могилёве и области. Узнайте стоимость по симптомам или выберите одну из двух мастерских.';
+  }else if(s&&!priceService){
+    const subject=[s.heading,page?.brand].filter(Boolean).join(' ');
+    document.title=subject+' в Могилёве | '+company.name;
+    description.content=subject+' в Могилёве. '+s.intro;
+  }else if(contacts){
+    document.title='Мастер Тут в Могилёве — адреса и телефоны мастерских';
+    description.content='Мастерские в Могилёве по адресам '+company.branches.map(b=>b.address).join(' и ')+'. Телефоны, часы работы и маршруты на карте.';
+  }else if(rates){
+    document.title='Цены на ремонт бытовой техники в Могилёве | Мастер Тут';
+  }
   showScene(current);
   const target=document.getElementById(location.hash.slice(1));
-  if(inner||!target)window.scrollTo({top:0,behavior:'instant'});
+  if(web && location.hash==='#mailbtn' && s){setService(s.id);state.brand=page?.brand||'';openStep(1,repair.querySelector('button'))}
+  if(web && target)target.scrollIntoView({behavior:'instant'});
+  else if(inner||!target)window.scrollTo({top:0,behavior:'instant'});
   else target.scrollIntoView({behavior:'instant'});
   updateHeader();
-  if(inner){
+  if(inner && !panel.open){
     heading.tabIndex=-1;
     heading.focus({preventScroll:true});
   }
 }
-window.addEventListener('hashchange',navigate);
+if(!web)window.addEventListener('hashchange',navigate);
 navigate();
-
-
 const choices=['washer','fridge','dishwasher','coffee','computer','microwave']
+const symptoms=['Не сливает воду','Плохо охлаждает','Не сливает воду','Не взбивает молоко','Сильно греется','Не греет']
 const names=['Стиральные машины','Холодильники','Посудомойки','Кофемашины','Ноутбуки','Микроволновки']
 const questions=['В барабане осталась вода?','Холодильник плохо охлаждает?','Посудомойка не сливает воду?','Кофемашина не взбивает молоко?','Ноутбук сильно греется?','Микроволновка не греет?']
-const pics=['assets/service-washer.png','assets/service-fridge.jpg',null,'assets/service-coffee.png',null,null]
-const devices=document.getElementById('devices'),problem=document.getElementById('problem')
-devices.innerHTML=choices.map((id,i)=>'<button>'+shot(byId(i===4?'tv':id))+names[i]+'</button>').join('')
+const pics=['assets/service-washer-9e5dc261fae2.png','assets/service-fridge-acd9f6410624.jpg',null,'assets/service-coffee-8fdcf5803005.png',null,null]
+const devices=document.getElementById('devices'),problem=document.getElementById('repair-example')
+devices.innerHTML=choices.map((id,i)=>'<button>'+shot(byId(id))+names[i]+'</button>').join('')
 function chooseDevice(i,scroll){
  Array.from(devices.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))
- const s=byId(choices[i]),issue=Object.keys(s.issues)[i===3||i===4?1:0],rows=estimate(s,issue)
- problem.innerHTML='<div><h3>'+questions[i]+'</h3>'+rows.map(r=>'<p>'+r.label+'<b>'+r.price+'</b></p>').join('')+'<small>'+(rows.length?'Цена за работу, запчасти отдельно.':'Мастер уточнит стоимость после диагностики.')+'</small><button>Узнать стоимость　→</button></div><figure>'+(pics[i]?'<img alt="" src="'+pics[i]+'">':shot(byId(i===4?'tv':s.id)))+'</figure>'
+ const s=byId(choices[i]),issue=symptoms[i],rows=estimate(s,issue)
+ problem.innerHTML='<div><h3>'+questions[i]+'</h3>'+rows.map(r=>'<p>'+r.label+'<b>'+r.price+'</b></p>').join('')+'<small>'+(rows.length?'Варианты ремонта. Цены не складываются, запчасти отдельно.':'Мастер уточнит стоимость после диагностики.')+'</small><button>'+(rows.length?'Узнать стоимость':'Уточнить у мастера')+' →</button><button class="alternate" data-service="'+s.id+'">Другая поломка</button></div><figure>'+(pics[i]?'<img alt="" src="'+pics[i]+'">':shot(s))+'</figure>'
  problem.querySelector('button').onclick=e=>{setService(s.id);state.issue=issue;openPanel('estimate',e.currentTarget)}
  if(scroll)problem.scrollIntoView({block:'nearest',behavior:'smooth'})
 }
 Array.from(devices.children).forEach((el,i)=>el.onclick=()=>chooseDevice(i,true))
 chooseDevice(0,false)
+
 })();
 </script>
 </body>
