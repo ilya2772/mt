@@ -10,7 +10,7 @@
   <style>
 @font-face{font-family:Onest;src:url(assets/onest-cyrillic-68e5e01d6265.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+2116}
 @font-face{font-family:Onest;src:url(assets/onest-latin-052df7453325.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-024F,U+2000-2115,U+2117-22FF}
-:root{--ink:#201f1b;--red:#ce3216;--deep:#a62812;--bg:#f6f3e9;--muted:#605f58;--rule:#c9c6ba;--ease:cubic-bezier(.16,1,.3,1);--section:clamp(54px,5vw,86px);scroll-behavior:smooth;overscroll-behavior-y:none;background:var(--ink);scroll-padding-top:calc(var(--header-height) + 12px);scrollbar-color:#969591 #f3f2ef;caret-color:var(--red)}
+:root{--ink:#102238;--red:#dd191d;--deep:#ba1018;--bg:#ffffff;--muted:#526478;--rule:#dbe3eb;--ease:cubic-bezier(.16,1,.3,1);--section:clamp(54px,5vw,86px);scroll-behavior:smooth;overscroll-behavior-y:none;background:var(--ink);scroll-padding-top:calc(var(--header-height) + 12px);scrollbar-color:#969591 #f3f7fb;caret-color:var(--red)}
 *{box-sizing:border-box}
 body{min-height:100vh;display:flex;flex-direction:column;margin:0;color:var(--ink);background:var(--bg);font:450 16px/1.5 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 ::selection{background:#ffcbcb;color:#251014}
@@ -100,7 +100,7 @@ h1{font-size:clamp(42px,4.05vw,78px);font-weight:620;letter-spacing:-.04em;line-
 #show-all{margin-inline:auto;min-height:50px}
 .faq{grid-template-columns:.75fr 1.25fr}
 .faq .text-link{margin-top:22px}
-details{border-bottom:1px solid #d5d4ce}
+details{border-bottom:1px solid #dae3ee}
 summary{cursor:pointer;list-style:none;padding:21px 30px 21px 0;position:relative;font-size:clamp(17px,1.4vw,25px);font-weight:550;letter-spacing:-.02em}
 details:first-child summary{padding-top:4px}
 summary::-webkit-details-marker{display:none}
@@ -124,7 +124,7 @@ details[open]{padding-bottom:24px}
 #map-route a{background:#1556b0}
 #map-route a:hover{background:#103d80}
 #map-views button{min-height:44px;padding:8px clamp(6px,2.7vw,22px);background:var(--bg);border-radius:24px;font-weight:550;text-align:center;font-size:clamp(12px,3.55vw,16px)}
-#map-views button:hover{background:#e8e7e2}
+#map-views button:hover{background:#eaf0f6}
 #map-views button[aria-pressed=true]{background:var(--ink);color:white}
 #workshop-map{display:block;width:100%;height:clamp(460px,42vw,580px);border:0;margin-bottom:32px;border-radius:20px;background:var(--bg)}
 .address{display:flex;flex-direction:column;padding-top:28px;border-top:1px solid var(--rule)}
@@ -196,7 +196,7 @@ dialog[open] #content{animation:enter .25s var(--ease)}
   .status-button:hover,.btn.line:hover{background:var(--ink);color:white;border-color:var(--ink)}
   .red:hover{background:var(--deep)}
   .story .round:hover{color:var(--ink);background:white}
-  .round:hover,.option:hover{background:#e8e7e2}
+  .round:hover,.option:hover{background:#eaf0f6}
   footer a:not(.wordmark):hover{text-decoration:underline}
 }
 .progress button.past:after{transform:none}
@@ -468,13 +468,13 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);margin:0}
 }
 
 /* Городская мастерская */
-@font-face{font-family:Oswald;src:url(assets/oswald-a6ee8b91ec26.ttf) format("truetype");font-weight:700;font-display:swap}
-:root{--display:Oswald,Onest,sans-serif;--gutter:max(5vw,calc((100vw - 1500px)/2))}
+
+:root{--display:Onest,sans-serif;--gutter:max(5vw,calc((100vw - 1500px)/2))}
 .wrap{width:min(90%,1500px)}
 header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--ink);background:var(--bg)}
 .demo-note{background:var(--ink);font-size:12px;padding:4px 10px}
 h1:not(.hero h1),h2,.hotline,.address h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
-h1:not(.hero h1),h2,.address h3{text-transform:uppercase}
+h1:not(.hero h1),h2,.address h3{text-transform:none}
 h1,h2{line-height:1.07}
 h2{font-size:clamp(34px,3.8vw,64px)}
 :root{--header-height:clamp(75px,6.1vw,96px)}
@@ -489,7 +489,7 @@ h2{font-size:clamp(34px,3.8vw,64px)}
 #locations strong{font-weight:550}
 #locations a:hover{text-decoration:underline}
 #locations span{margin-left:auto}
-#locations .icon{color:#ff7350}
+#locations .icon{color:#ff797c}
 #examples,#order{display:grid;grid-template-columns:40% 1fr;gap:8%;align-items:start}
 #examples p,#order p{max-width:36ch;line-height:1.55;font-size:clamp(16px,1.22vw,21px);margin:22px 0;color:var(--muted)}
 #examples .text-link{min-height:44px;width:fit-content}
@@ -642,6 +642,142 @@ header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
  .intro{padding-top:calc(var(--header-height) + 12px);padding-bottom:calc(var(--bottom) + 56px)}
  .hero h1{font-size:min(8.85vw,42px)}
 }
+#examples{display:none}
+#choose{background:white;color:#101f32;font-family:Onest,sans-serif}
+#choose h2,#problem h3{font:650 clamp(32px,3.8vw,60px)/1.07 Onest;letter-spacing:-.045em;text-transform:none}
+#choose .title{display:flex;justify-content:space-between;align-items:center;padding-top:5vw}
+.title a{color:#d81922;font-weight:650}
+#devices{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:34px 0 42px}
+#devices button{text-align:center;font-size:clamp(14px,1.3vw,22px);font-weight:550;padding:8px 0 12px;border-bottom:3px solid transparent}
+#devices button[aria-pressed=true]{color:#ce1220;border-color:currentColor}
+#devices i{width:90%;margin:auto auto 10px;transition:transform .2s}
+#devices button:hover i{transform:translateY(-5px)}
+#problem{display:grid;grid-template-columns:1fr 1fr;background:#102238;color:white;scroll-margin-top:0}
+#problem>div{padding:5vw}
+#problem h3{margin:0 0 26px}
+#problem p{display:flex;justify-content:space-between;gap:12px;margin:10px 0;font-size:clamp(16px,1.55vw,24px)}
+#problem b{white-space:nowrap}#problem small{display:block;color:#c7d7e5;margin:18px 0 26px;font-size:15px}
+#problem button{background:#dd191d;border-radius:60px;padding:17px 26px;font-weight:650}
+#problem figure{position:relative;margin:0;background:#fff;display:grid;place-items:center}
+#problem img{position:absolute;width:100%;height:100%;object-fit:cover}
+#problem i{width:min(72%,360px)}
+@media(max-width:780px){
+#choose .wrap{position:relative;padding:32px 0 54px}
+#choose .title{padding:0}#choose h2{font-size:min(7.5vw,36px)}
+.title a{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#devices{grid-template-columns:repeat(2,1fr);padding:17px 0 6px;gap:4px}
+#devices button{font-size:clamp(13px,3.8vw,17px);padding:0 0 6px}
+#devices i{width:min(25vw,120px);margin-bottom:2px}
+#problem{display:flex;flex-direction:column-reverse}
+#problem>div{padding:26px 5% 34px}
+#problem figure{height:min(48vw,260px)}#problem i{width:min(46vw,245px)}
+#problem button{width:100%;text-align:center}
+}
+h1:not(.hero h1),h2,.address h3,.hotline{font-weight:560;letter-spacing:-.036em}
+#choose h2,#problem h3,#order h2,#questions h2{font-weight:560;letter-spacing:-.044em}
+#order:not([hidden]){display:flex;flex-direction:column;gap:clamp(35px,4vw,70px)}
+#order,#questions{padding-block:clamp(56px,6vw,104px)}
+#order h2,#questions h2{font-size:clamp(35px,3.55vw,62px)}
+.order-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.order-head button,.faq button.text-link{border-radius:100px;font-weight:550;min-height:52px;padding:14px 25px}
+.journey{display:grid;grid-template-columns:repeat(4,1fr);column-gap:3.2vw}
+.journey button{display:flex;flex-direction:column;align-items:start;position:relative;text-align:left;gap:10px}
+.journey svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.journey svg .accent{stroke:var(--red);stroke-width:3.6}
+.journey button:not(:last-child)::after{content:'';position:absolute;top:26px;left:77px;right:-1.6vw;border-top:1.5px dashed #b5c5d6}
+.journey strong{font-size:clamp(18px,1.58vw,28px);line-height:1.2;font-weight:570;letter-spacing:-.035em}
+.journey span,#questions p{font-size:clamp(16px,1.16vw,20px);color:var(--muted);font-weight:400;line-height:1.52;letter-spacing:-.013em}
+.journey span{max-width:29ch}
+.journey button:hover strong{color:var(--red)}
+#questions{border:none;background:#f1f6fc;box-shadow:0 0 0 100vmax #f1f6fc;clip-path:inset(0 -100vmax)}
+#questions>div:first-child p{max-width:32ch;margin:20px 0 0}
+#questions .text-link{background:white;border:1px solid #d5e0eb;color:#102238;gap:12px}
+#questions .text-link:hover{border-color:#102238}
+#questions .text-link .icon{color:var(--red)}
+#questions details{border-color:#d3dfea}
+#questions summary{font-size:clamp(18px,1.5vw,25px);padding:22px 50px 22px 0;line-height:1.35;font-weight:530;letter-spacing:-.026em}
+#questions details:first-child summary{padding-top:6px}
+#questions details p{max-width:62ch;padding-right:24px}
+#questions summary:before,#questions summary:after{top:50%;right:9px;height:1.6px}
+#questions details:first-child summary:before,#questions details:first-child summary:after{top:calc(50% - 8px)}
+#questions details[open] summary:before{background:var(--red)}
+#questions details[open] summary{padding-bottom:12px}
+#questions details[open]:first-child summary:before{top:calc(50% - 3px)}
+#questions summary:focus-visible{outline-offset:0}
+#panel,#panel .option,#panel .field input,#panel .field textarea{border-radius:16px}
+#panel .btn{border-radius:40px}
+@media(min-width:781px) and (max-width:980px){.journey{grid-template-columns:1fr 1fr;row-gap:36px}.journey button:nth-child(2):after{display:none}}
+@media(max-width:780px){
+#order,#questions{padding-block:42px}
+#order h2,#questions h2{font-size:clamp(26px,7.65vw,38px)}
+#order:not([hidden]){gap:26px}
+.order-head,#questions>div:first-child{display:contents}
+.order-head button,#questions .text-link{order:3;justify-content:center}
+.journey{grid-template-columns:1fr;gap:25px}
+.journey button{display:grid;grid-template-columns:46px 1fr;gap:4px 14px}
+.journey svg{width:41px;height:41px;grid-row:1/3;margin:0}
+.journey span{max-width:none;font-size:15px;line-height:1.42}
+.journey button:not(:last-child)::after{top:50px;left:20px;bottom:-18px;border:0;border-left:1.5px dashed #b4c6d9}
+#questions:not([hidden]){display:flex;flex-direction:column;gap:20px}
+#questions>div:first-child p{order:2;margin:8px 0 -7px;max-width:none}
+#questions summary{font-size:17px;padding:18px 34px 18px 0}
+#questions details p{font-size:15px;padding-right:6px}
+}
+#order{align-items:stretch}
+#order,#questions,#choose{scroll-margin-top:-12px}
+@media(max-width:780px){.order-head button{width:100%}}
+/* Стоимость */
+#problem{max-width:1500px;width:90%;margin:auto;border-radius:26px;overflow:hidden;background:#eff5fb;color:var(--ink);grid-template-columns:52% 48%;scroll-margin-top:0}
+#problem>div{padding:clamp(34px,4.2vw,70px)}
+#problem h3{margin:0 0 24px;font-size:clamp(33px,3.7vw,56px);font-weight:550;line-height:1.08}
+#problem figure{background:transparent}
+#problem img{mask-image:linear-gradient(90deg,transparent 0%,black 26%);object-position:67% 50%}
+#problem figure:has(i){background:radial-gradient(closest-side,white 50%,transparent)}
+#problem figure i{mix-blend-mode:multiply}
+#problem p{border-bottom:1px solid #d5e0eb;margin:0;padding:13px 0;align-items:baseline;font-size:clamp(16px,1.35vw,22px);font-weight:420}
+#problem b{font-weight:600;letter-spacing:-.02em}
+#problem small{color:#51647a;margin:15px 0 24px;font-size:15px}
+#problem button{font-weight:550}
+#problem button:hover{background:#bd1521}
+#questions{background:linear-gradient(#f1f6fc 68%,white);box-shadow:none;clip-path:none;position:relative;isolation:isolate;border-radius:26px;padding:clamp(30px,4vw,70px)}
+#services .block{padding-top:clamp(32px,4vw,60px)}
+footer{background:linear-gradient(to top,#061120 0%,#102540 48%,#25486b 100%);color:white}
+#map-route #map-origin:focus{outline:none;box-shadow:inset 0 -2px var(--red)}
+@media(forced-colors:active){#map-route #map-origin:focus{border-bottom:2px solid Highlight}}
+.hero .story .progress{display:none}
+footer .legal{color:#cbd9ea;border-color:#e1ebff38}
+footer .demo-note{background:none;color:#b9cce0;padding:8px 0 0;text-align:left;font-size:12px}
+#panel .demo-note{background:#f1f6fc;color:#526478;padding:8px 12px}
+@media(max-width:780px){
+ #problem{border-radius:20px}
+ #problem figure{height:clamp(158px,53vw,285px)}
+ #problem img{mask-image:linear-gradient(black 49%,transparent 100%);object-position:60% 48%}
+ #problem>div{position:relative;padding:0 5.5% 23px;margin-top:-8px}
+ #problem figure:has(i){margin-bottom:20px}
+ #problem h3{font-size:clamp(26px,7.6vw,36px);margin-bottom:10px;max-width:18ch}
+ #problem p{font-size:clamp(14px,3.95vw,18px);padding:11px 0;gap:8px}
+ #problem small{font-size:14px;line-height:1.4;margin:13px 0 19px}
+ #problem button{font-size:16px;padding:15px 8px}
+ #questions{width:100%;border-radius:0;padding:38px 5% 20px}
+ footer{padding-block:36px}
+ footer .footline{display:grid;grid-template-columns:auto 1fr;gap:0 26px}
+ footer .wordmark,footer [data-secondary=mail]{grid-column:span 2}
+ footer .wordmark{margin-bottom:12px}
+ footer .legal{gap:0;margin-top:18px;padding-top:20px}
+ footer .demo-note{padding:0}
+}
+#problem button{color:#fff;font-weight:600}
+/* Свет начинается под адресами, тёмная часть лежит под ссылками. */
+#contacts .wrap.block{padding-bottom:clamp(112px,9vw,156px);position:relative;z-index:1}
+footer{--fade:clamp(112px,9vw,156px);position:relative;background:transparent;isolation:isolate}
+footer::before{content:"";position:absolute;inset:calc(-1 * var(--fade) - 320px) 0 0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 66% 38% at 24% 40%,#c7e9ff45,transparent),
+ linear-gradient(to bottom,#fff,#edf6fe 156px,#c7e1f6 277px,#adcde9 320px,
+ #82abcf calc(320px + var(--fade) * .34),#4b779d calc(320px + var(--fade) * .78),
+ #305a7f calc(332px + var(--fade)),#1e405f calc(397px + var(--fade)),#061120 100%)}
+footer .legal,footer .demo-note{color:#cee1f3}
+footer .legal{border-color:#ffffff30}
+.address .numbers{flex-flow:column nowrap;align-items:flex-start;gap:0}
 </style>
 <!-- Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 
@@ -663,7 +799,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -757,7 +893,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -907,8 +1043,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="extra"><span>Без номера телефона</span><button data-photo><svg class="icon"><use href="#camera"/></svg>Оценка по фото</button></div>
     </div>
   </section>
-  <div class="demo-note">Демоверсия · Заявки не отправляются</div>
-  <div id="locations"><div class="wrap"></div></div>
+<section id="choose"><div class="wrap"><div class="title"><h2>Что нужно починить?</h2><a href="#/rem/">Вся техника ↗</a></div><div id="devices"></div></div><div id="problem" aria-live="polite"></div></section>  <section class="wrap block" id="order">
+<div class="order-head"><h2>Как вызвать мастера</h2><button class="btn red" data-step="0">Вызвать мастера <svg class="icon"><use href="#arrow"/></svg></button></div>
+<div class="journey"><button data-step="0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="51" rx="5"/><path d="M14 18H50M21 12h6"/><circle cx="32" cy="37" r="13"/><path class="accent" d="M24 37q4-5 8 0t8 0M42 12h1"/></svg><strong>1. Выберите технику</strong><span>Укажите прибор и марку, если её знаете.</span></button><button data-step="1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 46 10 55V18a9 9 0 0 1 9-9h27a9 9 0 0 1 9 9v19a9 9 0 0 1-9 9H22Z"/><path class="accent" d="M21 28h6l4-9 4 17 4-8h5"/></svg><strong>2. Опишите поломку</strong><span>Выберите симптом или опишите его своими словами.</span></button><button data-step="2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 25c0 14-20 33-20 33S12 39 12 25a20 20 0 1 1 40 0Z"/><circle class="accent" cx="32" cy="25" r="7"/></svg><strong>3. Укажите район</strong><span>Для начала хватит района или населённого пункта.</span></button><button data-step="3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="43" rx="6"/><path d="M8 24h48M20 6v12M44 6v12"/><path class="accent" d="m23 39 6 6 12-13"/></svg><strong>4. Выберите время</strong><span>Диспетчер уточнит адрес и подтвердит визит.</span></button></div></section><section class="wrap block faq" id="questions">
+    <div><h2>Частые вопросы</h2><p>Сложно объяснить поломку? Покажите мастеру фото прибора или код ошибки.</p><button class="text-link" data-photo>Спросить по фото <svg class="icon"><use href="#camera"/></svg></button></div>
+    <div>
+      <details open><summary>Когда станет известна точная цена?</summary><p>Калькулятор показывает стоимость возможных работ без запчастей. Мастер проверит технику и согласует с вами итоговую сумму до начала ремонта.</p></details>
+      <details><summary>Как передать технику в мастерскую?</summary><p>Небольшую технику можно привезти по одному из двух адресов в Могилёве. Возможность и стоимость забора из дома уточните по телефону до передачи. Для крупной техники можно запросить выезд мастера.</p></details>
+      <details><summary>Сколько стоит диагностика?</summary><p>При дальнейшем ремонте в сервисе отдельно оплачивать диагностику не нужно. Если решите отказаться от ремонта, стоимость осмотра зависит от техники и условий выезда. Уточните её при записи.</p></details>
+      <details><summary>Что делать, если ремонт по гарантии?</summary><p>Подготовьте квитанцию или гарантийный талон и свяжитесь с мастерской. Срок гарантии на работы зависит от вида ремонта и может достигать года.</p><a class="text-link" data-phone><span></span></a></details>
+      <details><summary>Где найти модель прибора?</summary><p>Посмотрите на заводскую наклейку или в паспорт. У стиральной машины наклейка часто находится на рамке люка, у холодильника — на внутренней стенке. Если не уверены в модели, приложите фото наклейки.</p><button class="text-link" data-photo>Добавить фото</button></details>
+    </div>
+  </section>
+
+
   <section class="wrap block" id="examples">
     <div><h2>Сколько стоит <br>ремонт?</h2>
       <p>Выберите поломку и посмотрите, какие работы могут понадобиться. Запчасти оплачиваются отдельно.</p>
@@ -957,25 +1105,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
       <div id="catalog"></div>
       <a class="btn line" id="show-all" href="#/rem/">Все виды техники</a>
-    </div>
-  </section>
-  <section class="wrap block" id="order">
-    <div><h2>Как вызвать мастера</h2><p>Для начала хватит района или названия населённого пункта. Точный адрес и время уточнит диспетчер.</p></div>
-    <div class="steps">
-      <button data-step="0"><span>01</span>Что сломалось?</button>
-      <button data-step="1"><span>02</span>Что происходит с техникой?</button>
-      <button data-step="2"><span>03</span>Куда приехать?</button>
-      <button data-step="3"><span>04</span>Когда вам удобно?</button>
-    </div>
-  </section>
-  <section class="wrap block faq" id="questions">
-    <div><h2>Частые вопросы</h2><button class="text-link" data-photo>Спросить по фото <svg class="icon"><use href="#camera"/></svg></button></div>
-    <div>
-      <details><summary>Когда станет известна точная цена?</summary><p>Калькулятор показывает стоимость возможных работ без запчастей. Мастер проверит технику и согласует с вами итоговую сумму до начала ремонта.</p></details>
-      <details><summary>Как передать технику в мастерскую?</summary><p>Небольшую технику можно привезти по одному из двух адресов в Могилёве. Возможность и стоимость забора из дома уточните по телефону до передачи. Для крупной техники можно запросить выезд мастера.</p></details>
-      <details><summary>Сколько стоит диагностика?</summary><p>При дальнейшем ремонте в сервисе отдельно оплачивать диагностику не нужно. Если решите отказаться от ремонта, стоимость осмотра зависит от техники и условий выезда. Уточните её при записи.</p></details>
-      <details><summary>Что делать, если ремонт по гарантии?</summary><p>Подготовьте квитанцию или гарантийный талон и свяжитесь с мастерской. Срок гарантии на работы зависит от вида ремонта и может достигать года.</p><a class="text-link" data-phone><span></span></a></details>
-      <details><summary>Где найти модель прибора?</summary><p>Посмотрите на заводскую наклейку или в паспорт. У стиральной машины наклейка часто находится на рамке люка, у холодильника — на внутренней стенке. Если не уверены в модели, приложите фото наклейки.</p><button class="text-link" data-photo>Добавить фото</button></details>
     </div>
   </section>
   <section id="reach" class="wrap block" hidden>
@@ -1027,12 +1156,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <a data-secondary="mail"></a>
   </div>
   <div class="legal"><span></span><a data-secondary="privacy">Политика конфиденциальности</a></div>
-</div></footer>
+<div class="demo-note">Демоверсия · Заявки не отправляются</div></div></footer>
 <dialog id="panel" aria-labelledby="modal-heading">
   <div class="modal-head"><button id="back" class="bare"><svg class="icon reverse"><use href="#arrow"/></svg>Назад</button>
     <span id="indicator"></span><button aria-label="Закрыть" class="round" id="dismiss" autofocus><svg class="icon"><use href="#close"/></svg></button>
   </div>
-  <div id="content"></div>
+  <div class="demo-note">Демоверсия · Заявки не отправляются</div><div id="content"></div>
 </dialog>
 <script>
 (()=>{
@@ -1229,17 +1358,6 @@ document.addEventListener('focusin',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('#nav').classList.contains('active')){menu(false);$('.menu').focus()}});
 
-$('#locations .wrap').innerHTML=icon('pin')+'<strong>Мастерские</strong>'+
-  company.branches.map(b=>`<a href="#map-views">${b.address} ${icon('diagonal')}</a>`).join('')+
-  `<span>${icon('time')} ${company.hours}</span>`;
-$$('#locations a').forEach((link,i)=>{
-  link.onclick=event=>{
-    event.preventDefault();
-    showMap(i+1);
-    mapViews.children[i+1].focus({preventScroll:true});
-    mapViews.scrollIntoView();
-  };
-});
 const examples=[['washer','Не сливает воду'],['fridge','Плохо охлаждает'],['dishwasher','Протекает'],['coffee','Не мелет зёрна']];
 $('#example-list').innerHTML=examples.map(([id,issue],i)=>{
   const s=byId(id);
@@ -1772,7 +1890,7 @@ function navigate(){
   const list=fullCatalog();
   const inner=extra||!!s||list||rates;
   if(panel.open)panel.close();
-  $('.hero').hidden=$('#order').hidden=$('#locations').hidden=$('#examples').hidden=inner;
+  $('.hero').hidden=$('#order').hidden=$('#examples').hidden=$('#choose').hidden=inner;
   $('#services').hidden=extra||!!s||rates;
   $('#services h1').hidden=!list;
   $('#services h2').hidden=list;
@@ -1803,6 +1921,22 @@ function navigate(){
 window.addEventListener('hashchange',navigate);
 navigate();
 
+
+const choices=['washer','fridge','dishwasher','coffee','computer','microwave']
+const names=['Стиральные машины','Холодильники','Посудомойки','Кофемашины','Ноутбуки','Микроволновки']
+const questions=['В барабане осталась вода?','Холодильник плохо охлаждает?','Посудомойка не сливает воду?','Кофемашина не взбивает молоко?','Ноутбук сильно греется?','Микроволновка не греет?']
+const pics=['assets/service-washer.png','assets/service-fridge.jpg',null,'assets/service-coffee.png',null,null]
+const devices=document.getElementById('devices'),problem=document.getElementById('problem')
+devices.innerHTML=choices.map((id,i)=>'<button>'+shot(byId(i===4?'tv':id))+names[i]+'</button>').join('')
+function chooseDevice(i,scroll){
+ Array.from(devices.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))
+ const s=byId(choices[i]),issue=Object.keys(s.issues)[i===3||i===4?1:0],rows=estimate(s,issue)
+ problem.innerHTML='<div><h3>'+questions[i]+'</h3>'+rows.map(r=>'<p>'+r.label+'<b>'+r.price+'</b></p>').join('')+'<small>'+(rows.length?'Цена за работу, запчасти отдельно.':'Мастер уточнит стоимость после диагностики.')+'</small><button>Узнать стоимость　→</button></div><figure>'+(pics[i]?'<img alt="" src="'+pics[i]+'">':shot(byId(i===4?'tv':s.id)))+'</figure>'
+ problem.querySelector('button').onclick=e=>{setService(s.id);state.issue=issue;openPanel('estimate',e.currentTarget)}
+ if(scroll)problem.scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+Array.from(devices.children).forEach((el,i)=>el.onclick=()=>chooseDevice(i,true))
+chooseDevice(0,false)
 })();
 </script>
 </body>
