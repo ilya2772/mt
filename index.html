@@ -585,12 +585,29 @@ header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
 @media(prefers-reduced-motion:reduce){header{transition:none}}
 .hero.a{margin-top:calc(-1 * var(--header-height))}
 .hero.a .visual::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--header-height) + 60px);background:linear-gradient(#050f1dea,#050f1da8 53%,transparent);pointer-events:none}
-.hero.a .visual>a,.hero.a .story{translate:0 var(--header-height)}
-@media(min-width:781px){
- .hero.a .intro{padding-top:calc(var(--header-height) + 94px);min-height:calc(var(--header-height) + clamp(550px,44vw,790px))}
+@media(min-width:1001px){
+ .head{display:grid;grid-template-columns:1fr auto 1fr}
+ .head .wordmark{justify-self:start}
+ .head-actions{justify-self:end}
+ .head nav a{display:flex;align-items:center}
 }
-@media(max-width:780px){
- .hero.a .intro,.hero.a .visual{min-height:calc(var(--header-height) + clamp(510px,70svh,680px))}
+@media(min-width:1001px) and (max-width:1399px){
+ .head nav{gap:1.35vw;font-size:14px}
+ .head-actions{gap:12px}
+ .head .status-tail{display:none}
+ .head .status-button{padding:9px 12px}
+ .head-phone{font-size:16px}
+}
+@media(min-width:1001px) and (max-width:1099px){
+ .head nav{gap:10px;font-size:13px}
+ .head-actions{gap:8px}
+ .head .status-button{padding-inline:8px}
+ .head-phone{font-size:15px;gap:4px}
+}
+@media(min-width:1400px){
+ .head nav{gap:min(1.75vw,32px)}
+ .head-actions{gap:min(1.3vw,24px)}
+ .head .status-button{padding-inline:14px}
 }
 .hero .quick,.hero .btn{border-radius:60px}
 .hero .intro h1{font-family:Onest,Arial,sans-serif;font-weight:620;text-transform:none}
@@ -598,27 +615,33 @@ header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
 .progress [aria-current=true]:after,.progress.paused [aria-current=true]:after{animation:none;transform:scaleX(var(--at,0))}.scenes:after{background:linear-gradient(0deg,#070e18dd,transparent 34%)}
 .hero{--edge:max(6vw,(100vw - 1460px)/2);position:relative;display:grid;grid-template-columns:100%;isolation:isolate}
 .visual{grid-area:1/1;height:auto}
-.visual>a{top:22px!important;left:var(--edge)!important;font-size:12px!important;background:#1019269c!important;border-radius:20px!important}
-.story{position:absolute;inset:18px var(--edge) auto auto;display:flex;align-items:center;gap:14px}
-.story .round{background:#10192694;width:44px;height:44px}
+.hero.a{--bottom:max(3vh,env(safe-area-inset-bottom),16px);min-height:100vh;min-height:100dvh}
+.hero.a .visual{height:auto;align-self:stretch}
+.visual>a,.story{position:absolute;bottom:var(--bottom);display:flex;align-items:center;min-height:44px}
+.visual>a{left:var(--edge);font-size:13px;color:white;text-shadow:0 1px 5px #000}
+.story{top:auto;left:auto;right:var(--edge);gap:14px}
+.story .round{background:#10192694;width:46px;height:46px}
 .story .progress{width:128px;flex:auto}.story .caption,.arrows{display:none}
-.intro{grid-area:1/1;min-height:clamp(550px,44vw,790px);padding:94px var(--edge) 72px;position:relative;pointer-events:none}
+.intro{grid-area:1/1;min-height:0;padding:calc(var(--header-height) + 32px) var(--edge) calc(var(--bottom) + 65px);position:relative;pointer-events:none}
 .intro button,.intro label{pointer-events:auto}
-.hero h1{font-size:clamp(48px,4.65vw,85px);letter-spacing:-.048em;line-height:1.04}
-.hero p{margin:22px 0 32px;color:#fff}
-.a .scenes:after{background:linear-gradient(90deg,#081422ee,#081422bc 31%,#07142230 68%,#07142209),linear-gradient(#05091255,transparent 24%)}
-.a #film{object-position:center 40%}
-@media(max-width:980px){.b .extra span{display:none}.b .intro p{max-width:570px}}
+.hero h1{font-size:clamp(48px,min(5.1vw,8.5vh),96px);letter-spacing:-.048em;line-height:1.04}
+.hero p{margin:24px 0 34px;color:#fff}
+.a .scenes:after{background:linear-gradient(90deg,#081422eb,#081422b5 32%,#07142226 70%,transparent),linear-gradient(0deg,#041020b0,transparent 23%)}
+.a #film{object-position:center center}
 @media(max-width:780px){
-.hero{--edge:5vw}.story{top:10px;gap:8px}.story .progress{width:66px}.visual>a{top:17px!important;padding:7px 10px!important;font-size:11px!important}
-.a .scenes:after{background:linear-gradient(#040d2266,transparent 18%,#09172714 31%,#071524d9 57%,#091728fa)}
-.a .intro{padding:0 var(--edge) 28px;min-height:clamp(510px,70svh,680px);justify-content:flex-end}
-.hero h1{font-size:clamp(28px,8.85vw,51px)}
-.hero p{font-size:clamp(14px,4vw,17px);margin:14px 0 22px}
-.a .visual{min-height:clamp(510px,70svh,680px)}
-.a .scenes{background:#091728}.a #film{height:78%!important;mask-image:linear-gradient(black 68%,transparent)}
+ .hero{--edge:5vw}
+ .story{gap:10px}.story .progress{width:72px}
+ .a .scenes:after{background:linear-gradient(#040d2233,transparent 20%,#09172735 30%,#071524d9 56%,#091728fa)}
+ .a .intro{padding:calc(var(--header-height) + 38px) var(--edge) calc(var(--bottom) + 76px);align-self:end}
+ .hero h1{font-size:clamp(28px,8.85vw,51px)}
+ .hero p{font-size:clamp(14px,4vw,17px);margin:14px 0 22px}
 }
 @media(max-width:580px){.extra{font-size:clamp(11px,3.35vw,14px)}}
+@media(max-height:650px){
+ .hero p{margin:12px 0 16px}
+ .intro{padding-top:calc(var(--header-height) + 12px);padding-bottom:calc(var(--bottom) + 56px)}
+ .hero h1{font-size:min(8.85vw,42px)}
+}
 </style>
 <!-- Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 
@@ -858,7 +881,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section id="top" class="hero a" aria-label="Ремонт техники и путь в мастерскую">
     <div class="visual">
       <div class="scenes" aria-hidden="true"><video id="film" playsinline muted loop preload="auto" style="width:100%;height:100%;object-fit:cover" poster="assets/underdog-demo.jpg" src="https://underdog.shop/cdn/shop/videos/c/vp/68dc9433d46d4271b35bc781dbd1f587/68dc9433d46d4271b35bc781dbd1f587.HD-720p-4.5Mbps-99102746.mp4?v=0"></video></div>
-      <a href="https://underdog.shop/cdn/shop/videos/c/vp/26b3472378e04c09b494632a35ab1a94/26b3472378e04c09b494632a35ab1a94.HD-1080p-7.2Mbps-99102561.mp4?v=0" target="_blank" rel="noopener" style="position:absolute;top:14px;left:5%;border-radius:8px;padding:8px 12px;color:white;background:#091322dc;font-size:13px">Видео Underdog ↗</a><div class="story" role="group" aria-label="Как техника попадает в сервис">
+      <a href="https://underdog.shop/cdn/shop/videos/c/vp/26b3472378e04c09b494632a35ab1a94/26b3472378e04c09b494632a35ab1a94.HD-1080p-7.2Mbps-99102561.mp4?v=0" target="_blank" rel="noopener" style="position:absolute;">Видео Underdog ↗</a><div class="story" role="group" aria-label="Как техника попадает в сервис">
         <div class="progress">
           <button aria-label="Мастерская" aria-current="true"></button>
           <button aria-label="Ремонт техники"></button>
@@ -866,7 +889,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <div class="playback">
           <button class="round" id="toggle" aria-label="Остановить показ"><svg class="icon"><use href="#pause"/></svg></button>
-          <div class="caption"><span id="scene-title">Мастерская к вам</span></div>
+          <div class="caption"><span id="scene-title">Мастерская</span></div>
           <div class="arrows">
             <button id="prev" class="round" aria-label="Предыдущий кадр"><svg class="icon reverse"><use href="#arrow"/></svg></button>
             <button id="forward" class="round" aria-label="Следующий кадр"><svg class="icon"><use href="#arrow"/></svg></button>
