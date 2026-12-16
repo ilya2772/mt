@@ -473,42 +473,15 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);margin:0}
 .wrap{width:min(90%,1500px)}
 header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--ink);background:var(--bg)}
 .demo-note{background:var(--ink);font-size:12px;padding:4px 10px}
-h1,h2,.wordmark,.head-phone,.hotline,.address h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
-h1,h2,.wordmark,.address h3{text-transform:uppercase}
+h1:not(.hero h1),h2,.hotline,.address h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+h1:not(.hero h1),h2,.address h3{text-transform:uppercase}
 h1,h2{line-height:1.07}
 h2{font-size:clamp(34px,3.8vw,64px)}
 :root{--header-height:clamp(75px,6.1vw,96px)}
 .head{height:var(--header-height)}
-.wordmark{font-size:clamp(26px,2.1vw,38px);gap:7px;letter-spacing:-.035em}
-.wordmark svg{height:1.35em;width:1.35em}
-.head-phone{font-size:clamp(19px,1.52vw,28px)}
 .head-actions,nav{gap:clamp(14px,1.95vw,34px)}
 .head-actions{gap:1.6vw}
-.status-button{border:1px solid var(--ink);border-radius:4px;padding:10px 15px}
-.hero{background:var(--bg);color:var(--ink);grid-template-columns:52% 48%;grid-template-areas:"copy photo"}
-.visual{grid-area:photo;border-left:1px solid var(--ink);color:white}
-.scene,.scene:nth-child(2),.scene:nth-child(3){object-position:50% 50%}
-.scenes:after{background:linear-gradient(transparent 62%,#130e08cc)}
-.intro{grid-area:copy;padding:clamp(46px,4.4vw,82px) 4.2vw clamp(36px,3.8vw,66px) var(--gutter);min-height:0}
-.intro h1{font-size:min(5.42vw,96px);letter-spacing:-.028em;line-height:1.035;white-space:nowrap}
-.intro em{display:inline-block;margin-top:.09em;font-style:normal;color:var(--red)}
-.intro p{font-size:clamp(16px,1.35vw,22px);max-width:43ch;margin:26px 0 30px;color:var(--ink);line-height:1.45}
 .btn,.quick,.search,.field input,.field select,.field textarea,.model-grid button,.chips button,.stage,.option,.result,.receipt,.brands a,#map-views button,.segment,.segment label{border-radius:5px}
-.quick{border:1px solid var(--ink);padding:0;gap:0;max-width:680px}
-.quick .btn{border-radius:0 4px 4px 0;min-height:60px;margin:-1px;padding-inline:clamp(14px,1.7vw,32px)}
-.quick select{border-radius:0;padding-left:17px}
-.extra{max-width:680px;padding:0;gap:8px;margin-top:8px;font-size:clamp(13px,1.05vw,16px)}
-.extra span{color:var(--muted)}
-.extra button{min-height:44px}
-.extra .icon{color:var(--red)}
-.intro :focus-visible{outline-color:#1460c3}
-.seal{width:clamp(102px,10.2vw,175px);position:absolute;top:6%;right:6%;color:var(--red);transform:rotate(12deg)}
-.seal text{font:700 10.5px Onest;letter-spacing:.5px}
-.story{inset:auto 5% 4%}
-.story .round{background:#211c1773;border:1px solid #fff9;height:44px;width:44px}
-.story .round:hover{color:var(--ink);background:white}
-.caption{gap:6px;min-height:44px;font-size:clamp(15px,1.2vw,19px)}
-.caption:hover{text-decoration:underline}
 #locations,footer,.reach-grid>div:first-child{background:var(--ink);color:var(--bg)}
 #locations .wrap,#locations a,#locations span{display:flex;align-items:center;gap:10px}
 #locations .wrap{padding:16px 0;font-size:clamp(15px,1.25vw,21px)}
@@ -553,44 +526,18 @@ dialog{background:var(--bg)}
 @media(max-width:1150px){
   .head-actions,nav{gap:14px}
   .head{gap:10px}
-  .head-phone{font-size:18px}
-  .status-button{padding:8px 11px}
-  .quick .btn{padding-inline:13px;font-size:14px;min-height:53px}
-  .intro{padding-right:3vw}
-  .intro p{font-size:16px;margin:21px 0}
-  .extra{font-size:13px}
 }
 @media(max-width:1000px){
   nav{left:-5.56%;right:-5.56%}
   :root{--header-height:70px}
-  .intro{padding-block:36px 26px}
-  .extra{flex-wrap:wrap;font-size:12px}
-  .quick select{padding-left:12px}
-  .quick .btn{font-size:13px}
   .story-card{grid-template-columns:24% 1fr;gap:10px 28px}
   .story-card>div{grid-row:span 2;display:block}
   .story-card h2{padding-right:32px}
   .story-card p{grid-column:2}
-  .caption{font-size:14px}
-  .story .round{width:39px;height:39px}
 }
 @media(max-width:780px){
-  .hero{display:flex;flex-direction:column}
   :root{--header-height:62px}
   .head-actions{gap:8px}
-  .visual{height:clamp(195px,53vw,325px);border:0}
-  .seal{width:clamp(76px,20vw,110px);right:4%;top:7%}
-  .story{bottom:8px;display:block}
-  .progress{display:none}
-  .playback{gap:8px}
-  .arrows{display:flex;gap:4px}
-  .caption{font-size:14px;line-height:1.15}
-  .story .round{width:40px;height:40px}
-  .intro{padding:26px 5% 20px}
-  .intro h1{font-size:min(11vw,74px);line-height:1.06}
-  .intro p{max-width:47ch;font-size:16px;margin:18px 0 20px}
-  .quick .btn{font-size:16px}
-  .extra{font-size:14px}
   #locations .wrap{display:grid;grid-template-columns:auto 1fr 1fr;gap:0 10px;font-size:15px}
   #locations span{grid-row:1;grid-column:3;font-size:13px}
   #locations span .icon{display:none}
@@ -599,8 +546,6 @@ dialog{background:var(--bg)}
   #examples,#order{grid-template-columns:100%;gap:16px}
   #examples h2 br{display:none}
   #examples p,#order p{margin:14px 0 6px;max-width:48ch}
-  .wordmark{font-size:23px}
-  .status-button{font-size:13px}
   .story-card{display:block;padding:18px 0}
   .story-card>div{display:flex;gap:10px;min-height:32px;margin-bottom:12px}
   .story-card .shot{width:45px}
@@ -612,17 +557,6 @@ dialog{background:var(--bg)}
 }
 @media(max-width:580px){
   .head-actions{gap:0}
-  .status-button{font-size:12px;padding:7px}
-  .wordmark{font-size:21px}
-  .quick{border:0}
-  .quick .btn{border-radius:5px;margin:0}
-  .extra{font-size:13px}
-  .extra button{gap:5px}
-  .extra .icon{width:17px}
-  .story .round{height:38px;width:38px}
-  .story .icon{width:17px}
-  .caption{font-size:13px;gap:3px}
-  .intro p{font-size:15px}
   #example-list button{gap:10px}
   #example-list strong{font-size:17px}
   #example-list span{font-size:13px}
@@ -631,28 +565,45 @@ dialog{background:var(--bg)}
   .rate-group h2{font-size:23px}
 }
 @media(max-width:369px){
-  .extra{font-size:12px;gap:4px;padding:0}
   .head .wordmark{font-size:18px}
-  .extra button{gap:3px}
-  .extra button .icon{display:none}
-  .story .round{height:34px;width:34px}
-  .caption{font-size:12px}
   #locations span{font-size:12px}
 }
 
 @media(max-width:580px) and (max-height:650px){
-  .visual{height:166px}
-  .intro{padding-top:18px}
-  .intro p{margin:12px 0 15px}
 }
 @media(min-width:781px) and (max-width:970px){
-  .quick .btn{font-size:13px}
-  .extra{gap:4px}
-  .extra button{gap:3px}
 }
 @media(max-width:369px){
-  .caption .icon{display:none}
 }
+header,.hero{--red:#dd191d;--ink:#191a1d;--deep:#ba1018}
+header{background:white;border-bottom:0}
+.hero .quick,.hero .btn{border-radius:60px}
+.hero .intro h1{font-family:Onest,Arial,sans-serif;font-weight:620;text-transform:none}
+.hero[hidden]{display:none}
+.progress [aria-current=true]:after,.progress.paused [aria-current=true]:after{animation:none;transform:scaleX(var(--at,0))}.scenes:after{background:linear-gradient(0deg,#070e18dd,transparent 34%)}
+.hero{--edge:max(6vw,(100vw - 1460px)/2);position:relative;display:grid;grid-template-columns:100%;isolation:isolate}
+.visual{grid-area:1/1;height:auto}
+.visual>a{top:22px!important;left:var(--edge)!important;font-size:12px!important;background:#1019269c!important;border-radius:20px!important}
+.story{position:absolute;inset:18px var(--edge) auto auto;display:flex;align-items:center;gap:14px}
+.story .round{background:#10192694;width:44px;height:44px}
+.story .progress{width:128px;flex:auto}.story .caption,.arrows{display:none}
+.intro{grid-area:1/1;min-height:clamp(550px,44vw,790px);padding:94px var(--edge) 72px;position:relative;pointer-events:none}
+.intro button,.intro label{pointer-events:auto}
+.hero h1{font-size:clamp(48px,4.65vw,85px);letter-spacing:-.048em;line-height:1.04}
+.hero p{margin:22px 0 32px;color:#fff}
+.a .scenes:after{background:linear-gradient(90deg,#081422ee,#081422bc 31%,#07142230 68%,#07142209),linear-gradient(#05091255,transparent 24%)}
+.a #film{object-position:center 40%}
+@media(max-width:980px){.b .extra span{display:none}.b .intro p{max-width:570px}}
+@media(max-width:780px){
+.hero{--edge:5vw}.story{top:10px;gap:8px}.story .progress{width:66px}.visual>a{top:17px!important;padding:7px 10px!important;font-size:11px!important}
+.a .scenes:after{background:linear-gradient(#040d2266,transparent 18%,#09172714 31%,#071524d9 57%,#091728fa)}
+.a .intro{padding:0 var(--edge) 28px;min-height:clamp(510px,70svh,680px);justify-content:flex-end}
+.hero h1{font-size:clamp(28px,8.85vw,51px)}
+.hero p{font-size:clamp(14px,4vw,17px);margin:14px 0 22px}
+.a .visual{min-height:clamp(510px,70svh,680px)}
+.a .scenes{background:#091728}.a #film{height:78%!important;mask-image:linear-gradient(black 68%,transparent)}
+}
+@media(max-width:580px){.extra{font-size:clamp(11px,3.35vw,14px)}}
 </style>
 <!-- Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 
@@ -890,30 +841,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </header>
 <div class="demo-note" id="top">Демоверсия · Заявки не отправляются</div>
 <main id="main">
-  <section class="hero" aria-label="Ремонт техники в Могилёве">
+  <section class="hero a" aria-label="Ремонт техники и путь в мастерскую">
     <div class="visual">
-      <div class="scenes" aria-hidden="true">
-        <img class="scene current" src="assets/bench-1b44c35c433e.webp" fetchpriority="high" alt="">
-        <img class="scene" fetchpriority="low" src="assets/gauges-5117e855734d.webp" alt="">
-        <img class="scene" fetchpriority="low" src="assets/laundry-7f58795f2112.webp" alt="">
-      </div>
-      <svg class="seal" viewBox="0 0 124 124" aria-hidden="true">
-        <circle cx="62" cy="62" r="61" fill="currentColor"/>
-        <circle cx="62" cy="62" r="55" fill="none" stroke="#fff9eb" stroke-width="1.5"/>
-        <path id="ring" d="M62 62m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0" fill="none"/>
-        <text fill="#fff9eb"><textPath href="#ring" textLength="244">МАСТЕР ТУТ • МОГИЛЁВ • МАСТЕР ТУТ • МОГИЛЁВ • </textPath></text>
-        <path fill="#fff9eb" d="M91 46A18 18 0 0 1 69 67L51 85a9 9 0 0 1-13-13l18-18a18 18 0 0 1 21-22L66 43l3 11 11 3z"/>
-        <circle cx="45" cy="78" r="3" fill="currentColor"/>
-      </svg>
-      <div class="story" role="group" aria-label="Техника в ремонте">
+      <div class="scenes" aria-hidden="true"><video id="film" playsinline muted loop preload="auto" style="width:100%;height:100%;object-fit:cover" poster="assets/underdog-demo.jpg" src="https://underdog.shop/cdn/shop/videos/c/vp/68dc9433d46d4271b35bc781dbd1f587/68dc9433d46d4271b35bc781dbd1f587.HD-720p-4.5Mbps-99102746.mp4?v=0"></video></div>
+      <a href="https://underdog.shop/cdn/shop/videos/c/vp/26b3472378e04c09b494632a35ab1a94/26b3472378e04c09b494632a35ab1a94.HD-1080p-7.2Mbps-99102561.mp4?v=0" target="_blank" rel="noopener" style="position:absolute;top:14px;left:5%;border-radius:8px;padding:8px 12px;color:white;background:#091322dc;font-size:13px">Видео Underdog ↗</a><div class="story" role="group" aria-label="Как техника попадает в сервис">
         <div class="progress">
-          <button aria-label="Робот-пылесос" aria-current="true"></button>
-          <button aria-label="Холодильник"></button>
-          <button aria-label="Стиральная машина"></button>
+          <button aria-label="Мастерская" aria-current="true"></button>
+          <button aria-label="Ремонт техники"></button>
+          <button aria-label="Техника в мастерской"></button>
         </div>
         <div class="playback">
           <button class="round" id="toggle" aria-label="Остановить показ"><svg class="icon"><use href="#pause"/></svg></button>
-          <a class="caption" id="scene-link"><span id="scene-title"></span><svg class="icon"><use href="#diagonal"/></svg></a>
+          <div class="caption"><span id="scene-title">Мастерская к вам</span></div>
           <div class="arrows">
             <button id="prev" class="round" aria-label="Предыдущий кадр"><svg class="icon reverse"><use href="#arrow"/></svg></button>
             <button id="forward" class="round" aria-label="Следующий кадр"><svg class="icon"><use href="#arrow"/></svg></button>
@@ -922,13 +861,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </div>
     </div>
     <div class="intro">
-      <h1>Ремонт <br>бытовой техники <br><em>в Могилёве</em></h1>
-      <p>Выезжаем на дом по городу и области. Небольшую технику можно привезти в мастерскую.</p>
+      <h1>Ремонт бытовой<br>техники в&nbsp;Могилёве</h1>
+      <p>Выезжаем на дом по городу и области.<br>Принимаем технику в двух мастерских.</p>
       <div class="quick">
         <label><select id="quick" aria-label="Что сломалось?"><option value="">Что сломалось?</option></select><svg class="icon"><use href="#next"/></svg></label>
         <button class="btn red" data-start>Узнать стоимость <svg class="icon"><use href="#arrow"/></svg></button>
       </div>
-      <div class="extra"><span>Без номера телефона</span><button data-photo><svg class="icon"><use href="#camera"/></svg>Показать поломку на фото</button></div>
+      <div class="extra"><span>Без номера телефона</span><button data-photo><svg class="icon"><use href="#camera"/></svg>Оценка по фото</button></div>
     </div>
   </section>
   <div id="locations"><div class="wrap"></div></div>
@@ -945,7 +884,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h2>Как работает демоверсия</h2>
       <p>Выбор техники, сведения о поломке, фото и контактные данные остаются в памяти открытой страницы. Закрытие формы сохраняет черновик. Чтобы удалить его, перезагрузите страницу или нажмите «Готово» в конце оформления. Заявка не отправляется, время не бронируется.</p>
       <h2>Внешние сервисы</h2>
-      <p>Сайт размещён на GitHub Pages. Для показа карты браузер подключается к Google Картам. Если вы укажете точку отправления и нажмёте кнопку построения маршрута, этот адрес будет передан в Google Карты. Адрес из заявки для этого не используется. Ссылки на мессенджеры и магазин открывают внешние сервисы.</p>
+      <p>Сайт размещён на GitHub Pages. Для показа видео мастерской браузер обращается к сайту Underdog. Для показа карты браузер подключается к Google Картам. Если вы укажете точку отправления и нажмёте кнопку построения маршрута, этот адрес будет передан в Google Карты. Адрес из заявки для этого не используется. Ссылки на мессенджеры и магазин открывают внешние сервисы.</p>
       <h2>Документ компании</h2>
       <p>На основном сайте ООО «Ателье ремонта» опубликовано положение об обработке персональных данных. Оно относится к работе компании. Выше описаны особенности этой демонстрационной страницы.</p>
       <a id="company-policy" class="text-link" target="_blank" rel="noopener noreferrer">Открыть политику компании <svg class="icon"><use href="#diagonal"/></svg></a>
@@ -1246,8 +1185,6 @@ document.addEventListener('focusin',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('#nav').classList.contains('active')){menu(false);$('.menu').focus()}});
 
-const scenes=$$('.scene'), bars=$$('.progress button');
-const scenesFor=['robot','fridge','washer'].map(byId);
 $('#locations .wrap').innerHTML=icon('pin')+'<strong>Мастерские</strong>'+
   company.branches.map(b=>`<a href="#map-views">${b.address} ${icon('diagonal')}</a>`).join('')+
   `<span>${icon('time')} ${company.hours}</span>`;
@@ -1274,36 +1211,39 @@ $('#example-list').onclick=e=>{
   state.issue=issue;
   openPanel('estimate',button);
 };
-let current=0,playing=false, timer;
-function showScene(index){
-  current=(index+scenes.length)%scenes.length;
-  scenes.forEach((s,i)=>{
-    s.classList.toggle('current',current===i);
-    bars[i].setAttribute('aria-current',String(i===current));
-    bars[i].classList.toggle('past',i<current);
-  });
-  $('#scene-title').textContent=scenesFor[current].category;
-  $('#scene-link').href='#'+scenesFor[current].source;
-  $('#toggle').innerHTML=icon(playing?'pause':'play');
-  $('#toggle').setAttribute('aria-label',playing?'Остановить показ':'Продолжить показ');
-  clearTimeout(timer);
-  const paused=!playing || document.hidden || $('.hero').hidden || $('#panel').open;
-  $('.progress').classList.toggle('paused',paused);
-  if(!paused)timer=setTimeout(()=>showScene(current+1),7000);
+const bars=$$('.progress button'),film=$('#film');
+const captions=['Мастерская','Ремонт техники','Подготовка к выдаче'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let current=0,playing=!reduced.matches;
+function draw(){
+ current=Math.min(2,Math.floor(film.currentTime/(film.duration/3||7.3)+0.00001));
+ bars.forEach((b,i)=>{
+ b.setAttribute('aria-current',String(i===current));
+ b.classList.toggle('past',i<current);
+ b.style.setProperty('--at',film.currentTime/(film.duration/3||7.3)-current)
+ });
+ $('#scene-title').textContent=captions[current]
 }
-function pickScene(i){playing=false;showScene(i)}
+function showScene(){
+ if(playing&&!document.hidden&&!$('.hero').hidden&&!$('#panel').open) film.play().catch(()=>{});
+ else film.pause();
+ $('#toggle').innerHTML=icon(playing?'pause':'play');
+ $('#toggle').setAttribute('aria-label',playing?'Остановить показ':'Продолжить показ');
+ draw()
+}
+film.ontimeupdate=draw;
+function pickScene(i){film.currentTime=((i+3)%3)*(film.duration/3||7.3);showScene()}
 bars.forEach((b,i)=>b.onclick=()=>pickScene(i));
 $('#prev').onclick=()=>pickScene(current-1);
 $('#forward').onclick=()=>pickScene(current+1);
 $('#toggle').onclick=()=>{playing=!playing;showScene(current)};
 document.addEventListener('visibilitychange',()=>showScene(current));
-let swipeX,swiped=false;
-$('.visual').addEventListener('touchstart',e=>{swiped=false;swipeX=e.touches[0].clientX},{passive:true});
+let swipeX;
+$('.visual').addEventListener('touchstart',e=>{swipeX=e.touches[0].clientX},{passive:true});
 $('.visual').addEventListener('touchend',e=>{
   const dx=e.changedTouches[0].clientX-swipeX;
-  if(Math.abs(dx)>55){swiped=true;pickScene(current+(dx<0?1:-1))}
+  if(Math.abs(dx)>55)pickScene(current+(dx<0?1:-1));
 },{passive:true});
-$('#scene-link').onclick=e=>{if(swiped){e.preventDefault();swiped=false}};
 showScene(0);
 
 const quick=$('#quick');
