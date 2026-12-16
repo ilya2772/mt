@@ -112,14 +112,17 @@ details p{max-width:65ch;color:#49494c}
 details[open]{padding-bottom:24px}
 #hours{color:var(--muted)}
 #map-views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-#map-route{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 16px;margin-bottom:20px}
-#map-route .btn{min-height:52px;justify-content:center}
-#map-route small{color:var(--muted);align-self:center}
-#map-route a{font-size:14px;min-height:40px;justify-self:center}
-@media(max-width:740px){
-  #map-route{grid-template-columns:minmax(0,1fr)}
-  #map-route .btn{padding-inline:10px}
-}
+.map-panel{position:relative}
+#map-route{position:absolute;top:8px;left:8px;width:min(318px,calc(100% - 16px));display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;padding:2px 8px;background:white;color:#202124;border-radius:8px;box-shadow:0 2px 8px #16243633}
+#map-route label{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;grid-column:1}
+.map-start:before{content:"";justify-self:center;width:11px;height:11px;border:3px solid #676a70;border-radius:50%;box-sizing:border-box}
+.map-end .icon{justify-self:center;color:var(--red);width:19px}
+#map-route input,#map-route select{width:100%;height:44px;min-width:0;padding:0 6px;background:white;color:#202124;border:0;border-radius:0;font:450 16px Onest,Arial,sans-serif}
+#map-route select{border-top:1px solid var(--rule);cursor:pointer}
+#map-route button,#map-route a{grid-column:2;grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;background:var(--red);color:white;border-radius:50%}
+#map-route button:hover{background:var(--deep)}
+#map-route a{background:#1556b0}
+#map-route a:hover{background:#103d80}
 #map-views button{min-height:44px;padding:8px clamp(6px,2.7vw,22px);background:var(--bg);border-radius:24px;font-weight:550;text-align:center;font-size:clamp(12px,3.55vw,16px)}
 #map-views button:hover{background:#e8e7e2}
 #map-views button[aria-pressed=true]{background:var(--ink);color:white}
@@ -1021,15 +1024,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="section-top"><h2 tabindex="-1">Мастерские в Могилёве</h2><span id="hours"></span></div>
       <div id="branches"></div>
       <div id="map-views" role="group" aria-label="Показать на карте"></div>
-      <form id="map-route" aria-label="Маршрут до мастерской">
-        <label class="field" for="map-origin">Откуда
-          <input id="map-origin" type="search" required maxlength="200" autocomplete="off" placeholder="Город, улица и дом" enterkeyhint="go">
-        </label>
-        <button type="submit" class="btn red"><span></span><svg class="icon"><use href="#arrow"/></svg></button>
-        <small>При построении маршрута адрес передаётся в Google Карты.</small>
-        <a class="text-link" target="_blank" rel="noopener noreferrer" hidden>Открыть маршрут в Google Картах <svg class="icon"><use href="#diagonal"/></svg></a>
-      </form>
-      <iframe id="workshop-map" loading="lazy" allowfullscreen title="Мастерские в Могилёве на Google Картах" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-panel">
+        <iframe id="workshop-map" loading="lazy" allowfullscreen title="Мастерские в Могилёве на Google Картах" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <form id="map-route" aria-label="Маршрут до мастерской">
+          <label class="map-start">
+            <input id="map-origin" type="search" required maxlength="200" autocomplete="off" placeholder="Ваш адрес" aria-label="Адрес отправления" enterkeyhint="go">
+          </label>
+          <label class="map-end">
+            <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+            <select id="map-destination" aria-label="Мастерская"></select>
+          </label>
+          <button type="submit" aria-label="Построить маршрут" title="Построить маршрут"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a target="_blank" rel="noopener noreferrer" aria-label="Открыть маршрут в Google Картах" title="Открыть маршрут в Google Картах" hidden><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </form>
+      </div>
 
       <p id="reception" hidden>Перед поездкой уточните по телефону выбранной мастерской, принимают ли там вашу модель. Если техника уже в ремонте, подготовьте квитанцию.</p>
     </div>
@@ -1158,6 +1166,7 @@ const mapViews=$('#map-views');
 const routeForm=$('#map-route');
 const originInput=$('#map-origin');
 const routeLink=$('#map-route a');
+const mapDestination=$('#map-destination');
 const destinations=company.branches.map(b=>b.coordinates.join(','));
 const labels=['Обе точки',...company.branches.map(b=>b.address.replace(/^ул[.] /,''))];
 let mapView=0;
@@ -1172,15 +1181,19 @@ function showMap(view){
     : routing ? `saddr=${encodeURIComponent(routeOrigin)}&daddr=${destination}`
     : `q=${destination}&z=16`;
   [...mapViews.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===view)));
-  $('#map-route button span').textContent='Маршрут · '+labels[target];
+  mapDestination.value=String(target);
   routeLink.hidden=!routing;
+  $('#map-route button').hidden=routing;
   if(routing){
     routeLink.href=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(routeOrigin)}&destination=${destination}`;
   }else routeLink.removeAttribute('href');
   mapFrame.title='Google Карты — '+(routing?'маршрут, '+labels[target]:labels[view]);
   mapFrame.src='https://www.google.com/maps?hl=ru&output=embed&'+query;
 }
+mapDestination.replaceChildren();
+mapDestination.onchange=()=>showMap(Number(mapDestination.value));
 labels.forEach((label,i)=>{
+  if(i) mapDestination.add(new Option(label,String(i)));
   const button=document.createElement('button');
   button.type='button';
   button.textContent=label;
@@ -1203,7 +1216,7 @@ routeForm.onsubmit=event=>{
   }
   showMap(mapView||1);
   originInput.blur();
-  mapFrame.scrollIntoView({block:'nearest'});
+  mapFrame.parentElement.scrollIntoView({block:'nearest'});
 };
 function updateMap(){
   const offline=navigator.onLine===false;
