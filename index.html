@@ -776,6 +776,13 @@ footer .legal{border-color:#ffffff30}
 .shot.laptop{background:none}
 .laptop svg{display:block;width:100%;height:auto}
 #map-views{margin-top:32px}
+.address h3 button{letter-spacing:inherit;min-height:44px}
+.address h3 button:hover,.address h3 button:focus-visible{color:var(--red);text-decoration:underline;text-underline-offset:5px}
+@media(max-width:480px){
+  #map-views{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  #map-views button{font-size:14px;padding-inline:5px}
+  #map-views button:first-child{grid-column:1/-1}
+}
 #workshop-map{position:relative;overflow:hidden;height:360px;margin:0 0 16px}
 #map-note{margin-bottom:10px}
 #panel .call-master{display:flex;align-items:center;justify-content:center;color:var(--red);min-height:44px;font-weight:600;text-align:center}
@@ -1315,7 +1322,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </label>
           <label class="map-end">
             <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
-            <select id="map-destination" aria-label="Мастерская"></select><svg aria-hidden="true" class="icon chevron"><use href="#next"/></svg>
+            <select required id="map-destination" aria-label="Мастерская"></select><svg aria-hidden="true" class="icon chevron"><use href="#next"/></svg>
           </label>
           <button type="submit" aria-label="Построить маршрут" title="Построить маршрут"><span>Построить маршрут</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
 
@@ -1534,7 +1541,7 @@ $('#find-branches').onclick=()=>{
 };
 const directions=b=>`<a class="text-link" target="_blank" rel="noopener" href="https://yandex.ru/maps/?rtext=~${b.coordinates.join(',')}">${icon('pin')}Построить маршрут</a>`;
 $('#branches').innerHTML=company.branches.map(b=>`<article class="address">
-  <h3>${b.address}</h3>
+  <h3><button type="button" aria-controls="workshop-map" aria-label="Показать на карте — ${b.address}">${b.address}</button></h3>
   ${b.note?`<p>${b.note}</p>`:''}
   <div class="numbers">${[b.phone,...b.otherPhones].map(n=>`<a href="${tel(n)}">${n}</a>`).join('')}</div>
   ${directions(b)}
@@ -1542,7 +1549,7 @@ $('#branches').innerHTML=company.branches.map(b=>`<article class="address">
 
 const mapFrame=$('#workshop-map'),mapViews=$('#map-views'),mapDestination=$('#map-destination');
 const mapNote=$('#map-note');
-let mapView=0,nearMap=false;
+let mapView=-1,nearMap=false;
 function mapUnavailable(){
   mapFrame.replaceChildren();
   mapFrame.hidden=true;
@@ -1550,16 +1557,23 @@ function mapUnavailable(){
 }
 function showMap(view){
   mapView=view;
-  mapDestination.selectedIndex=view;
-  [...mapViews.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===view)));
+  if(view>=0)mapDestination.selectedIndex=view+1;
+  [...mapViews.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===view+1)));
   if(!nearMap)return;
   if(!navigator.onLine)return mapUnavailable();
   const branch=company.branches[view];
-  const params=new URLSearchParams({q:branch.coordinates.join(','),z:'16',hl:'ru',output:'embed'});
+  const params=new URLSearchParams({hl:'ru',output:'embed'});
+  if(branch){
+    params.set('q',branch.coordinates.join(','));
+    params.set('z','17');
+  }else{
+    // Google embeds show both fixed endpoints in directions mode.
+    params.set('saddr',company.branches[0].coordinates.join(','));
+    params.set('daddr',company.branches[1].coordinates.join(','));
+  }
   const src='https://www.google.com/maps?'+params;
-  if(mapFrame.firstElementChild?.src===src)return;
   const frame=document.createElement('iframe');
-  frame.title='Google Карты — Могилёв, '+branch.address;
+  frame.title=branch?'Google Карты — Могилёв, '+branch.address:'Google Карты — обе мастерские и путь между ними';
   frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
   frame.src=src;
@@ -1569,16 +1583,26 @@ function showMap(view){
   mapFrame.replaceChildren(frame);
 }
 mapViews.replaceChildren();
-mapDestination.replaceChildren();
+const overview=document.createElement('button');
+overview.textContent='Обе мастерские';
+overview.onclick=()=>showMap(-1);
+mapViews.append(overview);
+mapDestination.replaceChildren(new Option('Выберите мастерскую',''));
+const addressButtons=$$('#branches h3 button');
 company.branches.forEach((branch,i)=>{
   const label=branch.address.replace(/^ул[.] /,'');
   mapDestination.add(new Option(label,branch.coordinates.join(',')));
   const el=document.createElement('button');
   el.textContent=label;
   el.onclick=()=>showMap(i);
+  addressButtons[i].onclick=()=>{
+    showMap(i);
+    el.focus({preventScroll:true});
+    mapViews.scrollIntoView({block:'start',behavior:'instant'});
+  };
   mapViews.append(el);
 });
-mapDestination.onchange=()=>showMap(mapDestination.selectedIndex);
+mapDestination.onchange=()=>showMap(mapDestination.selectedIndex-1);
 $('#map-route').onsubmit=e=>{
   const origin=$('#map-origin');
   if(!origin.value.trim()){e.preventDefault();origin.value='';origin.reportValidity();return}
@@ -1591,7 +1615,7 @@ const mapObserver=new IntersectionObserver(([entry])=>{
 mapObserver.observe(mapViews);
 window.addEventListener('offline',mapUnavailable);
 window.addEventListener('online',()=>showMap(mapView));
-showMap(0);
+showMap(-1);
 $('.skip').onclick=e=>{
   e.preventDefault();
   $('#main').tabIndex=-1;
