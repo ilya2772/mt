@@ -814,6 +814,11 @@ header #nav a[aria-current]{text-decoration-thickness:2px}
 /* Карта и маршрут */
 #workshop-map{isolation:isolate;z-index:0;height:clamp(460px,36vw,540px);border-radius:14px;background:#e6eff6;font:500 14px Onest,sans-serif}
 #workshop-map iframe{display:block;width:100%;height:100%;border:0}
+#workshop-map.map-overview iframe{pointer-events:none}
+.workshop-pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;color:#d9161c;min-width:44px;touch-action:manipulation}
+.workshop-pin svg{display:block;width:46px;height:56px;filter:drop-shadow(0 3px 4px #10223840)}
+.workshop-pin span{position:absolute;bottom:calc(100% + 3px);background:white;color:#102238;box-shadow:0 3px 12px #112c4826;font-size:14px;font-weight:650;white-space:nowrap;padding:7px 11px;border-radius:10px}
+.workshop-pin:is(:hover,:focus-visible) span{color:white;background:#14395b}
 #map-route{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:22px;padding:12px 14px 12px 22px;background:#fff;border-radius:16px;box-shadow:0 6px 26px #173a5d14}
 #map-route label{display:flex;align-items:center;gap:12px;min-width:0;position:relative}
 .map-start:before{content:'';width:12px;height:12px;border:3px solid #536e88;border-radius:50%;flex:none;box-sizing:border-box;margin-inline:4px}
@@ -1327,7 +1332,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <button type="submit" aria-label="Построить маршрут" title="Построить маршрут"><span>Построить маршрут</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
 
         </form>
-        <p class="hint">Выберите мастерскую над картой или в списке. При построении маршрута ваш адрес будет передан в Яндекс Карты.</p>
+        <p class="hint">Нажмите на метку или адрес, чтобы приблизить мастерскую. При построении маршрута ваш адрес будет передан в Яндекс Карты.</p>
       </div>
       <p id="reception" hidden>Перед поездкой уточните по телефону выбранной мастерской, принимают ли там вашу модель. Если техника уже в ремонте, подготовьте квитанцию.</p>
     </div>
@@ -1555,6 +1560,33 @@ function mapUnavailable(){
   mapFrame.hidden=true;
   mapNote.hidden=false;
 }
+// The overview uses Google's fixed centre and zoom. Project each address in
+// Web Mercator pixels relative to that centre so resizing keeps pins aligned.
+const overviewZoom=12;
+const overviewCenter=[53.8989821,30.3201128];
+function project([lat,lon]){
+  const world=256*2**overviewZoom;
+  return [world*lon/360,-world*Math.asinh(Math.tan(lat*Math.PI/180))/(2*Math.PI)];
+}
+function workshopPin(branch,index){
+  const [x,y]=project(branch.coordinates);
+  const [cx,cy]=project(overviewCenter);
+  const pin=document.createElement('button');
+  pin.type='button';
+  pin.className='workshop-pin';
+  pin.setAttribute('aria-label','Приблизить — '+branch.address);
+  pin.style.left='calc(50% + '+(x-cx)+'px)';
+  pin.style.top='calc(50% + '+(y-cy)+'px)';
+  pin.innerHTML='<svg aria-hidden="true" viewBox="0 0 46 56"><path fill="currentColor" stroke="white" stroke-width="2" d="M23 54C19 49 2 34 2 23a21 21 0 1 1 42 0C44 34 27 49 23 54Z"/><use href="#brand" width="38" height="38" x="4" y="4"/></svg>';
+  const label=document.createElement('span');
+  label.textContent=branch.address.replace(/^ул[.] /,'');
+  pin.append(label);
+  pin.onclick=()=>{
+    showMap(index);
+    mapViews.children[index+1].focus({preventScroll:true});
+  };
+  return pin;
+}
 function showMap(view){
   mapView=view;
   if(view>=0)mapDestination.selectedIndex=view+1;
@@ -1567,20 +1599,25 @@ function showMap(view){
     params.set('q',branch.coordinates.join(','));
     params.set('z','17');
   }else{
-    // Google embeds show both fixed endpoints in directions mode.
-    params.set('saddr',company.branches[0].coordinates.join(','));
-    params.set('daddr',company.branches[1].coordinates.join(','));
+    params.set('ll',overviewCenter.join(','));
+    params.set('z',String(overviewZoom));
   }
   const src='https://www.google.com/maps?'+params;
   const frame=document.createElement('iframe');
-  frame.title=branch?'Google Карты — Могилёв, '+branch.address:'Google Карты — обе мастерские и путь между ними';
+  frame.title=branch?'Google Карты — Могилёв, '+branch.address:'Google Карты — обе мастерские в Могилёве';
   frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
   frame.src=src;
   frame.onerror=()=>{if(frame.isConnected)mapUnavailable()};
   mapNote.hidden=true;
   mapFrame.hidden=false;
+  mapFrame.classList.toggle('map-overview',!branch);
+  if(!branch){
+    frame.tabIndex=-1;
+    frame.inert=true;
+  }
   mapFrame.replaceChildren(frame);
+  if(!branch)mapFrame.append(...company.branches.map(workshopPin));
 }
 mapViews.replaceChildren();
 const overview=document.createElement('button');
