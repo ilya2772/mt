@@ -840,6 +840,10 @@ header #nav a[aria-current]{text-decoration-thickness:2px}
 #matches button[aria-selected=true]{background:#edf4fd}
 #pickup #towns a{font-size:13px;text-decoration:underline}
 @media(forced-colors:active){#panel #pickup .trip-fields :is(input,select):focus{outline:2px solid Highlight}}
+
+#pickup-home{align-self:flex-start;margin-top:12px;min-height:48px;padding:10px 24px;color:white;border:1px solid #ffffffb3;background:#08142280}
+#pickup-home:hover{background:#081422cb;border-color:white}
+@media(max-width:580px){#pickup-home{width:100%;margin-top:10px;font-size:16px}}
 </style>
   <style>.full-text{border-top:1px solid var(--rule)}
 .full-text:has(.folds){display:grid;grid-template-columns:34% minmax(0,1fr);gap:8%}
@@ -1219,6 +1223,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <label><select id="quick" aria-label="Что сломалось?"><option value="">Что сломалось?</option></select><svg class="icon"><use href="#next"/></svg></label>
         <button class="btn red" data-start>Узнать стоимость <svg class="icon"><use href="#arrow"/></svg></button>
       </div>
+      <button type="button" class="btn" id="pickup-home" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Забор по гарантии</button>
       <div class="extra"><span>Без номера телефона</span><button data-photo><svg class="icon"><use href="#camera"/></svg>Оценка по фото</button></div>
     </div>
   </section>
@@ -2329,7 +2334,7 @@ async function loadAddresses(){
   }));
   return {directory:indexAddresses(rows),routes};
 }
-$('#pickup-start').onclick=e=>openPanel('pickup',e.currentTarget);
+$('#pickup-home').onclick=$('#pickup-start').onclick=e=>openPanel('pickup',e.currentTarget);
 function showPickup(){
   screen('Забор по гарантии',`
     <form id="pickup" class="form-grid" autocomplete="off">
@@ -2499,7 +2504,7 @@ function showPickup(){
   quote();
 }
 
-if(new URLSearchParams(location.search).has('pickup'))openPanel('pickup',$('#pickup-start'));
+if(new URLSearchParams(location.search).has('pickup'))openPanel('pickup',$('#pickup-home'));
 
 })();
 </script>
