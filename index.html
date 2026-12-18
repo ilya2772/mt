@@ -2049,12 +2049,23 @@ function brandPath(service,brand) {
 }
 
 // Расстояние до мастерской в метрах. Суммы в копейках.
-function pickupCost(meters, city, refused, uncovered) {
+function pickupCost(meters, city, refused, uncovered, extra = false) {
   const fee = refused || uncovered ? 2000 : 0;
-  if (!city && (!Number.isFinite(meters) || meters < 0 || meters > 150000))
+  if (!city && (!Number.isFinite(meters) || meters < 0 || (!extra && meters > 150000)))
     return { fee, road: null, total: null };
   const road = city ? 0 : Math.round(meters * 2 * 50 / 1000);
   return { fee, road, total: road + fee };
+}
+
+function pickupZone(p) {
+  if (p?.countrycode !== 'BY') return null;
+  const town = p.city || (p.type === 'city' ? p.name : '');
+  if (/^(Магілёўская вобласць|Могил[её]вская область)$/i.test(p.state))
+    return /^(Могил[её]в|Магілёў|Mogilev)$/i.test(town) ? 'city' : 'region';
+  if (/^(Мінская вобласць|Минская область)$/i.test(p.state) &&
+      /^(Жодино|Жодзіна|Борисов|Барысаў|Березино|Беразіно|Смолевичи|Смалявічы)$/i.test(town))
+    return 'extra';
+  return null;
 }
 
 const $ = s => document.querySelector(s);
@@ -2912,7 +2923,7 @@ let disposePickup=()=>{};
 $('#pickup-start').onclick=e=>openPanel('pickup',e.currentTarget);
 function showPickup(){
   screen('Забор по гарантии',`
-    <p>До 150 км от мастерской · 0,50 BYN/км туда и обратно. По Могилёву бесплатно.</p>
+    <p>По Могилёву бесплатно. По области — до 150 км. В Жодино, Борисов, Смолевичи и Березино — без лимита. Дорога в обе стороны по 0,50 BYN/км.</p>
     <form id="pickup" class="form-grid" autocomplete="off">
       <label class="field">Мастерская<select id="destination">${company.branches.map(b=>`<option>${b.address}</option>`).join('')}</select></label>
       <div class="trip-search"><input id="origin" aria-label="Адрес без квартиры" maxlength="160" required placeholder="Город, улица, дом"><button class="btn red" type="submit">Найти</button></div>
@@ -2920,17 +2931,16 @@ function showPickup(){
       <div id="matches"></div>
       <div id="trip-map" aria-label="Маршрут до мастерской"></div>
       <div role="status" id="trip-status"></div>
-      <label class="field">Где забрать технику<select id="zone"><option>Могилёв</option><option>За городом</option><option disabled selected>Выберите зону</option></select></label>
       <div class="receipt" id="trip-price" aria-live="polite"></div>
       <label class="flag"><input type="checkbox" id="refusal">Отказ от ремонта</label>
       <label class="flag"><input type="checkbox" id="uncovered">Негарантийный случай</label>
       <div class="hint">Доплата 20 BYN один раз, даже если выбраны оба пункта. Ремонт оплачивается отдельно.</div>
     </form>`);
-  const form=$('#pickup'), zone=$('#zone'), branch=$('#destination'), address=$('#origin');
+  const form=$('#pickup'), branch=$('#destination'), address=$('#origin');
   const matches=$('#matches'), status=$('#trip-status'), box=$('#trip-map'), price=$('#trip-price');
   const refusal=$('#refusal'), uncovered=$('#uncovered');
   const amount=n=>(n/100).toFixed(2).replace('.',',')+' BYN';
-  let meters, controller, selected;
+  let zone, meters, controller, selected;
   const map=L.map(box,{scrollWheelZoom:false}).setView([53.9,30.32],9);
   const overlay=L.layerGroup().addTo(map);
   const mark=(point,color)=>L.circleMarker(point,{radius:8,color:'white',fillColor:color,fillOpacity:1,interactive:false}).addTo(overlay);
@@ -2940,15 +2950,14 @@ function showPickup(){
     .once('tileerror',()=>{status.textContent+=' Подложка карты недоступна.'}).addTo(map);
   map.on('click',({latlng})=>{
     address.value='';
-    zone.selectedIndex=2;
     draw([latlng.lng,latlng.lat],'Точка на карте');
   });
   function quote(){
-    if(zone.selectedIndex===2){
-      price.textContent='Выберите зону для расчёта'+(refusal.checked||uncovered.checked?' · доплата 20 BYN':'');
+    if(!zone){
+      price.textContent='Укажите адрес или точку на карте'+(refusal.checked||uncovered.checked?' · доплата 20 BYN':'');
       return;
     }
-    const {road,fee,total}=pickupCost(meters,!zone.selectedIndex,refusal.checked,uncovered.checked);
+    const {road,fee,total}=pickupCost(meters,zone==='city',refusal.checked,uncovered.checked,zone==='extra');
     price.innerHTML=(road===null?'':`<span>Дорога туда и обратно · ${amount(road)}</span>`)+
       (fee?'<span>Фиксированная плата · 20 BYN</span>':'')+
       (total===null?(meters>150000?'Забор за пределами зоны недоступен.':'Выберите адрес или точку на карте.'):`<strong>Итого за выезд · ${amount(total)}</strong>`);
@@ -2958,6 +2967,7 @@ function showPickup(){
     overlay.clearLayers();
     shopPin();
     selected=null;
+    zone=null;
     meters=undefined;
     status.textContent='';
     if(clear)matches.replaceChildren();
@@ -2965,8 +2975,7 @@ function showPickup(){
   }
   disposePickup=()=>{controller?.abort();map.remove();disposePickup=()=>{}};
   refusal.onchange=uncovered.onchange=quote;
-  address.oninput=()=>{zone.selectedIndex=2;reset()};
-  zone.onchange=quote;
+  address.oninput=()=>reset();
   branch.onchange=()=>selected?draw(...selected):reset(false);
   async function request(url){
     controller=new AbortController();
@@ -2989,37 +2998,49 @@ function showPickup(){
     try{
       const search=async query=>{
         const data=await request('https://photon.komoot.io/api/?limit=10&bbox=27.8,52.4,32.7,55.4&q='+encodeURIComponent(query));
-        return data.features.filter(f=>f.properties.countrycode==='BY'&&f.geometry.type==='Point');
+        return data.features.filter(f=>pickupZone(f.properties)&&f.geometry.type==='Point');
       };
       const query=address.value.trim();
-      let places=await search(query);
-      if(!places.length){
-        const towns={'могилев':'Магілёў','шклов':'Шклоў','бобруйск':'Бабруйск','быхов':'Быхаў','горки':'Горкі','чаусы':'Чавусы','белыничи':'Бялынічы','осиповичи':'Асіповічы'};
-        const local=query.replace(/[а-яё]+/gi,word=>towns[word.toLowerCase().replaceAll('ё','е')]||word);
-        if(local!==query)places=await search(local);
-      }
+      const towns={'жодино':'Жодзіна','борисов':'Барысаў','смолевичи':'Смалявічы','березино':'Беразіно','могилев':'Магілёў','шклов':'Шклоў','бобруйск':'Бабруйск','быхов':'Быхаў','горки':'Горкі','чаусы':'Чавусы','белыничи':'Бялынічы','осиповичи':'Асіповічы'};
+      const local=query.replace(/[а-яё]+/gi,word=>towns[word.toLowerCase().replaceAll('ё','е')]||word);
+      const town=towns[query.toLowerCase().replaceAll('ё','е')];
+      let places=await search(town||query);
+      if(!places.length&&local!==query)places=await search(town?query:local);
+      if(town)places.sort((a,b)=>Number(b.properties.name===town&&b.properties.type==='city')-Number(a.properties.name===town&&a.properties.type==='city'));
       for(const {properties:p,geometry} of places){
         const item=document.createElement('button');
         item.type='button';item.className='stage';
         item.textContent=[...new Set([p.county,p.city,p.street,p.housenumber,p.name].filter(Boolean))].join(', ');
         item.onclick=()=>{
-          const city=/^(могил[её]в|магілёў|mogilev)$/i.test(p.city||p.name||'');
-          if(p.city||p.type==='city'||p.county)zone.selectedIndex=city?0:1;
           address.value=item.textContent;
-          draw(geometry.coordinates,item.textContent);
+          draw(geometry.coordinates,item.textContent,p);
         };
         matches.append(item);
       }
-      status.textContent=matches.childElementCount?'Выберите адрес выше. Если дома нет, маршрут будет примерным.':'Адрес не найден. Попробуйте название на белорусском или укажите только населённый пункт.';
+      status.textContent=matches.childElementCount?'Выберите адрес выше. Если дома нет, маршрут будет примерным.':'В зоне выезда адрес не найден. Попробуйте указать точку на карте.';
     }catch(error){failed(error)}
   };
-  async function draw(coords,label){
+  async function draw(coords,label,place){
     reset();
-    selected=[coords,label];
+
     mark([coords[1],coords[0]],'#1255ad');
     const shop=company.branches[branch.selectedIndex];
-    status.textContent='Строим маршрут…';
     try{
+      if(!place){
+        status.textContent='Проверяем зону выезда…';
+        const [lon,lat]=coords;
+        const nearby=await request('https://photon.komoot.io/reverse?limit=1&radius=0.5&lat='+lat+'&lon='+lon);
+        place=nearby.features[0]?.properties;
+        label=place?.city||place?.county||label;
+      }
+      zone=pickupZone(place);
+      if(!zone){
+        status.textContent=place?'Точка вне зоны выезда.':'Не удалось определить населённый пункт. Уточните адрес.';
+        price.textContent='';
+        return;
+      }
+      selected=[coords,label,place];
+      status.textContent='Строим маршрут…';
       const data=await request('https://routing.openstreetmap.de/routed-car/route/v1/driving/'+coords.join(',')+';'+shop.coordinates.slice().reverse().join(',')+'?overview=full&geometries=geojson');
       const path=data.routes[0];
       if(!Number.isFinite(path.distance)||path.distance<0||!path.geometry.coordinates.length)throw Error();
