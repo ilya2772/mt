@@ -1425,9 +1425,14 @@ function addressWords(text){
     .split(/[^а-яa-z0-9іў/]+/).filter(w=>w&&!['г','ул','д','дом','город','улица','вуліца'].includes(w));
 }
 function indexAddresses(rows){
+  let offset=0;
   return rows.map(([city,district,alias,streets])=>({
     city,district,words:addressWords(city+' '+alias),
-    streets:streets.map(([name,be,homes])=>({name,words:addressWords(name+' '+be),homes}))
+    streets:streets.map(([name,be,homes])=>{
+      const first=offset;
+      offset+=homes.length/3;
+      return {name,words:addressWords(name+' '+be),homes,first};
+    })
   }));
 }
 function suggestAddresses(index,text){
@@ -1453,7 +1458,7 @@ function suggestAddresses(index,text){
         const house=homes[i],key=house.toLowerCase().replaceAll(' ','');
         if(number&&!key.startsWith(number))continue;
         const list=key===number?exact:prefix;
-        if(list.length<8)list.push({city,district,name,house,coords:[homes[i+1]/1e5,homes[i+2]/1e5]});
+        if(list.length<8)list.push({city,district,name,house,routeId:street.first+i/3,coords:[homes[i+1]/1e5,homes[i+2]/1e5]});
         if(exact.length>=8)return exact;
         if(!number&&prefix.length>=8)break;
       }
@@ -1891,7 +1896,6 @@ const contactActions=()=>{
 function screen(title,html,step){
   $('#indicator').textContent=step==null?'':`Шаг ${step+1} из 4 · ${steps[step]}`;
   $('#back').hidden=!stack.length;
-  disposePickup();
   content.innerHTML=`<h2 id="modal-heading" tabindex="-1">${title}</h2>`+html;
   if(!['status','sample','end'].includes(route)&&(state.service||state.details||state.file)){
     content.insertAdjacentHTML('beforeend','<button class="draft-clear" type="button" data-action="reset">Начать заново</button>');
@@ -2131,7 +2135,6 @@ panel.addEventListener('click',e=>{
   if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)panel.close();
 });
 panel.addEventListener('close',()=>{
-  disposePickup();
   pending++;
   showScene();
   content.replaceChildren();
@@ -2318,15 +2321,16 @@ chooseDevice(0,false)
 
 let addressBook;
 async function loadAddresses(){
-  if(typeof bundledAddresses!=='undefined')return indexAddresses(bundledAddresses);
-  const response=await fetch('assets/addresses-261217.json');
-  if(!response.ok)throw Error();
-  return indexAddresses(await response.json());
+  if(typeof bundledAddresses!=='undefined')return {directory:indexAddresses(bundledAddresses),routes:bundledRoutes};
+  const [rows,routes]=await Promise.all(['assets/addresses-261217.json','assets/routes-261217.json'].map(async url=>{
+    const response=await fetch(url);
+    if(!response.ok)throw Error();
+    return response.json();
+  }));
+  return {directory:indexAddresses(rows),routes};
 }
-let disposePickup=()=>{};
 $('#pickup-start').onclick=e=>openPanel('pickup',e.currentTarget);
 function showPickup(){
-  const examples={'Могилёв':[30.32,53.9],'Шклов':[30.2964,54.20217],'Жодино':[28.35,54.1],'Борисов':[28.51,54.228],'Смолевичи':[28.09,54.023],'Березино':[28.99,53.84]};
   screen('Забор по гарантии',`
     <form id="pickup" class="form-grid" autocomplete="off">
       <div class="trip-fields">
@@ -2334,7 +2338,7 @@ function showPickup(){
         <div id="matches" role="listbox" aria-label="Подсказки адреса"></div>
         <label class="field">В какую мастерскую<select id="destination">${company.branches.map(b=>`<option>${b.address}</option>`).join('')}</select></label>
       </div>
-      <div class="hint" id="trip-note">Начните с улицы или города. Поиск на устройстве. После выбора координаты передаются для расчёта пути.</div>
+      <div class="hint" id="trip-note">Начните с улицы или города. Поиск и расчёт пути работают на вашем устройстве.</div>
       <div role="status" id="trip-status"></div>
       <div class="trip-options">
         <label class="flag"><input type="checkbox" id="refusal">Отказ от ремонта</label>
@@ -2343,29 +2347,36 @@ function showPickup(){
       </div>
       <div class="receipt" id="trip-price" aria-live="polite"></div>
       <details id="towns"><summary>Условия и быстрый расчёт</summary>
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="assets/addresses-261217.json" download>База адресов</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a><p>По Могилёву бесплатно. По области — до 150 км. В Жодино, Борисов, Смолевичи и Березино — без лимита. Дорога в обе стороны по 0,50 BYN/км.</p>
-        <div class="chips">${Object.keys(examples).map(city=>`<button type="button">${city}</button>`).join('')}</div>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="assets/addresses-261217.json" download>База адресов</a> · <a href="assets/routes-261217.json" download>Расстояния</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a><p>По Могилёву бесплатно. По области — до 150 км. В Жодино, Борисов, Смолевичи и Березино — без лимита. Дорога в обе стороны по 0,50 BYN/км. Расчёт по дорогам на 17.12.2026, без пробок. Для обратной поездки берём то же расстояние.</p>
+        <div class="chips"></div>
       </details>
     </form>`);
   const form=$('#pickup'), branch=$('#destination'), address=$('#origin');
   const matches=$('#matches'), status=$('#trip-status'), price=$('#trip-price');
   const refusal=$('#refusal'), uncovered=$('#uncovered');
   const amount=n=>(n/100).toFixed(2).replace('.',',')+' BYN';
-  let zone, meters, controller, selected;
+  let zone, meters, routes, selected;
   let directory, active=-1;
   addressBook??=loadAddresses();
   addressBook.then(data=>{
-    directory=data;
+    directory=data.directory;
+    routes=data.routes;
+    for(const city of Object.keys(routes.cities)){
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=city;
+      townsMenu.querySelector('.chips').append(button);
+    }
     if(address.isConnected&&address.value&&!selected)lookup();
   }).catch(()=>{
     addressBook=null;
-    if(address.isConnected&&!selected)status.textContent='Не удалось загрузить справочник. Выберите город ниже.';
+    if(address.isConnected&&!selected)status.textContent='Не удалось загрузить справочник. Обновите страницу.';
   });
   const townsMenu=$('#towns');
   function chooseCity(city){
     address.value=city;
     townsMenu.open=false;
-    draw(examples[city],city+' (примерно)',{city,countrycode:'BY',state:['Могилёв','Шклов'].includes(city)?'Могилёвская область':'Минская область'});
+    draw(routes.cities[city][0],null,{city,countrycode:'BY',state:['Могилёв','Шклов'].includes(city)?'Могилёвская область':'Минская область'});
   }
   townsMenu.onclick=e=>{
     if(e.target.tagName==='BUTTON')chooseCity(e.target.textContent);
@@ -2382,7 +2393,7 @@ function showPickup(){
     if(!text)return;
     if(!directory){status.textContent='Загружаем справочник…';return}
     const options=suggestAddresses(directory,text);
-    for(const {city,district,name,house,coords} of options){
+    for(const {city,district,name,house,coords,routeId} of options){
       const label=[city,name,house].filter(Boolean).join(', ');
       const item=document.createElement('button');
       item.type='button';
@@ -2403,7 +2414,7 @@ function showPickup(){
           return;
         }
         address.blur();
-        draw(coords,label,{countrycode:'BY',state:['Жодино','Борисов','Березино','Смолевичи'].includes(city)?'Минская область':'Могилёвская область',city,housenumber:house});
+        draw(coords,routeId,{countrycode:'BY',state:['Жодино','Борисов','Березино','Смолевичи'].includes(city)?'Минская область':'Могилёвская область',city,housenumber:house});
       };
       matches.append(item);
     }
@@ -2421,7 +2432,6 @@ function showPickup(){
       (total===null?(meters>150000?'Забор за пределами зоны недоступен.':'Расстояние не определено.'):`<strong>Итого за выезд <b>${amount(total)}</b></strong>`);
   }
   function reset(){
-    controller?.abort();
 
     selected=null;
     zone=null;
@@ -2430,7 +2440,6 @@ function showPickup(){
     hideMatches();
     quote();
   }
-  disposePickup=()=>{controller?.abort();disposePickup=()=>{}};
   refusal.onchange=uncovered.onchange=quote;
   address.oninput=()=>{
     reset();
@@ -2453,56 +2462,39 @@ function showPickup(){
     matches.children[active].scrollIntoView({block:'nearest'});
   };
   branch.onchange=()=>{if(selected)draw(...selected)};
-  async function request(url,options={}){
-    controller=new AbortController();
-    const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(14000)]);
-    const response=await fetch(url,{...options,signal,cache:'no-store',credentials:'omit'});
-    if(!response.ok)throw Error();
-    const data=await response.json();
-    signal.throwIfAborted();
-    return data;
-  }
-  function failed(error){
-    if(error.name==='AbortError')return;
-    status.textContent='Маршрут недоступен. Позвоните: '+company.branches[branch.selectedIndex].phone;
-  }
   form.onsubmit=e=>{
     e.preventDefault();
     if(!selected)matches.firstChild?.click();
   };
-  async function draw(coords,label,place){
+  function draw(coords,routeId,place){
     reset();
-
-
     const shop=company.branches[branch.selectedIndex];
-    try{
-      zone=pickupZone(place);
-      if(!zone){
-        status.textContent=place?'Точка вне зоны выезда.':'Не удалось определить населённый пункт. Уточните адрес.';
-        price.textContent='';
-        return;
-      }
-      selected=[coords,label,place];
-      const approx=label.endsWith('(примерно)')||!place.housenumber;
-      if(zone==='city'){
-        status.textContent='Могилёв · дорога бесплатно';
-        quote();
-        return;
-      }
-      status.textContent='Считаем расстояние…';
-      const data=await request('https://routing.openstreetmap.de/routed-car/route/v1/driving/'+coords.join(',')+';'+shop.coordinates.slice().reverse().join(',')+'?overview=false');
-      const path=data.routes[0];
-      if(!Number.isFinite(path.distance)||path.distance<0)throw Error();
-      meters=path.distance;
-      status.textContent=(approx?'Примерно ':'')+(meters/1000).toLocaleString('ru-RU',{maximumFractionDigits:meters>150000&&meters<150010?4:2})+' км в одну сторону.';
+    zone=pickupZone(place);
+    if(!zone){
+      status.textContent='Точка вне зоны выезда.';
+      price.textContent='';
+      return;
+    }
+    selected=[coords,routeId,place];
+    if(zone==='city'){
+      status.textContent='Могилёв · дорога бесплатно';
       quote();
-      const link=document.createElement('a');
-      link.href='https://yandex.ru/maps/?rtext='+coords.slice().reverse().join(',')+'~'+shop.coordinates.join(',')+'&rtt=auto';
-      link.target='_blank';
-      link.rel='noopener noreferrer';
-      link.textContent='Яндекс Карты ↗';
-      status.append(' ',link);
-    }catch(error){failed(error)}
+      return;
+    }
+    meters=routeId===null?routes.cities[place.city][1][branch.selectedIndex]:
+      routes.meters[routeId*routes.shops.length+branch.selectedIndex];
+    quote();
+    if(!Number.isFinite(meters)){
+      status.textContent='Не нашли подъезд к дому. Уточните стоимость по телефону '+shop.phone;
+      return;
+    }
+    status.textContent=(routeId===null?'По городу примерно ':'По дороге ')+(meters/1000).toLocaleString('ru-RU',{maximumFractionDigits:3})+' км в одну сторону.';
+    const link=document.createElement('a');
+    link.href='https://yandex.ru/maps/?rtext='+coords.slice().reverse().join(',')+'~'+shop.coordinates.join(',')+'&rtt=auto';
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.textContent='Открыть в Яндекс Картах ↗';
+    status.append(' ',link);
   }
   quote();
 }
