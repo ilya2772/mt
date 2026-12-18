@@ -797,6 +797,26 @@ header #nav a[aria-current]{text-decoration-thickness:2px}
 #pickup #trip-price{padding:12px;font-size:15px}
 #pickup #towns p{font-size:15px}
 #matches small{display:block;padding:6px 12px;text-align:right;font:14px Arial,sans-serif;color:#414549}
+
+#panel:has(#pickup){background:white}
+#panel:has(#pickup) #modal-heading{font-size:clamp(25px,4vw,36px);line-height:1.15}
+#pickup .trip-fields{position:relative;background:#f4f6f8;border-radius:16px;padding:0 16px 0 42px}
+#pickup .trip-fields:before{content:"";position:absolute;left:21px;top:25%;bottom:25%;border-left:2px dotted #97a5b6}
+#pickup .trip-fields .field{position:relative;display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:2px;padding:13px 0 9px;font-size:13px;font-weight:650;color:#526174}
+#pickup .trip-fields .field:last-child{border-top:1px solid #d5dce5}
+.trip-fields label:before{content:"";position:absolute;top:calc(50% - 6px);left:-26px;width:12px;height:12px;border:3px solid var(--ink);border-radius:50%;background:white}
+.trip-fields label:last-child:before{border-radius:3px;background:#d71920;border-color:#d71920}
+#panel #pickup .trip-fields :is(input,select){border:none;border-radius:4px;padding:0;height:32px;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:650}
+#pickup #origin::placeholder{font-weight:450;color:#637083}
+#pickup #matches:not(:empty){position:absolute;z-index:3;left:0;right:0;top:50%;box-shadow:0 10px 24px #10223822;max-height:min(260px,35dvh)}
+#pickup #trip-note{font-size:12px;line-height:1.45;margin:-4px 0 0}
+#pickup .flag{min-height:36px;font-weight:550}
+#pickup .flag input{width:18px;height:18px;accent-color:#c9151d}
+.trip-options .hint{font-size:13px;margin-top:3px}
+#pickup #trip-price{padding:16px;background:#f2f6fa;border-radius:14px;color:#42536a;font-size:14px}
+#trip-price strong{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;color:var(--ink);font-size:16px}
+#trip-price b{font-size:22px;letter-spacing:-.03em}
+#pickup #towns summary{font-size:14px}
 </style>
   <style>.full-text{border-top:1px solid var(--rule)}
 .full-text:has(.folds){display:grid;grid-template-columns:34% minmax(0,1fr);gap:8%}
@@ -2233,18 +2253,21 @@ function showPickup(){
   const examples={'Могилёв':[30.32,53.9],'Шклов':[30.2964,54.20217],'Жодино':[28.35,54.1],'Борисов':[28.51,54.228],'Смолевичи':[28.09,54.023],'Березино':[28.99,53.84]};
   screen('Забор по гарантии',`
     <form id="pickup" class="form-grid" autocomplete="off">
-      <label class="field">Мастерская<select id="destination">${company.branches.map(b=>`<option>${b.address}</option>`).join('')}</select></label>
-      <div>
+      <div class="trip-fields">
         <label class="field">Откуда забрать<input id="origin" maxlength="160" required placeholder="Город, улица, дом" aria-describedby="trip-note" aria-controls="matches" enterkeyhint="search"></label>
         <div id="matches" aria-label="Подсказки адреса"></div>
-        <div class="hint" id="trip-note">Без квартиры. При вводе адрес передаётся картам. Сайт его не сохраняет.</div>
+        <label class="field">В какую мастерскую<select id="destination">${company.branches.map(b=>`<option>${b.address}</option>`).join('')}</select></label>
       </div>
+      <div class="hint" id="trip-note">Без квартиры. При вводе адрес передаётся Photon. Мы его не сохраняем.</div>
       <div role="status" id="trip-status"></div>
-      <label class="flag"><input type="checkbox" id="refusal">Отказ от ремонта</label>
-      <label class="flag"><input type="checkbox" id="uncovered">Негарантийный случай</label>
+      <div class="trip-options">
+        <label class="flag"><input type="checkbox" id="refusal">Отказ от ремонта</label>
+        <label class="flag"><input type="checkbox" id="uncovered">Негарантийный случай</label>
+        <div class="hint">+20 BYN один раз, даже если выбраны оба пункта</div>
+      </div>
       <div class="receipt" id="trip-price" aria-live="polite"></div>
       <details id="towns"><summary>Условия и быстрый расчёт</summary>
-        <p>По Могилёву бесплатно. По области — до 150 км. В Жодино, Борисов, Смолевичи и Березино — без лимита. Дорога в обе стороны по 0,50 BYN/км.</p>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><p>По Могилёву бесплатно. По области — до 150 км. В Жодино, Борисов, Смолевичи и Березино — без лимита. Дорога в обе стороны по 0,50 BYN/км.</p>
         <div class="chips">${Object.keys(examples).map(city=>`<button type="button">${city}</button>`).join('')}</div>
       </details>
     </form>`);
@@ -2253,10 +2276,8 @@ function showPickup(){
   const refusal=$('#refusal'), uncovered=$('#uncovered');
   const amount=n=>(n/100).toFixed(2).replace('.',',')+' BYN';
   let zone, meters, controller, selected;
-  let google=false;
-  if(location.hostname==='master-tut.pages.dev'||location.hostname==='localhost'){
-    fetch('/api/places',{cache:'no-store'}).then(r=>r.json()).then(data=>{google=data.enabled===true}).catch(()=>{});
-  }
+  const addresses=company.branches.map(b=>['Могилёв, '+b.address,b.coordinates.slice().reverse()]);
+  const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/(?:^|[ ,])(?:улица|ул|город|г|дом|д)(?=[ .,])/g,' ').replace(/[^а-я0-9]+/g,' ').trim();
   let timer;
   const townsMenu=$('#towns');
   function chooseCity(city){
@@ -2276,6 +2297,15 @@ function showPickup(){
   }
   function cityHints(){
     const prefix=address.value.trim().toLowerCase().replaceAll('ё','е');
+    const words=normalize(prefix).split(' ').filter(Boolean);
+    for(const [label,coords] of addresses){
+      const parts=normalize(label).split(' ');
+      if(words.length&&words.every(w=>parts.some(p=>p.startsWith(w))))
+        offer(label,()=>{
+          address.value=label;
+          draw(coords,label,{countrycode:'BY',state:'Могилёвская область',city:'Могилёв',housenumber:parts.at(-1)});
+        });
+    }
     for(const city of Object.keys(examples)){
       if(city.toLowerCase().replaceAll('ё','е').startsWith(prefix))
         offer(city+' · примерно',()=>chooseCity(city));
@@ -2283,13 +2313,13 @@ function showPickup(){
   }
   function quote(){
     if(!zone){
-      price.textContent=refusal.checked||uncovered.checked?'Доплата 20 BYN · один раз':'Отказ или негарантийный случай · +20 BYN один раз';
+      price.innerHTML='<strong>Итого за выезд <b>— BYN</b></strong><span>Выберите адрес для расчёта</span>';
       return;
     }
     const {road,fee,total}=pickupCost(meters,zone==='city',refusal.checked,uncovered.checked,zone==='extra');
     price.innerHTML=(road===null?'':`<span>Дорога туда и обратно · ${amount(road)}</span>`)+
       (fee?'<span>Фиксированная плата · 20 BYN</span>':'')+
-      (total===null?(meters>150000?'Забор за пределами зоны недоступен.':'Расстояние не определено.'):`<strong>Итого за выезд · ${amount(total)}</strong>`);
+      (total===null?(meters>150000?'Забор за пределами зоны недоступен.':'Расстояние не определено.'):`<strong>Итого за выезд <b>${amount(total)}</b></strong>`);
   }
   function reset(clear=true){
     controller?.abort();
@@ -2305,6 +2335,7 @@ function showPickup(){
   refusal.onchange=uncovered.onchange=quote;
   address.oninput=()=>{
     reset();
+    townsMenu.open=false;
     if(!address.value.trim())return;
     cityHints();
     if(address.value.trim().length>=3)timer=setTimeout(lookup,400);
@@ -2331,6 +2362,7 @@ function showPickup(){
   function failed(error){
     if(error.name==='AbortError')return;
     status.textContent=selected?'Маршрут недоступен. Позвоните: '+company.branches[branch.selectedIndex].phone:'Поиск недоступен. Выберите город для примерного расчёта.';
+    if(!selected&&matches.childElementCount)status.textContent='';
     if(!selected&&!matches.childElementCount)townsMenu.open=true;
   }
   form.onsubmit=e=>{
@@ -2340,44 +2372,14 @@ function showPickup(){
     cityHints();
     lookup();
   };
-  const placesRequest=body=>request('/api/places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  async function googleChoice({id,label}){
-    reset();
-    address.value=label;
-    status.textContent='Уточняем адрес…';
-    try{
-      const {coords,place}=await placesRequest({id});
-      await draw(coords,label,place);
-    }catch(error){
-      if(error.name==='AbortError')return;
-      google=false;
-      lookup();
-    }
-  }
   async function lookup(){
-    if(!address.value.trim())return invalid(address,'Введите адрес.');
-    status.textContent='Ищем адрес…';
+    if(address.value.trim().length<3)return;
+    if(!matches.childElementCount)status.textContent='Ищем адрес…';
     try{
-      const input=address.value.trim();
-      if(google&&input.length>=3){
-        try{
-          const {items}=await placesRequest({input});
-          if(items.length){
-            matches.replaceChildren();
-            for(const item of items)offer(item.label,()=>googleChoice(item));
-            const credit=document.createElement('small');
-            credit.textContent='Google Maps';
-            matches.append(credit);
-            status.textContent='';
-            return;
-          }
-        }catch(error){
-          if(error.name==='AbortError')return;
-          google=false;
-        }
-      }
       const search=async query=>{
-        const data=await request('https://photon.komoot.io/api/?limit=10&bbox=27.8,52.4,32.7,55.4&q='+encodeURIComponent(query));
+        const data=location.hostname==='master-tut.pages.dev'
+          ? await request('/api/places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:query})})
+          : await request('https://photon.komoot.io/api/?limit=10&bbox=27.8,52.4,32.7,55.4&q='+encodeURIComponent(query));
         return data.features.filter(f=>pickupZone(f.properties)&&f.geometry.type==='Point');
       };
       const query=address.value.trim();
@@ -2387,16 +2389,16 @@ function showPickup(){
       let places=await search(town||query);
       if(!places.length&&local!==query)places=await search(town?query:local);
       if(town)places.sort((a,b)=>Number(b.properties.name===town&&b.properties.type==='city')-Number(a.properties.name===town&&a.properties.type==='city'));
-      const seen=new Set();
+      const seen=new Set([...matches.children].map(el=>normalize(el.textContent)));
       for(const {properties:p,geometry} of places){
         const label=[...new Set([p.city||p.county,p.street,p.housenumber,p.name].filter(Boolean))].join(', ');
-        if(!label||seen.has(label))continue;
-        seen.add(label);
+        if(!label||seen.has(normalize(label)))continue;
+        seen.add(normalize(label));
         offer(label,()=>{
           address.value=label;
           draw(geometry.coordinates,label,p);
         });
-        if(seen.size===5)break;
+        if(seen.size>=6)break;
       }
       status.textContent=matches.childElementCount?'':'В зоне выезда адрес не найден. Уточните город и улицу.';
     }catch(error){failed(error)}
@@ -2416,7 +2418,7 @@ function showPickup(){
       selected=[coords,label,place];
       const approx=label.endsWith('(примерно)')||!place.housenumber;
       if(zone==='city'){
-        status.textContent='Могилёв · дорога бесплатно'+(place.google?' · Google Maps':'');
+        status.textContent='Могилёв · дорога бесплатно';
         quote();
         return;
       }
@@ -2432,10 +2434,6 @@ function showPickup(){
       link.target='_blank';
       link.rel='noopener noreferrer';
       link.textContent='Яндекс Карты ↗';
-      if(place.google){
-        link.href='https://www.google.com/maps/dir/?api=1&origin='+coords.slice().reverse().join(',')+'&destination='+shop.coordinates.join(',')+'&travelmode=driving';
-        link.textContent='Google Maps ↗';
-      }
       status.append(' ',link);
     }catch(error){failed(error)}
   }
