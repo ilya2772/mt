@@ -796,6 +796,7 @@ header #nav a[aria-current]{text-decoration-thickness:2px}
 #trip-status a{color:#154d96;text-decoration:underline}
 #pickup #trip-price{padding:12px;font-size:15px}
 #pickup #towns p{font-size:15px}
+#matches small{display:block;padding:6px 12px;text-align:right;font:14px Arial,sans-serif;color:#414549}
 </style>
   <style>.full-text{border-top:1px solid var(--rule)}
 .full-text:has(.folds){display:grid;grid-template-columns:34% minmax(0,1fr);gap:8%}
@@ -2252,6 +2253,10 @@ function showPickup(){
   const refusal=$('#refusal'), uncovered=$('#uncovered');
   const amount=n=>(n/100).toFixed(2).replace('.',',')+' BYN';
   let zone, meters, controller, selected;
+  let google=false;
+  if(location.hostname==='master-tut.pages.dev'||location.hostname==='localhost'){
+    fetch('/api/places',{cache:'no-store'}).then(r=>r.json()).then(data=>{google=data.enabled===true}).catch(()=>{});
+  }
   let timer;
   const townsMenu=$('#towns');
   function chooseCity(city){
@@ -2314,10 +2319,10 @@ function showPickup(){
     }
   };
   branch.onchange=()=>{if(selected)draw(...selected)};
-  async function request(url){
+  async function request(url,options={}){
     controller=new AbortController();
     const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(url.includes('photon')?5000:14000)]);
-    const response=await fetch(url,{signal,cache:'no-store',credentials:'omit'});
+    const response=await fetch(url,{...options,signal,cache:'no-store',credentials:'omit'});
     if(!response.ok)throw Error();
     const data=await response.json();
     signal.throwIfAborted();
@@ -2335,10 +2340,42 @@ function showPickup(){
     cityHints();
     lookup();
   };
+  const placesRequest=body=>request('/api/places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  async function googleChoice({id,label}){
+    reset();
+    address.value=label;
+    status.textContent='Уточняем адрес…';
+    try{
+      const {coords,place}=await placesRequest({id});
+      await draw(coords,label,place);
+    }catch(error){
+      if(error.name==='AbortError')return;
+      google=false;
+      lookup();
+    }
+  }
   async function lookup(){
     if(!address.value.trim())return invalid(address,'Введите адрес.');
     status.textContent='Ищем адрес…';
     try{
+      const input=address.value.trim();
+      if(google&&input.length>=3){
+        try{
+          const {items}=await placesRequest({input});
+          if(items.length){
+            matches.replaceChildren();
+            for(const item of items)offer(item.label,()=>googleChoice(item));
+            const credit=document.createElement('small');
+            credit.textContent='Google Maps';
+            matches.append(credit);
+            status.textContent='';
+            return;
+          }
+        }catch(error){
+          if(error.name==='AbortError')return;
+          google=false;
+        }
+      }
       const search=async query=>{
         const data=await request('https://photon.komoot.io/api/?limit=10&bbox=27.8,52.4,32.7,55.4&q='+encodeURIComponent(query));
         return data.features.filter(f=>pickupZone(f.properties)&&f.geometry.type==='Point');
@@ -2379,7 +2416,7 @@ function showPickup(){
       selected=[coords,label,place];
       const approx=label.endsWith('(примерно)')||!place.housenumber;
       if(zone==='city'){
-        status.textContent='Могилёв · дорога бесплатно';
+        status.textContent='Могилёв · дорога бесплатно'+(place.google?' · Google Maps':'');
         quote();
         return;
       }
@@ -2395,6 +2432,10 @@ function showPickup(){
       link.target='_blank';
       link.rel='noopener noreferrer';
       link.textContent='Яндекс Карты ↗';
+      if(place.google){
+        link.href='https://www.google.com/maps/dir/?api=1&origin='+coords.slice().reverse().join(',')+'&destination='+shop.coordinates.join(',')+'&travelmode=driving';
+        link.textContent='Google Maps ↗';
+      }
       status.append(' ',link);
     }catch(error){failed(error)}
   }
