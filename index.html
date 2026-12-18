@@ -1455,6 +1455,7 @@ header #nav a[aria-current]{text-decoration-thickness:2px}
 #pickup .trip-search .btn{width:auto;margin:0;padding:0 16px}
 #trip-map{scroll-margin-top:65px;touch-action:none}
 #matches{max-height:210px;overflow:auto}
+#towns summary{cursor:pointer;font-size:15px;font-weight:700;padding:8px 0}
 </style>
   <style>.full-text{border-top:1px solid var(--rule)}
 .full-text:has(.folds){display:grid;grid-template-columns:34% minmax(0,1fr);gap:8%}
@@ -2922,12 +2923,14 @@ chooseDevice(0,false)
 let disposePickup=()=>{};
 $('#pickup-start').onclick=e=>openPanel('pickup',e.currentTarget);
 function showPickup(){
+  const examples={'Могилёв':[30.32,53.9],'Шклов':[30.2964,54.20217],'Жодино':[28.35,54.1],'Борисов':[28.51,54.228],'Смолевичи':[28.09,54.023],'Березино':[28.99,53.84]};
   screen('Забор по гарантии',`
     <p>По Могилёву бесплатно. По области — до 150 км. В Жодино, Борисов, Смолевичи и Березино — без лимита. Дорога в обе стороны по 0,50 BYN/км.</p>
     <form id="pickup" class="form-grid" autocomplete="off">
       <label class="field">Мастерская<select id="destination">${company.branches.map(b=>`<option>${b.address}</option>`).join('')}</select></label>
       <div class="trip-search"><input id="origin" aria-label="Адрес без квартиры" maxlength="160" required placeholder="Город, улица, дом"><button class="btn red" type="submit">Найти</button></div>
       <div class="hint">Введите адрес без квартиры или коснитесь карты. Картографические сервисы получат запрос и координаты. Сайт адрес не сохраняет.</div>
+      <details id="towns"><summary>Быстрый расчёт по городу</summary><div class="chips">${Object.keys(examples).map(city=>`<button type="button">${city}</button>`).join('')}</div></details>
       <div id="matches"></div>
       <div id="trip-map" aria-label="Маршрут до мастерской"></div>
       <div role="status" id="trip-status"></div>
@@ -2952,6 +2955,14 @@ function showPickup(){
     address.value='';
     draw([latlng.lng,latlng.lat],'Точка на карте');
   });
+  const townsMenu=$('#towns');
+  townsMenu.onclick=e=>{
+    if(e.target.tagName!=='BUTTON')return;
+    const city=e.target.textContent;
+    address.value=city;
+    townsMenu.open=false;
+    draw(examples[city],city+' (примерно)',{city,countrycode:'BY',state:['Могилёв','Шклов'].includes(city)?'Могилёвская область':'Минская область'});
+  };
   function quote(){
     if(!zone){
       price.textContent='Укажите адрес или точку на карте'+(refusal.checked||uncovered.checked?' · доплата 20 BYN':'');
@@ -2988,7 +2999,8 @@ function showPickup(){
   }
   function failed(error){
     if(error.name==='AbortError')return;
-    status.textContent='Не удалось получить данные карты. Повторите попытку или позвоните в мастерскую: '+company.branches[branch.selectedIndex].phone;
+    if(!selected)townsMenu.open=true;
+    status.textContent='Не удалось получить данные карты. Попробуйте быстрый расчёт по городу или позвоните: '+company.branches[branch.selectedIndex].phone;
   }
   form.onsubmit=async e=>{
     e.preventDefault();
