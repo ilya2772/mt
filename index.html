@@ -2277,6 +2277,9 @@ function showPickup(){
   const amount=n=>(n/100).toFixed(2).replace('.',',')+' BYN';
   let zone, meters, controller, selected;
   const addresses=company.branches.map(b=>['Могилёв, '+b.address,b.coordinates.slice().reverse()]);
+  // Public OSM landmarks for offline suggestions. Coordinates are longitude, latitude.
+  addresses.push(['Шклов, Вокзальная, 7А',[30.2779096,54.2190636]],
+    ['Могилёв, Будённого, 13',[30.3399655,53.902355]]);
   const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/(?:^|[ ,])(?:улица|ул|город|г|дом|д)(?=[ .,])/g,' ').replace(/[^а-я0-9]+/g,' ').trim();
   let timer;
   const townsMenu=$('#towns');
@@ -2300,10 +2303,11 @@ function showPickup(){
     const words=normalize(prefix).split(' ').filter(Boolean);
     for(const [label,coords] of addresses){
       const parts=normalize(label).split(' ');
-      if(words.length&&words.every(w=>parts.some(p=>p.startsWith(w))))
+      if(words.length&&prefix.length>=3&&!(words.length===1&&Object.keys(examples).some(c=>normalize(c).startsWith(words[0])))&&words.every(w=>parts.some(p=>p.startsWith(w))))
         offer(label,()=>{
           address.value=label;
-          draw(coords,label,{countrycode:'BY',state:'Могилёвская область',city:'Могилёв',housenumber:parts.at(-1)});
+          const city=label.split(',')[0];
+          draw(coords,label,{countrycode:'BY',state:'Могилёвская область',city,housenumber:parts.at(-1)});
         });
     }
     for(const city of Object.keys(examples)){
@@ -2338,7 +2342,8 @@ function showPickup(){
     townsMenu.open=false;
     if(!address.value.trim())return;
     cityHints();
-    if(address.value.trim().length>=3)timer=setTimeout(lookup,400);
+    if(addresses.some(([label])=>normalize(label)===normalize(address.value)))return;
+    if(address.value.trim().length>=3)timer=setTimeout(lookup,500);
   };
   address.onkeydown=e=>{
     if(e.key==='ArrowDown'&&matches.firstChild){e.preventDefault();matches.firstChild.focus()}
@@ -2377,9 +2382,13 @@ function showPickup(){
     if(!matches.childElementCount)status.textContent='Ищем адрес…';
     try{
       const search=async query=>{
-        const data=location.hostname==='master-tut.pages.dev'
-          ? await request('/api/places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:query})})
-          : await request('https://photon.komoot.io/api/?limit=10&bbox=27.8,52.4,32.7,55.4&q='+encodeURIComponent(query));
+        let data;
+        if(location.hostname==='master-tut.pages.dev'){
+          try{
+            data=await request('/api/places',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({input:query})});
+          }catch(error){if(error.name==='AbortError')throw error}
+        }
+        if(!data)data=await request('https://photon.komoot.io/api/?limit=10&bbox=27.8,52.4,32.7,55.4&q='+encodeURIComponent(query));
         return data.features.filter(f=>pickupZone(f.properties)&&f.geometry.type==='Point');
       };
       const query=address.value.trim();
