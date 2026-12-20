@@ -2410,6 +2410,58 @@ function setupPickupPhotos(form,photos){
     };
   }
 }
+const pickupDevices=[...services.filter(s=>s.id!=='handyman'),other];
+const pickupModels={
+  washer:{
+    Samsung:['WW60A4S00CX/LP','WW60AG4S00CELP','WW60K40G00WDLP','WW60J42E0HW/LD'],
+    LG:['F2V3HS0W','F2Y1NS5W','F2Y1HS6J'],Bosch:['WAN28201ME'],
+    Атлант:['СМА 60У108-00','СМА 60У1010-06','СМА 60У105-00']
+  },
+  fridge:{
+    Samsung:['RB30N4020DX/WT','RB37A5290SA/WT','RB41R7747S9/WT','RB44TS134SA/WT'],
+    LG:['GA-B419SLGL','GA-B419SEJL'],Атлант:['ХМ-6025-060','ХМ-6025-031']
+  },
+  microwave:{Samsung:['GE731KR-L/BWT','GE87WR/BWT']},
+  dishwasher:{Bosch:['SMS23DW01T']},
+  coffee:{Philips:['EP1000/00']}
+};
+function setupPickupDevice(form,draft){
+  const {device,maker,customDevice,customMaker,productModel,serial}=form.elements;
+  function refreshModels(){
+    const models=pickupModels[device.value]?.[maker.value]||[];
+    customMaker.parentElement.hidden=maker.value!=='Другая марка';
+    productModel.placeholder=models.length?'Выберите или введите модель':'Введите модель';
+    $('#pickup-models').innerHTML=models.map(m=>choice(m,m,'')).join('');
+  }
+  function refreshBrands(){
+    const item=pickupDevices.find(s=>s.id===device.value);
+    customDevice.parentElement.hidden=item!==other;
+    maker.disabled=!item;
+    maker.innerHTML=choice('',item?'Выберите марку':'Сначала выберите технику',draft.maker)+
+      (item?[...item.brands,'Другая марка'].map(b=>choice(b,b,draft.maker)).join(''):'');
+    if(item&&!item.brands.length)maker.value='Другая марка';
+    draft.maker=maker.value;
+    refreshModels();
+  }
+  function clearProduct(){
+    draft.productModel=productModel.value='';
+    draft.serial=serial.value='';
+    draft.customMaker=customMaker.value='';
+  }
+  device.onchange=()=>{
+    draft.device=device.value;
+    draft.customDevice=customDevice.value='';
+    draft.maker='';
+    clearProduct();
+    refreshBrands();
+  };
+  maker.onchange=()=>{
+    draft.maker=maker.value;
+    clearProduct();
+    refreshModels();
+  };
+  refreshBrands();
+}
 function pickupReview(done){
   const draft=pickupDraft;
   const photos=draft.photos??={equipment:[],warranty:[]};
@@ -2420,7 +2472,10 @@ function pickupReview(done){
     ['Условия',[draft.refused&&'Отказ от ремонта',draft.uncovered&&'Негарантийный случай'].filter(Boolean).join(', ')],
     [approximate?'Выезд, ориентировочно':'Стоимость выезда',draft.total],
     ['Когда забрать',done&&draft.pickupDate&&[draft.pickupDate.split('-').reverse().join('.'),draft.pickupTime||'Любое время'].join(', ')],
-    ['Техника и комментарий',done&&draft.note],['Имя',done&&draft.client],['Телефон',done&&draft.phone]
+    ['Техника',done&&(draft.device==='other'?draft.customDevice||other.title:pickupDevices.find(s=>s.id===draft.device)?.title)],
+    ['Марка',done&&(draft.maker==='Другая марка'?draft.customMaker:draft.maker)],
+    ['Модель',done&&draft.productModel],['Серийный номер',done&&draft.serial],
+    ['Комментарий',done&&draft.note],['Имя',done&&draft.client],['Телефон',done&&draft.phone]
   ]);
   if(done){
     screen('Заявка на забор подготовлена',`<p>Предпросмотр. Заявка не отправлена, время не забронировано.</p>${rows}
@@ -2432,10 +2487,20 @@ function pickupReview(done){
   screen('Заявка на забор по гарантии',`${rows}
     ${navlink('Изменить адрес или расчёт','pickup')}
     <form id="pickup-review" autocomplete="off"><div class="form-grid">
+      <label class="field">Техника<select name="device">
+        ${choice('','Выберите технику',draft.device)}${pickupDevices.map(s=>choice(s.id,s.title,draft.device)).join('')}
+      </select></label>
+      <label class="field" hidden>Вид техники<input name="customDevice" maxlength="80" value="${escapeHTML(draft.customDevice)}"></label>
+      <label class="field">Марка<select name="maker"></select></label>
+      <label class="field" hidden>Название марки<input name="customMaker" maxlength="60" value="${escapeHTML(draft.customMaker)}"></label>
+      <label class="field">Модель<input name="productModel" list="pickup-models" maxlength="80" spellcheck="false" autocorrect="off" value="${escapeHTML(draft.productModel)}"></label>
+      <datalist id="pickup-models"></datalist>
+      <label class="field">Серийный номер<input type="text" name="serial" maxlength="100" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="S/N" value="${escapeHTML(draft.serial)}"></label>
+      <div class="hint">Модель и серийный номер можно найти на наклейке техники или в гарантийном талоне.</div>
       <label class="field">Удобная дата забора<select name="pickupDate"></select></label>
       <label class="field">Время забора<select name="pickupTime"></select></label>
       <div class="hint">Время по Могилёву. Дату и время подтвердит диспетчер.</div>
-      <label class="field">Техника и комментарий<textarea name="note" maxlength="700" placeholder="Например, стиральная машина, 3-й этаж">${escapeHTML(draft.note)}</textarea></label>
+      <label class="field">Комментарий<textarea name="note" maxlength="700" placeholder="Например, 3-й этаж, лифта нет">${escapeHTML(draft.note)}</textarea></label>
       <div class="pickup-photos">
         ${Object.entries(pickupPhotoTypes).map(([kind,title])=>`<section>
           <label class="upload">${icon('camera')}${title}<input id="${kind}" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
@@ -2449,6 +2514,7 @@ function pickupReview(done){
       <p>Демоверсия. Поля можно оставить пустыми. Данные не отправляются.</p>
     </div>${submit('Посмотреть заявку')}</form>`);
   const form=$('#pickup-review');
+  setupPickupDevice(form,draft);
   setupPickupPhotos(form,photos);
   const {pickupDate:date,pickupTime:time}=form.elements;
   function refreshSchedule(){
@@ -2604,7 +2670,9 @@ function showPickup(){
     if(total!==null){
       apply.hidden=false;
       apply.onclick=()=>{
-        pickupDraft={...previous,address:address.value,branch:branch.selectedIndex,selected,
+        const fromRepair=['problem','estimate'].includes(stack.at(-1));
+        const initial=fromRepair?{device:state.service?.id,maker:state.brand,productModel:state.model}:{};
+        pickupDraft={...(previous||initial),address:address.value,branch:branch.selectedIndex,selected,
           refused:refusal.checked,uncovered:uncovered.checked,total:amount(total)};
         go('pickupReview');
       };
