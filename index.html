@@ -2346,10 +2346,11 @@ function pickupReview(done){
     ['Откуда забрать',draft.address],['Мастерская',shop.address],
     ['Условия',[draft.refused&&'Отказ от ремонта',draft.uncovered&&'Негарантийный случай'].filter(Boolean).join(', ')],
     [approximate?'Выезд, ориентировочно':'Стоимость выезда',draft.total],
+    ['Когда забрать',done&&draft.pickupDate&&[draft.pickupDate.split('-').reverse().join('.'),draft.pickupTime||'Любое время'].join(', ')],
     ['Техника и комментарий',done&&draft.note],['Имя',done&&draft.client],['Телефон',done&&draft.phone]
   ]);
   if(done){
-    screen('Заявка на забор подготовлена',`<p>Предпросмотр. Заявка не отправлена в мастерскую.</p>${rows}
+    screen('Заявка на забор подготовлена',`<p>Предпросмотр. Заявка не отправлена, время не забронировано.</p>${rows}
       <a class="call-master" href="${tel(shop.phone)}">Позвонить в мастерскую · ${shop.phone}</a>
       ${button('Готово','dismiss')}`);
     return;
@@ -2357,12 +2358,35 @@ function pickupReview(done){
   screen('Заявка на забор по гарантии',`${rows}
     ${navlink('Изменить адрес или расчёт','pickup')}
     <form id="pickup-review" autocomplete="off"><div class="form-grid">
+      <label class="field">Удобная дата забора<select name="pickupDate"></select></label>
+      <label class="field">Время забора<select name="pickupTime"></select></label>
+      <div class="hint">Время по Могилёву. Дату и время подтвердит диспетчер.</div>
       <label class="field">Техника и комментарий<textarea name="note" maxlength="700" placeholder="Например, стиральная машина, 3-й этаж">${escapeHTML(draft.note)}</textarea></label>
       <label class="field">Имя<input name="client" maxlength="50" value="${escapeHTML(draft.client)}"></label>
       <label class="field">Телефон для связи<input type="tel" name="phone" maxlength="24" placeholder="+375" value="${escapeHTML(draft.phone)}"></label>
       <p>Демоверсия. Поля можно оставить пустыми. Данные не отправляются.</p>
     </div>${submit('Посмотреть заявку')}</form>`);
   const form=$('#pickup-review');
+  const {pickupDate:date,pickupTime:time}=form.elements;
+  function refreshSchedule(){
+    const days=visitDays(company.visitIntervals);
+    const day=days.find(d=>d.date===draft.pickupDate);
+    date.innerHTML=choice('','Согласовать по телефону',draft.pickupDate)+days.map(d=>choice(d.date,d.title,draft.pickupDate)).join('');
+    time.disabled=!day;
+    time.innerHTML=choice('',day?'Любое время':'Сначала выберите дату',draft.pickupTime)+
+      (day?.times||[]).map(t=>choice(t,t,draft.pickupTime)).join('');
+    draft.pickupDate=date.value;
+    draft.pickupTime=time.value;
+  }
+  refreshSchedule();
+  date.onchange=()=>{
+    draft.pickupDate=date.value;
+    draft.pickupTime='';
+    date.setCustomValidity('');
+    refreshSchedule();
+  };
+  time.onchange=()=>{draft.pickupTime=time.value};
+
   form.oninput=e=>{
     e.stopPropagation();
     draft[e.target.name]=e.target.value;
@@ -2371,6 +2395,12 @@ function pickupReview(done){
   form.onsubmit=e=>{
     e.preventDefault();
     e.stopPropagation();
+    if(date.value&&!visitDays(company.visitIntervals).some(d=>d.date===date.value&&(!time.value||d.times.includes(time.value)))){
+      refreshSchedule();
+      invalid(date,'Этот интервал уже прошёл. Выберите дату и время заново.');
+      date.setCustomValidity('');
+      return;
+    }
     const phone=form.elements.phone;
     if(phone.value.trim()&&!/^(375\d{9}|80\d{9}|\d{9})$/.test(phone.value.replace(/[\s()+-]/g,'')))
       return invalid(phone,'Проверьте номер или оставьте поле пустым для показа.');
