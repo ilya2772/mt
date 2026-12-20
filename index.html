@@ -14,17 +14,19 @@
 
 @font-face{font-family:Onest;src:url(assets/onest-cyrillic-68e5e01d6265.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-052F,U+2116}
 @font-face{font-family:Onest;src:url(assets/onest-latin-052df7453325.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-024F,U+2000-2115,U+2117-22FF}
-:root{--nav-blue:#14395b;--hero-ink:#191a1d;--ice:#f1f6fc;--focus:#1460c3;--tap:44px;--radius:6px;--ink:#102238;--red:#dd191d;--deep:#ba1018;--bg:#ffffff;--muted:#526478;--rule:#dbe3eb;--ease:cubic-bezier(.16,1,.3,1);--section:clamp(54px,5vw,86px);scroll-behavior:smooth;overscroll-behavior-y:none;background:var(--ink);scroll-padding-top:calc(var(--header-height) + 12px);scrollbar-color:#969591 #f3f7fb;caret-color:var(--red)}
+:root{--nav-blue:#14395b;--hero-ink:#191a1d;--ice:#f1f6fc;--focus:#c9141a;--tap:44px;--radius:6px;--ink:#102238;--red:#dd191d;--deep:#ba1018;--bg:#ffffff;--muted:#526478;--rule:#dbe3eb;--ease:cubic-bezier(.16,1,.3,1);--section:clamp(54px,5vw,86px);scroll-behavior:smooth;overscroll-behavior-y:none;background:var(--ink);scroll-padding-top:calc(var(--header-height) + 12px);scrollbar-color:#969591 #f3f7fb;caret-color:var(--red)}
 *{box-sizing:border-box}
 body{min-height:100vh;display:flex;flex-direction:column;margin:0;color:var(--ink);background:var(--bg);font:450 16px/1.5 Onest,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 ::selection{background:#ffcbcb;color:#251014}
 button,input,textarea,select{font:inherit;color:inherit}
-button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+*{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
 button{border:none;background:none;cursor:pointer;padding:0;text-align:inherit}
 button:disabled{opacity:.42;cursor:default}
 a{color:inherit;text-decoration:none;text-underline-offset:.2em}
 button,a,summary{transition:background-color .2s,color .2s,border-color .2s}
-:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.07;font-weight:630;letter-spacing:-.04em;text-wrap:balance}
 h2{font-size:clamp(34px,3.55vw,59px)}
@@ -92,7 +94,6 @@ h1{font-size:clamp(42px,4.05vw,78px);font-weight:620;letter-spacing:-.04em;line-
 .service strong{font-size:clamp(17px,1.42vw,24px);font-weight:550}
 .service span{margin-left:auto;color:var(--muted);white-space:nowrap;font-size:15px}
 .service svg{color:var(--red)}
-#show-all{margin-inline:auto;min-height:50px}
 .faq{grid-template-columns:.75fr 1.25fr}
 .faq .text-link{margin-top:22px}
 details{border-bottom:1px solid #dae3ee}
@@ -192,7 +193,7 @@ dialog[open] #content{animation:enter .25s var(--ease)}
 }
 
 .shot{display:block;width:78px;aspect-ratio:1;flex:none;background:url(assets/appliances-8db9733a27e5.webp) 0 0/300% 200% no-repeat;mix-blend-mode:multiply}
-.service{padding:14px 0}
+.service{padding:20px 0}
 .model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 8px}
 .model-grid button{padding:10px 6px 12px;border:1px solid var(--rule);border-radius:14px;display:grid;justify-items:center;align-content:start;text-align:center;gap:4px;font-size:14px;line-height:1.2;font-weight:550}
 .model-grid .shot{width:min(90px,100%)}
@@ -217,7 +218,7 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);margin:0}
   .quick .btn{padding:13px 15px;min-height:46px;font-size:14px}.quick .btn svg{display:none}.extra{font-size:13px;margin-top:12px}
   .story{inset:auto 5% 5%}.story .round{width:39px;height:39px}
 
-  #catalog{grid-template-columns:1fr}.service{padding-block:10px;gap:17px}
+  #catalog{grid-template-columns:1fr}.service{padding-block:17px;gap:17px}
   .footline{gap:20px;font-size:14px}.footline .wordmark{font-size:22px}
 }
 @media(max-width:780px){
@@ -252,10 +253,8 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);margin:0}
   .quick{padding:0;background:none}.quick label{display:none}.quick .btn{width:100%;gap:11px;min-height:53px}
   .extra{font-size:13px;gap:8px;margin-top:13px;padding:0 1px}.extra .icon{width:18px}
 
-  .service{display:grid;grid-template-columns:58px 1fr 22px;gap:3px 13px}
-  .service .shot{width:58px;grid-row:span 2}.service strong{align-self:end}
-  .service span{margin:0;align-self:start}.service svg{grid-column:3;grid-row:1/3}
-  .service:not(:has(.shot)){grid-template-columns:1fr 22px;padding:17px 0}.service:not(:has(.shot)) svg{grid-column:2}
+  .service{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:3px 13px;padding:17px 0}
+  .service span{margin:0}.service svg{grid-column:2;grid-row:1/3}
   .modal-head{padding:13px 17px 8px}
   dialog{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;margin:auto auto 0}
   #content{padding:8px 20px max(26px,env(safe-area-inset-bottom))}
@@ -276,14 +275,13 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);margin:0}
 .file-info span{min-width:0}
 .form-grid,.field{grid-template-columns:minmax(0,1fr)}
 .model-grid button{overflow-wrap:anywhere}
-.hero :focus-visible{outline-color:#80c8ff}
-.quick select:focus-visible{outline-color:var(--focus)}
+.hero :focus-visible{outline-color:white}
+.quick select:focus{outline:none;box-shadow:inset 0 -3px var(--focus)}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}
 
 }
 
-#show-all{width:fit-content}
 .repair-grid{display:grid;grid-template-columns:45% 50%;justify-content:space-between;align-items:start}
 .repair-grid .text-link{width:fit-content;min-height:var(--tap);margin-bottom:18px}
 .repair-grid h1,#services h1{outline:none}
@@ -408,9 +406,6 @@ input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);margin:0}
   #messengers a .icon{display:none}
 
 }
-#find-branches{min-height:var(--tap);text-decoration:underline;text-underline-offset:4px}
-#find-branches .icon{color:white}
-#find-branches:hover{color:white;text-decoration-thickness:2px}
 .hotline{min-height:var(--tap)}
 #messengers a{min-width:var(--tap)}
 #privacy h1{font-size:clamp(23px,6.6vw,58px);outline:none}
@@ -463,7 +458,6 @@ h2{font-size:clamp(34px,3.8vw,64px)}
 #catalog .service strong{font-weight:580}
 #catalog .service span{color:var(--ink)}
 #catalog .icon{margin-left:6px}
-#show-all{border-color:var(--ink)}
 .reach-grid>div,.diagnosis,.rate-group,dialog,#workshop-map{border-radius:var(--radius)}
 .diagnosis h2,.reach-grid h2,.rate-group h2,.brands h2{font-size:clamp(27px,2.4vw,42px)}
 .diagnosis{border-top:3px solid var(--red);border-radius:0}
@@ -590,7 +584,7 @@ header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
 #repair-example h3{margin:0 0 26px}
 #repair-example p{display:flex;justify-content:space-between;gap:12px;margin:10px 0;font-size:clamp(16px,1.55vw,24px)}
 #repair-example b{white-space:nowrap}#repair-example small{display:block;color:#c7d7e5;margin:18px 0 26px;font-size:15px}
-#repair-example button{background:#dd191d;border-radius:60px;padding:17px 26px;font-weight:650}
+#repair-example button{background:var(--red);border-radius:60px;padding:17px 26px;font-weight:650}
 #repair-example figure{position:relative;margin:0;background:#fff;display:grid;place-items:center}
 #repair-example img{position:absolute;width:100%;height:100%;object-fit:cover}
 #repair-example i{width:min(72%,360px)}
@@ -608,26 +602,16 @@ header.over-film:not(:has(nav.active)) :focus-visible{outline-color:white}
 }
 h1:not(.hero h1),h2,.address h3,.hotline{font-weight:560;letter-spacing:-.036em}
 #choose h2,#repair-example h3,#order h2,#questions h2{font-weight:560;letter-spacing:-.044em}
-#order:not([hidden]){display:flex;flex-direction:column;gap:clamp(35px,4vw,70px)}
 #order,#questions{padding-block:clamp(56px,6vw,104px)}
 #order h2,#questions h2{font-size:clamp(35px,3.55vw,62px)}
-.order-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.order-head button,.faq button.text-link{border-radius:100px;font-weight:550;min-height:52px;padding:14px 25px}
-.journey{display:grid;grid-template-columns:repeat(4,1fr);column-gap:3.2vw}
-.journey button{display:flex;flex-direction:column;align-items:start;position:relative;text-align:left;gap:10px}
-.journey svg{width:54px;height:54px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
-.journey svg .accent{stroke:var(--red);stroke-width:3.6}
-.journey button:not(:last-child)::after{content:'';position:absolute;top:26px;left:77px;right:-1.6vw;border-top:1.5px dashed #b5c5d6}
-.journey strong{font-size:clamp(18px,1.58vw,28px);line-height:1.2;font-weight:570;letter-spacing:-.035em}
-.journey span,#questions p{font-size:clamp(16px,1.16vw,20px);color:var(--muted);font-weight:400;line-height:1.52;letter-spacing:-.013em}
-.journey span{max-width:29ch}
-.journey button:hover strong{color:var(--red)}
-#questions{border:none;background:var(--ice);box-shadow:0 0 0 100vmax var(--ice);clip-path:inset(0 -100vmax)}
+#order .btn{border-radius:100px;font-weight:550;min-height:52px;padding:14px 25px}
+#questions p{font-size:clamp(16px,1.16vw,20px);color:var(--muted);font-weight:400;line-height:1.52;letter-spacing:-.013em}
 #questions>div:first-child p{max-width:32ch;margin:20px 0 0}
-#questions .text-link{background:white;border:1px solid #d5e0eb;color:var(--ink);gap:12px}
-#questions .text-link:hover{border-color:var(--ink)}
+#questions .text-link{min-height:var(--tap);color:var(--ink);gap:10px}
+#questions .text-link:hover{color:var(--deep)}
 #questions .text-link .icon{color:var(--red)}
-#questions details{border-color:#d3dfea}
+#questions details{border-color:var(--rule)}
+#questions details:last-child{border-bottom:none}
 #questions summary{font-size:clamp(18px,1.5vw,25px);padding:22px 50px 22px 0;line-height:1.35;font-weight:530;letter-spacing:-.026em}
 #questions details:first-child summary{padding-top:6px}
 #questions details p{max-width:62ch;padding-right:24px}
@@ -639,26 +623,27 @@ h1:not(.hero h1),h2,.address h3,.hotline{font-weight:560;letter-spacing:-.036em}
 #questions summary:focus-visible{outline-offset:0}
 #panel,#panel .option,#panel .field input,#panel .field textarea{border-radius:16px}
 #panel .btn{border-radius:40px}
-@media(min-width:781px) and (max-width:980px){.journey{grid-template-columns:1fr 1fr;row-gap:36px}.journey button:nth-child(2):after{display:none}}
 @media(max-width:780px){
 #order,#questions{padding-block:42px}
 #order h2,#questions h2{font-size:clamp(26px,7.65vw,38px)}
-#order:not([hidden]){gap:26px}
-.order-head,#questions>div:first-child{display:contents}
-.order-head button,#questions .text-link{order:3;justify-content:center}
-.journey{grid-template-columns:1fr;gap:25px}
-.journey button{display:grid;grid-template-columns:46px 1fr;gap:4px 14px}
-.journey svg{width:41px;height:41px;grid-row:1/3;margin:0}
-.journey span{max-width:none;font-size:15px;line-height:1.42}
-.journey button:not(:last-child)::after{top:50px;left:20px;bottom:-18px;border:0;border-left:1.5px dashed #b4c6d9}
+#questions>div:first-child{display:contents}
+#questions>div:first-child .text-link{order:3;align-self:start;margin-top:0}
 #questions:not([hidden]){display:flex;flex-direction:column;gap:20px}
 #questions>div:first-child p{order:2;margin:8px 0 -7px;max-width:none}
 #questions summary{font-size:17px;padding:18px 34px 18px 0}
 #questions details p{font-size:15px;padding-right:6px}
 }
-#order{align-items:stretch}
+#order{align-items:start}
+#order p{margin:0 0 22px;max-width:52ch}
+#questions a[data-phone]{display:inline-block;color:var(--ink);font-weight:600;text-decoration:underline}
+#questions #about-workshop p{padding:0}
+#other-contacts .original{display:flex;flex-wrap:wrap;gap:0 18px;font-size:inherit}
+#other-contacts a{display:inline-flex;align-items:center;min-height:var(--tap);text-decoration:none;font-weight:450}
+#contacts h1{font-size:clamp(34px,3.55vw,59px)}
+#reach .reach-grid{margin:0}
+#reach{padding-block:32px}
+@media(max-width:780px){#order .btn{width:100%}#order p{margin-bottom:18px}}
 #order,#questions,#choose{scroll-margin-top:-12px}
-@media(max-width:780px){.order-head button{width:100%}}
 /* Стоимость */
 #repair-example{max-width:1500px;width:90%;margin:auto;border-radius:26px;overflow:hidden;background:#eff5fb;color:var(--ink);grid-template-columns:52% 48%;scroll-margin-top:0}
 #repair-example>div{padding:clamp(34px,4.2vw,70px)}
@@ -671,8 +656,8 @@ h1:not(.hero h1),h2,.address h3,.hotline{font-weight:560;letter-spacing:-.036em}
 #repair-example b{font-weight:600;letter-spacing:-.02em}
 #repair-example small{color:#51647a;margin:15px 0 24px;font-size:15px}
 #repair-example button{font-weight:550}
-#repair-example button:hover{background:#bd1521}
-#questions{background:linear-gradient(var(--ice) 68%,white);box-shadow:none;clip-path:none;position:relative;isolation:isolate;border-radius:26px;padding:clamp(30px,4vw,70px)}
+#repair-example button:not(.alternate):hover{background:var(--deep)}
+#questions{border-bottom:1px solid var(--rule)}
 #services .block{padding-top:clamp(32px,4vw,60px)}
 footer{background:linear-gradient(to top,#061120 0%,#102540 48%,#25486b 100%);color:white}
 
@@ -689,7 +674,6 @@ footer .demo-note{background:none;color:#b9cce0;padding:8px 0 0;text-align:left;
  #repair-example p{font-size:clamp(14px,3.95vw,18px);padding:11px 0;gap:8px}
  #repair-example small{font-size:14px;line-height:1.4;margin:13px 0 19px}
  #repair-example button{font-size:16px;padding:15px 8px}
- #questions{width:100%;border-radius:0;padding:38px 5% 20px}
  footer{padding-block:36px}
  footer .footline{display:grid;grid-template-columns:auto 1fr;gap:0 26px}
  footer .wordmark,footer [data-secondary=mail]{grid-column:span 2}
@@ -711,9 +695,9 @@ footer .legal{border-color:#ffffff30}
 .address .numbers{flex-flow:column nowrap;align-items:flex-start;gap:0}
 
 #repair-example .alternate{color:var(--ink);background:transparent;padding:12px 14px;min-height:var(--tap)}
-#repair-example .alternate:hover{color:var(--red)}
-.shot.laptop{background:none}
-.laptop svg{display:block;width:100%;height:auto}
+#repair-example .repair-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+#repair-example .alternate:is(:hover,:focus-visible){color:var(--deep);text-decoration:underline;text-underline-offset:5px}
+.shot.laptop{background:url(assets/laptop-a0f87b44bcc8.webp) center/contain no-repeat}
 #map-views{margin-top:32px}
 .address h3 button{letter-spacing:inherit;min-height:var(--tap)}
 .address h3 button:hover,.address h3 button:focus-visible{color:var(--red);text-decoration:underline;text-underline-offset:5px}
@@ -724,11 +708,27 @@ footer .legal{border-color:#ffffff30}
 }
 #workshop-map{position:relative;overflow:hidden;height:360px;margin:0 0 16px}
 #map-note{margin-bottom:10px}
-#panel .call-master{display:flex;align-items:center;justify-content:center;color:var(--red);min-height:var(--tap);font-weight:600;text-align:center}
+#panel .call-master{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;color:var(--nav-blue);min-height:50px;font-weight:600;text-align:center}
+.call-master span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.call-master .icon{width:18px}
+#panel .call-master:hover{color:var(--deep)}
+.estimate .stage{margin:0 0 20px;padding:8px 0 12px;border-bottom:1px solid var(--rule);border-radius:0;min-height:var(--tap)}
+.estimate .stage b{font-weight:500;color:var(--muted)}
+.estimate .result{margin:12px 0;padding:0;gap:0}
+.estimate .priced{padding:12px 0;border-bottom:1px solid var(--rule)}
+.estimate h3+p{margin-top:14px}
+#content .estimate p{color:var(--muted);font-size:14px;line-height:1.5}
+#content .estimate .btn{margin-top:22px}
+.estimate-tools{display:flex;justify-content:space-between;align-items:center;gap:0 12px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:6px}
+#content .estimate .text-link{margin:0;min-height:var(--tap);font-size:14px;font-weight:550;color:var(--nav-blue)}
+#content .estimate .text-link:hover{color:var(--deep)}
+#content .estimate .text-link .icon{color:inherit;width:17px}
+#content .estimate [data-action=pickup]{color:var(--muted);font-weight:450}
+.estimate+.draft-clear{font-size:14px}
+@media(max-width:360px){.estimate-tools{display:grid}.estimate .priced{font-size:14px}}
 #panel .draft-clear{color:var(--muted);font-size:14px;min-height:var(--tap)}
 #panel .copy-fallback{width:100%;min-height:125px;font:inherit}
 #panel .chips button{min-height:var(--tap)}
-#services.compact #catalog:empty{display:none}
 
 /* Навигация над видео и в разделах */
 header .wordmark{font-family:inherit;font-weight:800;letter-spacing:-.04em}
@@ -852,6 +852,37 @@ header #nav a[aria-current]{text-decoration-thickness:2px}
 .pickup-photos .file-info img{object-fit:contain;background:#f4f6f8}
 .pickup-photos .file-info span{flex:1}
 .pickup-photos .file-info button{font-size:14px;min-height:44px}
+
+/* Keep the field dimensions fixed while marking the active control. */
+.field select{
+  -webkit-appearance:none;appearance:none;padding-right:40px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right 21px center,right 15px center;
+  background-size:6px 6px;background-repeat:no-repeat
+}
+.field :is(select,input,textarea):focus{
+  outline:none;border-bottom-color:var(--focus);box-shadow:inset 0 -2px var(--focus)
+}
+@media(forced-colors:active){
+  .field select{appearance:auto;background-image:none}
+  .field :is(select,input,textarea):focus,.quick select:focus{outline:2px solid CanvasText}
+}
+
+#questions details p a[data-phone]{display:inline;white-space:nowrap;background:none;border:0;padding:0;text-decoration-color:var(--red);text-underline-offset:4px}
+#questions details p a[data-phone]:hover{color:var(--deep)}
+#questions #pickup-start{margin:4px 0 12px}
+#privacy{max-width:1060px;padding-block:clamp(36px,6vw,90px)}
+#privacy h1{font-size:clamp(24px,6vw,52px);font-weight:560;line-height:1.12;letter-spacing:-.04em;margin:0;overflow-wrap:anywhere}
+#privacy .policy-intro{font-size:clamp(17px,1.6vw,22px);line-height:1.5;color:var(--muted);max-width:60ch;margin:20px 0 36px}
+.policy-row{display:grid;grid-template-columns:30% 1fr;gap:6%;padding:26px 0;border-top:1px solid var(--rule)}
+#privacy .policy-row h2{font-size:clamp(19px,1.7vw,23px);font-weight:550;letter-spacing:-.025em;line-height:1.3}
+.policy-row p,#policy-text{font-size:clamp(16px,1.22vw,18px);line-height:1.65}
+.policy-row p+p{margin-top:12px}
+#privacy #company-policy{margin-top:8px;color:var(--deep);font-weight:600}
+#policy-text{max-width:74ch;margin-inline:auto;scroll-margin-top:100px}
+#policy-text h2:first-child{margin-top:0}
+#policy-text h3{margin:2em 0 .7em;font-weight:600}
+@media(max-width:760px){.policy-row{grid-template-columns:1fr;gap:10px;padding:20px 0}}
 </style>
   <style>.full-text{border-top:1px solid var(--rule)}
 .full-text:has(.folds){display:grid;grid-template-columns:34% minmax(0,1fr);gap:8%}
@@ -1236,19 +1267,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </div>
   </section>
 <section id="choose"><div class="wrap"><div class="title"><h2>Что нужно починить?</h2><a href="#/rem/">Вся техника ↗</a></div><div id="devices"></div></div><div id="repair-example" aria-live="polite"></div></section>  <section class="wrap block" id="order">
-<div class="order-head"><h2>Как вызвать мастера</h2><button class="btn red" data-step="0">Вызвать мастера <svg class="icon"><use href="#arrow"/></svg></button></div>
-<div class="journey"><button data-step="0"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="6" width="36" height="51" rx="5"/><path d="M14 18H50M21 12h6"/><circle cx="32" cy="37" r="13"/><path class="accent" d="M24 37q4-5 8 0t8 0M42 12h1"/></svg><strong>1. Выберите технику</strong><span>Укажите прибор и марку, если её знаете.</span></button><button data-step="1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 46 10 55V18a9 9 0 0 1 9-9h27a9 9 0 0 1 9 9v19a9 9 0 0 1-9 9H22Z"/><path class="accent" d="M21 28h6l4-9 4 17 4-8h5"/></svg><strong>2. Опишите поломку</strong><span>Выберите симптом или опишите его своими словами.</span></button><button data-step="2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 25c0 14-20 33-20 33S12 39 12 25a20 20 0 1 1 40 0Z"/><circle class="accent" cx="32" cy="25" r="7"/></svg><strong>3. Укажите район</strong><span>Для начала хватит района или населённого пункта.</span></button><button data-step="3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="43" rx="6"/><path d="M8 24h48M20 6v12M44 6v12"/><path class="accent" d="m23 39 6 6 12-13"/></svg><strong>4. Выберите время</strong><span>Диспетчер уточнит адрес и подтвердит визит.</span></button></div></section><section class="wrap block faq" id="questions">
-    <div><h2>Частые вопросы</h2><p>Сложно объяснить поломку? Покажите мастеру фото прибора или код ошибки.</p><button class="text-link" data-photo>Спросить по фото <svg class="icon"><use href="#camera"/></svg></button></div>
-    <div>
-      <details open><summary>Когда станет известна точная цена?</summary><p>Калькулятор показывает стоимость возможных работ без запчастей. Мастер проверит технику и согласует с вами итоговую сумму до начала ремонта.</p></details>
-      <details><summary>Как передать технику в мастерскую?</summary><p>Небольшую технику можно привезти по одному из двух адресов в Могилёве. Возможность и стоимость забора из дома уточните по телефону до передачи. Для крупной техники можно запросить выезд мастера.</p></details>
-      <details><summary>Сколько стоит диагностика?</summary><p>Перед записью уточните стоимость выезда и диагностики, в том числе при отказе от ремонта.</p></details>
-      <details><summary>Что делать, если ремонт по гарантии?</summary><p>Подготовьте квитанцию или гарантийный талон и свяжитесь с мастерской. Уточните срок и условия гарантии по вашей квитанции.</p><button class="text-link" id="pickup-start">Рассчитать забор техники</button><a class="text-link" data-phone><span></span></a></details>
-      <details><summary>Где найти модель прибора?</summary><p>Посмотрите на заводскую наклейку или в паспорт. У стиральной машины наклейка часто находится на рамке люка, у холодильника — на внутренней стенке. Если не уверены в модели, приложите фото наклейки.</p><button class="text-link" data-photo>Добавить фото</button></details>
-    </div>
-  </section>
-
-
+  <h2>Как вызвать мастера</h2>
+  <div>
+    <p>Укажите технику и опишите поломку. Для выезда выберите район или населённый пункт и удобное время. Диспетчер перезвонит, чтобы уточнить адрес и подтвердить визит.</p>
+    <button class="btn red" data-step="0">Вызвать мастера <svg class="icon"><use href="#arrow"/></svg></button>
+  </div>
+</section>
   <section class="wrap block" id="examples">
     <div><h2>Сколько стоит <br>ремонт?</h2>
       <p>Выберите поломку и посмотрите, какие работы могут понадобиться. Запчасти оплачиваются отдельно.</p>
@@ -1257,16 +1281,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="example-list"></div>
   </section>
   <article class="wrap block" id="privacy" hidden>
-    <h1>Конфиденциальность</h1>
-    <div class="copy">
-      <h2>Как работает демоверсия</h2>
-      <p>Выбор техники, сведения о поломке, фото и контактные данные остаются в памяти открытой страницы. Закрытие формы сохраняет черновик. Чтобы удалить его, перезагрузите страницу или нажмите «Начать заново» в форме либо «Готово» в конце оформления. Заявка не отправляется, время не бронируется.</p>
-      <h2>Внешние сервисы</h2>
-      <p>Демоверсия доступна на Cloudflare Pages и GitHub Pages. Для показа видео мастерской браузер обращается к сайту Underdog. Для показа мастерских браузер подключается к Google Картам. Если вы укажете точку отправления и нажмёте кнопку построения маршрута, этот адрес будет передан в Яндекс Карты. Адрес из заявки для этого не используется. Ссылки на мессенджеры и магазин открывают внешние сервисы.</p>
-      <h2>Документ компании</h2>
-      <p>На основном сайте ООО «Ателье ремонта» опубликовано положение об обработке персональных данных. Оно относится к работе компании. Выше описаны особенности этой демонстрационной страницы.</p>
+    <h1>Политика конфиденциальности</h1>
+    <p class="policy-intro">В демоверсии можно попробовать оформить ремонт. Заявка не отправится в мастерскую, а время останется свободным.</p>
+    <div class="policy-row"><h2>Данные заявки</h2><p>Выбранная техника, описание поломки, фотографии и контакты хранятся в памяти открытой страницы. Если закрыть форму, черновик сохранится.</p></div>
+    <div class="policy-row"><h2>Как удалить черновик</h2><p>Перезагрузите страницу или нажмите «Начать заново» в форме. В конце оформления черновик можно удалить кнопкой «Готово».</p></div>
+    <div class="policy-row"><h2>Внешние сервисы</h2><div><p>Демоверсия размещена на Cloudflare Pages и GitHub Pages. Видео загружается с сайта Underdog, карта мастерских — из Google Карт.</p><p>При построении маршрута Яндекс Карты получат указанную вами точку отправления. Адрес из заявки для этого не используется. Ссылки на магазин и мессенджеры открывают внешние сервисы.</p></div></div>
+    <div class="policy-row"><h2>Документ компании</h2><div><p>Правила обработки персональных данных в ООО «Ателье ремонта» изложены в положении компании.</p>
       <a id="company-policy" class="text-link" target="_blank" rel="noopener noreferrer">Открыть политику компании <svg class="icon"><use href="#diagonal"/></svg></a>
-    </div>
+    </div></div>
   </article>
   <section id="rates" hidden>
     <div class="wrap block">
@@ -1283,34 +1305,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <section id="services" class="paper">
     <div class="wrap block">
       <div class="section-top">
-        <h2>Что ремонтируем</h2><h1 hidden>Услуги и цены</h1>
+        <h1>Услуги и цены</h1>
         <label class="search"><svg class="icon"><use href="#search"/></svg><input id="filter" type="search" autocomplete="off" placeholder="Техника, марка или поломка" aria-label="Поиск по технике, марке или поломке"></label>
       </div>
       <div id="catalog"></div>
-      <a class="btn line" id="show-all" href="#/rem/">Все виды техники</a>
     </div>
   </section>
-  <section id="reach" class="wrap block" hidden>
-    <h1>Контакты</h1>
-    <div class="reach-grid">
-      <div>
-        <h2>Связаться с мастером</h2>
-        <a class="hotline" data-phone><svg class="icon"><use href="#phone"/></svg><span></span></a>
-        <a id="email"></a>
-        <button id="find-branches" class="text-link"><svg class="icon"><use href="#pin"/></svg>Адреса и маршруты</button>
-        <div id="messengers"></div>
-      </div>
-      <div>
-        <h2>Нужен выезд?</h2>
-        <p>Работаем в Могилёве и области. Выберите технику и поломку. Если цены в списке нет, мастер уточнит стоимость по телефону.</p>
-        <button class="btn red" data-start>Узнать стоимость <svg class="icon"><use href="#arrow"/></svg></button>
-      </div>
+  <section class="wrap block faq" id="questions">
+    <div><h2>Частые вопросы</h2><p>Если на дисплее появился код ошибки, сфотографируйте его для мастера.</p><button class="text-link" data-photo>Спросить по фото <svg class="icon"><use href="#camera"/></svg></button></div>
+    <div>
+      <details open><summary>Что входит в стоимость ремонта?</summary><p>В расчёте указана работа мастера. Запчасти оплачиваются отдельно. После диагностики мастер согласует с вами полную стоимость до начала ремонта.</p></details>
+      <details><summary>Как передать технику в мастерскую?</summary><p>Небольшую технику можно привезти по одному из двух адресов в Могилёве. Возможность и стоимость забора из дома уточните по телефону до передачи. Для крупной техники можно запросить выезд мастера.</p></details>
+      <details><summary>Как узнать цену диагностики?</summary><p>Позвоните в мастерскую и назовите модель. Уточните, сколько будут стоить выезд и диагностика, если вы откажетесь от ремонта. <a data-phone><span></span></a></p></details>
+      <details id="warranty-faq"><summary>Что делать, если ремонт по гарантии?</summary><p>Подготовьте квитанцию или гарантийный талон и позвоните в мастерскую по номеру <a data-phone><span></span></a>. Мастер уточнит условия гарантии и подскажет, как передать технику.</p><button class="text-link" id="pickup-start">Рассчитать забор техники <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></details>
+      <details><summary>Где найти модель прибора?</summary><p>Посмотрите на заводскую наклейку или в паспорт. У стиральной машины наклейка часто находится на рамке люка, у холодильника — на внутренней стенке. Если не уверены в модели, приложите фото наклейки.</p><button class="text-link" data-photo>Добавить фото</button></details>
     </div>
   </section>
   <section class="paper" id="contacts">
     <div class="wrap block">
-      <div class="section-top"><h2 tabindex="-1">Мастерские в Могилёве</h2><span id="hours"></span></div>
+      <div class="section-top"><h1 hidden>Контакты</h1><h2>Мастерские в Могилёве</h2><span id="hours"></span></div>
       <div id="branches"></div>
+      <section id="reach" class="block" hidden>
+        <div class="reach-grid">
+          <div>
+            <h2>Написать или позвонить</h2>
+            <a class="hotline" data-phone><svg class="icon"><use href="#phone"/></svg><span></span></a>
+            <a id="email"></a>
+            <div id="other-contacts"></div>
+            <div id="messengers"></div>
+          </div>
+          <div>
+            <h2>Запчасти и ремонт</h2>
+            <p>Пришлите в мессенджер фотографию заводской наклейки. Укажите, какая деталь нужна. По модели мастер уточнит наличие и цену.</p>
+            <button class="btn red" data-start>Рассчитать ремонт <svg class="icon"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </section>
       <div id="map-views" role="group" aria-label="Показать на карте"></div>
       <div class="map-panel">
         <div class="map-guide" hidden>
@@ -1501,12 +1531,17 @@ const urlFor = path => web ? path : '#'+path;
 const existing=$('.original');
 const fullText=$('.full-text')||document.createElement('section');
 fullText.className='wrap block full-text';
-$('#questions').before(fullText);
+if(!fullText.isConnected)$('#questions').before(fullText);
 function addContent(path){
   if(web && existing){
     if(!existing.classList.contains('directory'))return;
   }
+  // The static build already contains the page's original material.
   const record=archive[path];
+  if(!web){
+    $('#other-contacts').replaceChildren();
+    $('#about-workshop')?.remove();
+  }
   fullText.hidden=!record?.html;
   fullText.replaceChildren();
   if(!record?.html && !existing)return;
@@ -1515,12 +1550,36 @@ function addContent(path){
   if(!existing)body.innerHTML=record.html;
   if(!web)for(const a of body.querySelectorAll('a[href^="/"]'))a.href=urlFor(a.getAttribute('href'));
   {
+    if(path==='/'){
+      fullText.hidden=true;
+      const about=document.createElement('details');
+      about.id='about-workshop';
+      about.innerHTML='<summary>О мастерской и услугах</summary>';
+      about.append(body);
+      $('#questions>div:last-child').append(about);
+      return;
+    }
+    if(path==='/kontakty/'){
+      fullText.hidden=true;
+      const links=body.querySelectorAll('a[href^="mailto:"],a[href*="instagram.com/"],a[href*="vk.com/"]');
+      body.replaceChildren(...links);
+      $('#other-contacts').append(body);
+      return;
+    }
     fullText.append(body);
-    if(path===privacyPath)body.id='policy-text';
-    if(path==='/' || path==='/rem/' || repair.dataset.id && !repair.hidden){
+    if(path===privacyPath){
+      body.id='policy-text';
+      for(const line of body.querySelectorAll(':scope > p')){
+        if(line!==body.firstElementChild&&!/^\d+\.\s/.test(line.textContent.trim()))continue;
+        const heading=document.createElement(line===body.firstElementChild?'h2':'h3');
+        heading.append(...line.childNodes);
+        line.replaceWith(heading);
+      }
+    }
+    if(path==='/rem/' || !repair.hidden){
       const parts=[...body.childNodes];
       const heading=document.createElement('h2');
-      heading.textContent=path==='/'?'О мастерской':path==='/rem/'?'Дополнительная информация':'Подробности ремонта';
+      heading.textContent=path==='/rem/'?'Условия ремонта':body.querySelector('table')?'Цены на работы':'Об услуге';
       const column=document.createElement('div');
       column.append(heading);
       if(!repair.hidden){
@@ -1573,7 +1632,7 @@ function addContent(path){
 }
 function shot(s){
   if(!s)return '';
-  if(s.id==='computer')return '<i class="shot laptop" aria-hidden="true"><svg viewBox="0 0 160 160"><rect x="22" y="31" width="116" height="82" rx="6" fill="#222935"/><rect x="26" y="36" width="108" height="72" fill="#abcce7"/><path d="M26 94L64 58L92 87L112 70L134 88V108H26Z" fill="#476887"/><path d="M26 99L79 80L100 95L134 84V108H26Z" fill="#21364b"/><path d="M22 113H138L154 127H6Z" fill="#a2afbf"/><path d="M6 127H154L149 131H11Z" fill="#434d5a"/><path d="M64 125H96L92 120H68Z" fill="#ccd6df"/></svg></i>';
+  if(s.id==='computer')return '<i class="shot laptop" aria-hidden="true"></i>';
   const n = ['washer','fridge','dishwasher','coffee','tv','microwave'].indexOf(s.id);
   return n<0?'':`<i aria-hidden="true" class="shot" style="background-position:${(n%3)*50}% ${n<3?0:100}%"></i>`;
 }
@@ -1602,11 +1661,6 @@ $('#company-policy').onclick=e=>{e.preventDefault();$('#policy-text')?.scrollInt
 }
 $('.legal span').textContent=company.legalName+' · УНП '+company.unp;
 $('#hours').textContent=company.hours;
-$('#find-branches').onclick=()=>{
-  const heading=$('#contacts h2');
-  heading.focus({preventScroll:true});
-  heading.scrollIntoView();
-};
 const directions=b=>`<a class="text-link" target="_blank" rel="noopener" href="https://yandex.ru/maps/?rtext=~${b.coordinates.join(',')}">${icon('pin')}Построить маршрут</a>`;
 $('#branches').innerHTML=company.branches.map(b=>`<article class="address">
   <h3><button type="button" aria-controls="workshop-map" aria-label="Показать на карте — ${b.address}">${b.address}</button></h3>
@@ -1844,22 +1898,12 @@ function serviceMatch(s,terms){
 }
 function catalog(){
   const terms=searchTerms($('#filter').value);
-  const q=terms.length;
   const matches=services.filter(s=>serviceMatch(s,terms).found);
-  $('#services').classList.toggle('compact',!fullCatalog());
-  if(!q&&!fullCatalog()){
-    $('#catalog').replaceChildren();
-    $('#show-all').hidden=false;
-    $('#show-all').textContent='Все виды техники ('+services.length+')';
-    return;
-  }
   $('#catalog').innerHTML=matches.map(s=>{
     const numbers=Object.values(s.jobs).map(j=>j[1]);
-    return `<a class="service" href="${urlFor(s.source)}">${shot(s)}<strong>${s.category}</strong>
+    return `<a class="service" href="${urlFor(s.source)}"><strong>${s.category}</strong>
       <span>${numbers.length?'от '+Math.min(...numbers)+' '+money:'По запросу'}</span>${icon('diagonal')}</a>`;
   }).join('') || '<div><p>Такой техники в списке нет. Опишите поломку своими словами.</p><button class="text-link" data-service="other">Другая техника '+icon('arrow')+'</button></div>';
-  $('#show-all').hidden=!!q||fullCatalog();
-  $('#show-all').textContent='Все виды техники ('+services.length+')';
 }
 $('#filter').oninput=catalog;
 
@@ -1902,9 +1946,9 @@ const brandFields=()=>`<div class="form-grid">
   ${field('Модель, если знаете','model','maxlength="60" placeholder="Можно пропустить"')}
   ${['washer','dishwasher','oven','microwave','fridge','coffee','stove'].includes(state.service.id)?`<label class="flag"><input type="checkbox" name="builtIn" ${state.builtIn?'checked':''}>Техника встроена в мебель</label><div class="hint" id="disassembly" ${state.builtIn?'':'hidden'}>Если понадобится демонтаж, мастер согласует его стоимость отдельно.</div>`:''}
 </div>`;
-const contactActions=()=>{
+const callMaster=()=>{
   const number=state.mode==='shop'?company.branches[state.branch].phone:company.phone;
-  return `<a class="call-master" href="${tel(number)}">Позвонить в мастерскую · ${number}</a>${navlink('Скопировать расчёт','copy')}`;
+  return `<a class="call-master" href="${tel(number)}" aria-label="Позвонить в мастерскую ${number}">${icon('phone')}<span>${number}</span></a>`;
 };
 function screen(title,html,step){
   $('#indicator').textContent=step==null?'':`Шаг ${step+1} из 4 · ${steps[step]}`;
@@ -1948,15 +1992,21 @@ function render(page){
   }else if(page==='estimate'){
     const rows=prices();
     screen(rows.length?'Предварительная стоимость':'Нужна оценка мастера',`
-      <button class="stage" data-action="problem">${escapeHTML(name())}<span>Изменить</span></button>
-      <h3>${escapeHTML(state.issue)}</h3>
-      ${rows.length?`<div class="result">${rows.map(r=>`<div class="priced"><span>${r.label}</span><strong>${r.price}</strong></div>`).join('')}</div>
-      <p>${rows.length>1?'Это разные варианты ремонта, цены не складываются. ':''}Запчасти оплачиваются отдельно. Точную стоимость мастер назовёт после диагностики.</p>`:
-      `<p style="margin-top:12px">Стоимость уточнит мастер по телефону. К описанию можно приложить фото для предварительного просмотра.</p>`}
-      ${state.builtIn?'<p>Демонтаж встроенной техники согласуется отдельно.</p>':''}
-      ${s.id==='handyman'?'':navlink('Забор по гарантии · рассчитать выезд','pickup')}
-      ${rows.length?button(s.visit===false?'Выбрать мастерскую':'Запросить ремонт','location')+button(icon('camera')+(state.file?' Изменить фото':' Добавить фото'),'photo','line'):button(icon('camera')+' Добавить описание или фото','photo')+button('Продолжить без фото','location','line')}
-      ${contactActions()}${navlink(s.id==='handyman'?'Изменить задачу':'Изменить поломку','problem')}`,1);
+      <div class="estimate">
+        <button class="stage" data-action="problem"><b>${escapeHTML(name())}</b><span>Изменить</span></button>
+        <h3>${escapeHTML(state.issue)}</h3>
+        ${rows.length?`<div class="result">${rows.map(r=>`<div class="priced"><span>${r.label}</span><strong>${r.price}</strong></div>`).join('')}</div>
+          <p>${rows.length>1?'Цены за разные варианты ремонта не складываются. ':''}Запчасти оплачиваются отдельно. Точную стоимость мастер назовёт после диагностики.</p>`:
+          `<p>Стоимость уточнит мастер по телефону. Можно приложить фото или описание поломки.</p>`}
+        ${state.builtIn?'<p>Демонтаж встроенной техники согласуется отдельно.</p>':''}
+        ${rows.length?button(s.visit===false?'Выбрать мастерскую':'Запросить ремонт','location'):button('Добавить описание или фото','photo')}
+        ${callMaster()}
+        <div class="estimate-tools">
+          ${rows.length?navlink(icon('camera')+(state.file?'Изменить фото':'Добавить фото'),'photo'):navlink('Продолжить без фото','location')}
+          ${navlink('Скопировать расчёт','copy')}
+        </div>
+        ${s.id==='handyman'?'':navlink('Забор по гарантии · рассчитать выезд','pickup')}
+      </div>`,1);
   }else if(page==='photo'){
     screen('Оценка по фото',`<p>${s?.id==='handyman'?'Покажите на фото место будущих работ.':'Добавьте снимок неисправности, кода ошибки или наклейки с моделью. Фото поможет мастеру понять, что случилось.'}</p>
       <form id="photos"><div class="form-grid">
@@ -1994,7 +2044,7 @@ function render(page){
       </div>${submit('Посмотреть заявку') }${navlink('Изменить фото или описание','photo')}</form>`);
   }else if(page==='end'){
     screen('Заявка подготовлена',`<p>Это предварительный просмотр. Данные не отправлены в сервис, время не забронировано.</p>
-      ${receipt(true)}${contactActions()}${button('Готово','clear')}`);
+      ${receipt(true)}${callMaster()}${navlink('Скопировать расчёт','copy')}${button('Готово','clear')}`);
   }else if(page==='status'){
     screen('Статус ремонта',`<p>Для проверки реального заказа позвоните в мастерскую и назовите номер квитанции.</p><a class="call-master" href="${tel(company.phone)}">${company.phone}</a><p>В демоверсии доступен только пример № 2481.</p>
       <form id="track"><div class="form-grid"><label class="field">Номер заказа<input name="order" inputmode="numeric" placeholder="2481" required maxlength="12" autocomplete="off"></label>
@@ -2253,7 +2303,8 @@ function navigate(){
   $('#privacy').hidden=!policy;
   const extra=contacts||policy;
   $('#reach').hidden=$('#reception').hidden=!contacts;
-  $('#questions').hidden=extra;
+  $('#contacts h1').hidden=!contacts;
+  $('#contacts .section-top h2').hidden=contacts;
   for(const link of $$('#nav a')){
     const here=(web?link.pathname+link.hash:link.hash.slice(1));
     const current=here===path;
@@ -2267,19 +2318,17 @@ function navigate(){
   const list=fullCatalog();
   const missing=path!=='/' && !(extra||s||list||rates);
   $('#missing').hidden=!missing;
-  if(missing)$('#questions').hidden=true;
+  $('#questions').hidden=path!=='/';
   const inner=missing||extra||!!s||list||rates;
   if(panel.open)panel.close();
   $('.hero').hidden=$('#order').hidden=$('#choose').hidden=$('#examples').hidden=inner;
-  $('#services').hidden=missing||extra||!!s||rates;
-  $('#services h1').hidden=!list;
-  $('#services h2').hidden=list;
+  $('#services').hidden=!list;
   repair.hidden=!s;
   $('#rates').hidden=!rates;
   if(priceService)computerPrices(priceService);
   else if(s)servicePage(s,page?.brand);
   else if(rates)showRates();
-  else if(!extra)catalog();
+  else if(list)catalog();
   addContent(path);
   const heading=inner?$('main h1:not([hidden]):not([hidden] *)'):null;
   document.title=inner?heading.textContent+' — Мастер Тут':homeTitle;
@@ -2305,7 +2354,7 @@ function navigate(){
     document.title='Цены на ремонт бытовой техники в Могилёве | Мастер Тут';
   }
   showScene();
-  const target=document.getElementById(location.hash.slice(1));
+  const target=location.hash==='#services'?$('#choose'):document.getElementById(location.hash.slice(1));
   if(web && location.hash==='#mailbtn' && s){setService(s.id);state.brand=page?.brand||'';openStep(1,repair.querySelector('button'))}
   if(web && target)target.scrollIntoView({behavior:'instant'});
   else if(inner||!target)window.scrollTo({top:0,behavior:'instant'});
@@ -2316,26 +2365,27 @@ function navigate(){
     heading.focus({preventScroll:true});
   }
 }
+// A direct #mailbtn link opens the form during initial navigation.
+let addressBook, pickupDraft;
 if(!web)window.addEventListener('hashchange',navigate);
 navigate();
 const choices=['washer','fridge','dishwasher','coffee','computer','microwave']
 const symptoms=['Не сливает воду','Плохо охлаждает','Не сливает воду','Не взбивает молоко','Сильно греется','Не греет']
 const names=['Стиральные машины','Холодильники','Посудомойки','Кофемашины','Ноутбуки','Микроволновки']
 const questions=['В барабане осталась вода?','Холодильник плохо охлаждает?','Посудомойка не сливает воду?','Кофемашина не взбивает молоко?','Ноутбук сильно греется?','Микроволновка не греет?']
-const pics=['assets/service-washer-9e5dc261fae2.png','assets/service-fridge-acd9f6410624.jpg',null,'assets/service-coffee-8fdcf5803005.png',null,null]
+const pics=['assets/service-washer-9e5dc261fae2.png','assets/service-fridge-acd9f6410624.jpg',null,'assets/service-coffee-8fdcf5803005.png','assets/service-laptop-26db31cd8784.webp',null]
 const devices=document.getElementById('devices'),problem=document.getElementById('repair-example')
 devices.innerHTML=choices.map((id,i)=>'<button>'+shot(byId(id))+names[i]+'</button>').join('')
 function chooseDevice(i,scroll){
  Array.from(devices.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))
  const s=byId(choices[i]),issue=symptoms[i],rows=estimate(s,issue)
- problem.innerHTML='<div><h3>'+questions[i]+'</h3>'+rows.map(r=>'<p>'+r.label+'<b>'+r.price+'</b></p>').join('')+'<small>'+(rows.length?'Варианты ремонта. Цены не складываются, запчасти отдельно.':'Мастер уточнит стоимость после диагностики.')+'</small><button>'+(rows.length?'Узнать стоимость':'Уточнить у мастера')+' →</button><button class="alternate" data-service="'+s.id+'">Другая поломка</button></div><figure>'+(pics[i]?'<img alt="" src="'+pics[i]+'">':shot(s))+'</figure>'
+ problem.innerHTML='<div><h3>'+questions[i]+'</h3>'+rows.map(r=>'<p>'+r.label+'<b>'+r.price+'</b></p>').join('')+'<small>'+(rows.length?'Варианты ремонта. Цены не складываются, запчасти отдельно.':'Мастер уточнит стоимость после диагностики.')+'</small><div class="repair-actions"><button>'+(rows.length?'Узнать стоимость':'Уточнить у мастера')+' →</button><button class="alternate" data-service="'+s.id+'">Другая поломка</button></div></div><figure>'+(pics[i]?'<img alt="" src="'+pics[i]+'">':shot(s))+'</figure>'
  problem.querySelector('button').onclick=e=>{setService(s.id);state.issue=issue;openPanel('estimate',e.currentTarget)}
  if(scroll)problem.scrollIntoView({block:'nearest',behavior:'smooth'})
 }
 Array.from(devices.children).forEach((el,i)=>el.onclick=()=>chooseDevice(i,true))
 chooseDevice(0,false)
 
-let addressBook, pickupDraft;
 async function loadAddresses(){
   if(typeof bundledAddresses!=='undefined')return {directory:indexAddresses(bundledAddresses),routes:bundledRoutes};
   const [rows,routes]=await Promise.all(['assets/addresses-261217.json','assets/routes-261217.json'].map(async url=>{
@@ -2750,6 +2800,27 @@ function showPickup(){
 }
 
 if(new URLSearchParams(location.search).has('pickup'))openPanel('pickup',$('#pickup-home'));
+
+// Shareable demo entry points. Never submit the form or read customer data.
+function openExample(view){
+  if(view==='warranty'||view==='coffee'){
+    const section=$(view==='warranty'?'#warranty-faq':'#repair-example');
+    if(view==='warranty')section.open=true;
+    else chooseDevice(choices.indexOf('coffee'),false);
+    document.fonts.ready.then(()=>section.scrollIntoView({block:'center',behavior:'instant'}));
+    return;
+  }
+  if(!['brand','area','description'].includes(view))return;
+  setService(view==='description'?'washer':'stove');
+  if(view==='brand')state.brand='Gorenje';
+  if(view==='area'){state.mode='visit';state.issue='Не работает конфорка'}
+  const step={brand:'problem',area:'location',description:'photo'}[view];
+  openPanel(step,$('.quick [data-start]'));
+  const field=panel.querySelector('[name="'+(view==='area'?'location':view==='description'?'details':'brand')+'"]');
+  field?.focus({preventScroll:true});
+  field?.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+if(routePath()==='/'&&!panel.open)openExample(new URLSearchParams(location.search).get('view'));
 
 })();
 </script>
