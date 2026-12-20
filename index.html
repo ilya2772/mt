@@ -1902,7 +1902,7 @@ function screen(title,html,step){
   $('#indicator').textContent=step==null?'':`Шаг ${step+1} из 4 · ${steps[step]}`;
   $('#back').hidden=!stack.length;
   content.innerHTML=`<h2 id="modal-heading" tabindex="-1">${title}</h2>`+html;
-  if(!['status','sample','end'].includes(route)&&(state.service||state.details||state.file)){
+  if(!route.startsWith('pickup')&&!['status','sample','end'].includes(route)&&(state.service||state.details||state.file)){
     content.insertAdjacentHTML('beforeend','<button class="draft-clear" type="button" data-action="reset">Начать заново</button>');
   }
   panel.scrollTop=0;
@@ -1918,6 +1918,8 @@ function openPanel(page,trigger){
 function go(next){if(route!==next)stack.push(route);render(next)}
 function render(page){
   route=page;
+  if(!page.startsWith('pickup'))pickupDraft=null;
+  if(page==='pickupReview'||page==='pickupEnd')return pickupReview(page==='pickupEnd');
   const s=state.service;
   if(page==='pickup')return showPickup();
   if(page==='resume'){
@@ -2140,6 +2142,7 @@ panel.addEventListener('click',e=>{
   if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)panel.close();
 });
 panel.addEventListener('close',()=>{
+  pickupDraft=null;
   pending++;
   showScene();
   content.replaceChildren();
@@ -2324,7 +2327,7 @@ function chooseDevice(i,scroll){
 Array.from(devices.children).forEach((el,i)=>el.onclick=()=>chooseDevice(i,true))
 chooseDevice(0,false)
 
-let addressBook;
+let addressBook, pickupDraft;
 async function loadAddresses(){
   if(typeof bundledAddresses!=='undefined')return {directory:indexAddresses(bundledAddresses),routes:bundledRoutes};
   const [rows,routes]=await Promise.all(['assets/addresses-261217.json','assets/routes-261217.json'].map(async url=>{
@@ -2335,6 +2338,45 @@ async function loadAddresses(){
   return {directory:indexAddresses(rows),routes};
 }
 $('#pickup-home').onclick=$('#pickup-start').onclick=e=>openPanel('pickup',e.currentTarget);
+function pickupReview(done){
+  const draft=pickupDraft;
+  const shop=company.branches[draft.branch];
+  const approximate=draft.selected[1]===null;
+  const rows=summary([
+    ['Откуда забрать',draft.address],['Мастерская',shop.address],
+    ['Условия',[draft.refused&&'Отказ от ремонта',draft.uncovered&&'Негарантийный случай'].filter(Boolean).join(', ')],
+    [approximate?'Выезд, ориентировочно':'Стоимость выезда',draft.total],
+    ['Техника и комментарий',done&&draft.note],['Имя',done&&draft.client],['Телефон',done&&draft.phone]
+  ]);
+  if(done){
+    screen('Заявка на забор подготовлена',`<p>Предпросмотр. Заявка не отправлена в мастерскую.</p>${rows}
+      <a class="call-master" href="${tel(shop.phone)}">Позвонить в мастерскую · ${shop.phone}</a>
+      ${button('Готово','dismiss')}`);
+    return;
+  }
+  screen('Заявка на забор по гарантии',`${rows}
+    ${navlink('Изменить адрес или расчёт','pickup')}
+    <form id="pickup-review" autocomplete="off"><div class="form-grid">
+      <label class="field">Техника и комментарий<textarea name="note" maxlength="700" placeholder="Например, стиральная машина, 3-й этаж">${escapeHTML(draft.note)}</textarea></label>
+      <label class="field">Имя<input name="client" maxlength="50" value="${escapeHTML(draft.client)}"></label>
+      <label class="field">Телефон для связи<input type="tel" name="phone" maxlength="24" placeholder="+375" value="${escapeHTML(draft.phone)}"></label>
+      <p>Демоверсия. Поля можно оставить пустыми. Данные не отправляются.</p>
+    </div>${submit('Посмотреть заявку')}</form>`);
+  const form=$('#pickup-review');
+  form.oninput=e=>{
+    e.stopPropagation();
+    draft[e.target.name]=e.target.value;
+    e.target.setCustomValidity('');
+  };
+  form.onsubmit=e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    const phone=form.elements.phone;
+    if(phone.value.trim()&&!/^(375\d{9}|80\d{9}|\d{9})$/.test(phone.value.replace(/[\s()+-]/g,'')))
+      return invalid(phone,'Проверьте номер или оставьте поле пустым для показа.');
+    go('pickupEnd');
+  };
+}
 function showPickup(){
   screen('Забор по гарантии',`
     <form id="pickup" class="form-grid" autocomplete="off">
@@ -2351,6 +2393,7 @@ function showPickup(){
         <div class="hint">+20 BYN один раз, даже если выбраны оба пункта</div>
       </div>
       <div class="receipt" id="trip-price" aria-live="polite"></div>
+      <button type="button" class="btn red" id="pickup-apply" hidden>Оформить заявку ${icon('arrow')}</button>
       <details id="towns"><summary>Условия и быстрый расчёт</summary>
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="assets/addresses-261217.json" download>База адресов</a> · <a href="assets/routes-261217.json" download>Расстояния</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a><p>По Могилёву бесплатно. По области — до 150 км. В Жодино, Борисов, Смолевичи и Березино — без лимита. Дорога в обе стороны по 0,50 BYN/км. Расчёт по дорогам на 17.12.2026, без пробок. Для обратной поездки берём то же расстояние.</p>
         <div class="chips"></div>
@@ -2361,6 +2404,14 @@ function showPickup(){
   const refusal=$('#refusal'), uncovered=$('#uncovered');
   const amount=n=>(n/100).toFixed(2).replace('.',',')+' BYN';
   let zone, meters, routes, selected;
+  const apply=$('#pickup-apply');
+  const previous=pickupDraft;
+  if(previous){
+    address.value=previous.address;
+    branch.selectedIndex=previous.branch;
+    refusal.checked=previous.refused;
+    uncovered.checked=previous.uncovered;
+  }
   let directory, active=-1;
   addressBook??=loadAddresses();
   addressBook.then(data=>{
@@ -2372,7 +2423,9 @@ function showPickup(){
       button.textContent=city;
       townsMenu.querySelector('.chips').append(button);
     }
-    if(address.isConnected&&address.value&&!selected)lookup();
+    if(!address.isConnected)return;
+    if(previous&&address.value===previous.address&&!selected)draw(...previous.selected);
+    else if(address.value&&!selected)lookup();
   }).catch(()=>{
     addressBook=null;
     if(address.isConnected&&!selected)status.textContent='Не удалось загрузить справочник. Обновите страницу.';
@@ -2427,11 +2480,21 @@ function showPickup(){
     status.textContent=options.length?'':'Адрес не найден. Уточните город или выберите расчёт по городу ниже.';
   }
   function quote(){
+    apply.hidden=true;
+    apply.onclick=null;
     if(!zone){
       price.innerHTML='<strong>Итого за выезд <b>— BYN</b></strong><span>Выберите адрес для расчёта</span>';
       return;
     }
     const {road,fee,total}=pickupCost(meters,zone==='city',refusal.checked,uncovered.checked,zone==='extra');
+    if(total!==null){
+      apply.hidden=false;
+      apply.onclick=()=>{
+        pickupDraft={...previous,address:address.value,branch:branch.selectedIndex,selected,
+          refused:refusal.checked,uncovered:uncovered.checked,total:amount(total)};
+        go('pickupReview');
+      };
+    }
     price.innerHTML=(road===null?'':`<span>Дорога туда и обратно · ${amount(road)}</span>`)+
       (fee?'<span>Фиксированная плата · 20 BYN</span>':'')+
       (total===null?(meters>150000?'Забор за пределами зоны недоступен.':'Расстояние не определено.'):`<strong>Итого за выезд <b>${amount(total)}</b></strong>`);
