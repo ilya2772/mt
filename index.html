@@ -844,6 +844,14 @@ header #nav a[aria-current]{text-decoration-thickness:2px}
 #pickup-home{align-self:flex-start;margin-top:12px;min-height:48px;padding:10px 24px;color:white;border:1px solid #ffffffb3;background:#08142280}
 #pickup-home:hover{background:#081422cb;border-color:white}
 @media(max-width:580px){#pickup-home{width:100%;margin-top:10px;font-size:16px}}
+
+.pickup-photos{display:grid;gap:12px;min-width:0;margin-bottom:8px}
+.pickup-photos .upload{padding:12px 14px;min-height:48px}
+.pickup-photos .upload input{height:100%}
+.pickup-photos .file-info{margin-top:8px;gap:8px}
+.pickup-photos .file-info img{object-fit:contain;background:#f4f6f8}
+.pickup-photos .file-info span{flex:1}
+.pickup-photos .file-info button{font-size:14px;min-height:44px}
 </style>
   <style>.full-text{border-top:1px solid var(--rule)}
 .full-text:has(.folds){display:grid;grid-template-columns:34% minmax(0,1fr);gap:8%}
@@ -1918,7 +1926,7 @@ function openPanel(page,trigger){
 function go(next){if(route!==next)stack.push(route);render(next)}
 function render(page){
   route=page;
-  if(!page.startsWith('pickup'))pickupDraft=null;
+  if(!page.startsWith('pickup'))clearPickupDraft();
   if(page==='pickupReview'||page==='pickupEnd')return pickupReview(page==='pickupEnd');
   const s=state.service;
   if(page==='pickup')return showPickup();
@@ -2142,7 +2150,7 @@ panel.addEventListener('click',e=>{
   if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)panel.close();
 });
 panel.addEventListener('close',()=>{
-  pickupDraft=null;
+  clearPickupDraft();
   pending++;
   showScene();
   content.replaceChildren();
@@ -2338,8 +2346,73 @@ async function loadAddresses(){
   return {directory:indexAddresses(rows),routes};
 }
 $('#pickup-home').onclick=$('#pickup-start').onclick=e=>openPanel('pickup',e.currentTarget);
+const pickupPhotoTypes={equipment:'Фото техники',warranty:'Фото гарантийного талона'};
+function clearPickupDraft(){
+  for(const list of Object.values(pickupDraft?.photos||{})){
+    for(const photo of list)URL.revokeObjectURL(photo.url);
+  }
+  pickupDraft=null;
+}
+function pickupPhotoRows(kind,list,editable){
+  return list.map(({file,url},i)=>`<div class="file-info">
+    <img src="${url}" alt="${pickupPhotoTypes[kind]} ${i+1}">
+    <span>${escapeHTML(file.name)}</span>
+    ${editable?`<button type="button" data-delete-photo="${i}" aria-label="Удалить ${escapeHTML(file.name)}">Удалить</button>`:''}
+  </div>`).join('');
+}
+function setupPickupPhotos(form,photos){
+  const inputs=form.querySelectorAll('input[type=file]');
+  const submitButton=form.querySelector('button[type=submit]');
+  for(const input of inputs){
+    const kind=input.id, list=photos[kind];
+    const section=input.closest('section');
+    const gallery=section.querySelector('.pickup-gallery');
+    const error=section.querySelector('.notice');
+    const refresh=()=>{gallery.innerHTML=pickupPhotoRows(kind,list,true)};
+    refresh();
+    gallery.onclick=e=>{
+      const remove=e.target.closest('[data-delete-photo]');
+      if(!remove)return;
+      const [photo]=list.splice(Number(remove.dataset.deletePhoto),1);
+      URL.revokeObjectURL(photo.url);
+      error.textContent='';
+      refresh();
+      input.focus();
+    };
+    input.onchange=async()=>{
+      const files=Array.from(input.files);
+      input.value='';
+      error.textContent='';
+      submitButton.disabled=true;
+      inputs.forEach(el=>el.disabled=true);
+      try{
+        for(const file of files){
+          if(list.length>=5){error.textContent='Можно прикрепить до 5 фото в этом разделе.';break}
+          if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){
+            error.textContent='Не все фото добавлены. Выберите JPG, PNG или WebP до 10 МБ.';continue;
+          }
+          const image=new Image();
+          image.src=URL.createObjectURL(file);
+          try{await image.decode()}
+          catch{
+            URL.revokeObjectURL(image.src);
+            error.textContent='Не удалось открыть фото. Попробуйте другое.';
+            continue;
+          }
+          if(!form.isConnected||!panel.open){URL.revokeObjectURL(image.src);break}
+          list.push({file,url:image.src});
+          refresh();
+        }
+      }finally{
+        inputs.forEach(el=>el.disabled=false);
+        submitButton.disabled=false;
+      }
+    };
+  }
+}
 function pickupReview(done){
   const draft=pickupDraft;
+  const photos=draft.photos??={equipment:[],warranty:[]};
   const shop=company.branches[draft.branch];
   const approximate=draft.selected[1]===null;
   const rows=summary([
@@ -2351,6 +2424,7 @@ function pickupReview(done){
   ]);
   if(done){
     screen('Заявка на забор подготовлена',`<p>Предпросмотр. Заявка не отправлена, время не забронировано.</p>${rows}
+      ${Object.entries(pickupPhotoTypes).map(([kind,title])=>photos[kind].length?`<section class="pickup-photos"><b>${title}</b>${pickupPhotoRows(kind,photos[kind],false)}</section>`:'').join('')}
       <a class="call-master" href="${tel(shop.phone)}">Позвонить в мастерскую · ${shop.phone}</a>
       ${button('Готово','dismiss')}`);
     return;
@@ -2362,11 +2436,20 @@ function pickupReview(done){
       <label class="field">Время забора<select name="pickupTime"></select></label>
       <div class="hint">Время по Могилёву. Дату и время подтвердит диспетчер.</div>
       <label class="field">Техника и комментарий<textarea name="note" maxlength="700" placeholder="Например, стиральная машина, 3-й этаж">${escapeHTML(draft.note)}</textarea></label>
+      <div class="pickup-photos">
+        ${Object.entries(pickupPhotoTypes).map(([kind,title])=>`<section>
+          <label class="upload">${icon('camera')}${title}<input id="${kind}" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+          <div class="notice" role="alert"></div>
+          <div class="pickup-gallery"></div>
+        </section>`).join('')}
+        <div class="hint">По желанию · до 5 фото каждого вида. JPG, PNG или WebP до 10 МБ за снимок. Фотографии останутся на устройстве до закрытия заявки.</div>
+      </div>
       <label class="field">Имя<input name="client" maxlength="50" value="${escapeHTML(draft.client)}"></label>
       <label class="field">Телефон для связи<input type="tel" name="phone" maxlength="24" placeholder="+375" value="${escapeHTML(draft.phone)}"></label>
       <p>Демоверсия. Поля можно оставить пустыми. Данные не отправляются.</p>
     </div>${submit('Посмотреть заявку')}</form>`);
   const form=$('#pickup-review');
+  setupPickupPhotos(form,photos);
   const {pickupDate:date,pickupTime:time}=form.elements;
   function refreshSchedule(){
     const days=visitDays(company.visitIntervals);
@@ -2389,6 +2472,7 @@ function pickupReview(done){
 
   form.oninput=e=>{
     e.stopPropagation();
+    if(e.target.type==='file')return;
     draft[e.target.name]=e.target.value;
     e.target.setCustomValidity('');
   };
